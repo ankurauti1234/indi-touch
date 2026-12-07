@@ -181,82 +181,128 @@ function initScreensaverSlideshow(screensaver) {
     }
 }
 
-function createHollySvg(width = 34, height = 22) {
-    return `<svg width="${width}" height="${height}" viewBox="0 0 40 26" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M18 14 C12 6, 4 6, 2 11 C6 12, 7 16, 4 19 C10 20, 14 17, 18 14 Z" fill="#1F5E3B" stroke="#133D26" stroke-width="1"/>
-        <path d="M22 14 C28 6, 36 6, 38 11 C34 12, 33 16, 36 19 C30 20, 26 17, 22 14 Z" fill="#277349" stroke="#133D26" stroke-width="1"/>
-        <path d="M8 12 L16 14 M32 12 L24 14" stroke="#D4AF37" stroke-width="0.9" stroke-linecap="round" opacity="0.75"/>
-        <circle cx="20" cy="13" r="3.2" fill="#B53338"/>
-        <circle cx="17" cy="17.2" r="2.8" fill="#9E2A2B"/>
-        <circle cx="23" cy="17.2" r="2.8" fill="#9E2A2B"/>
-        <circle cx="19.2" cy="12" r="0.9" fill="#FFD6D6"/>
+function createHollySvg(width = 38, height = 24) {
+    return `<svg width="${width}" height="${height}" viewBox="0 0 44 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M19 15 C12 5, 3 5, 1 11 C5 12, 6 17, 3 21 C10 22, 15 19, 19 15 Z" fill="#1F5E3B" stroke="#123822" stroke-width="1"/>
+        <path d="M25 15 C32 5, 41 5, 43 11 C39 12, 38 17, 41 21 C34 22, 29 19, 25 15 Z" fill="#277349" stroke="#123822" stroke-width="1"/>
+        <path d="M8 12.5 L17 15 M36 12.5 L27 15" stroke="#D4AF37" stroke-width="1" stroke-linecap="round" opacity="0.8"/>
+        <circle cx="22" cy="13.5" r="3.5" fill="#C9353B"/>
+        <circle cx="18.5" cy="18.2" r="3" fill="#9E2A2B"/>
+        <circle cx="25.5" cy="18.2" r="3" fill="#9E2A2B"/>
+        <circle cx="21" cy="12.3" r="1" fill="#FFD6D6"/>
     </svg>`;
 }
 
-function createNavStockingSvg() {
-    return `<svg width="42" height="44" viewBox="0 0 44 46" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M14 4 L14 8" stroke="#D4AF37" stroke-width="1.6" stroke-linecap="round"/>
-        <path d="M13 10 H27 V24 C27 29, 32 31, 32 36 C32 40, 27 42, 21 42 C15 42, 12 38, 12 33 V10 Z" fill="#9E2A2B" stroke="#D4AF37" stroke-width="1.2"/>
-        <rect x="11" y="7" width="18" height="6.5" rx="3" fill="#FFF8EB" stroke="#D4AF37" stroke-width="1"/>
-        <path d="M29 14 C34 11, 38 14, 37 19" stroke="#FFF8EB" stroke-width="3" stroke-linecap="round"/>
-        <path d="M29 14 C34 11, 38 14, 37 19" stroke="#B53338" stroke-width="3" stroke-dasharray="2.5 2.5" stroke-linecap="round"/>
-        <circle cx="16" cy="16" r="1.8" fill="#277349"/>
-        <circle cx="18.5" cy="17.5" r="1.5" fill="#E5C158"/>
+function createHeaderFestiveSvg() {
+    return `<svg width="62" height="28" viewBox="0 0 66 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Candy Cane -->
+        <path d="M14 25 V11 C14 6.5, 21 6.5, 21 11" stroke="#FFFDF8" stroke-width="3.6" stroke-linecap="round"/>
+        <path d="M14 25 V11 C14 6.5, 21 6.5, 21 11" stroke="#B53338" stroke-width="3.6" stroke-dasharray="3 3" stroke-linecap="round"/>
+        <!-- Pine & Holly -->
+        <path d="M36 16 C30 7, 22 7, 20 13 C24 14, 25 18, 22 21 C28 22, 33 19, 36 16 Z" fill="#1F5E3B" stroke="#123822" stroke-width="1"/>
+        <path d="M40 16 C46 7, 54 7, 56 13 C52 14, 51 18, 54 21 C48 22, 43 19, 40 16 Z" fill="#277349" stroke="#123822" stroke-width="1"/>
+        <circle cx="38" cy="15" r="3.4" fill="#C9353B"/>
+        <circle cx="34.8" cy="19.2" r="2.8" fill="#9E2A2B"/>
+        <circle cx="41.2" cy="19.2" r="2.8" fill="#9E2A2B"/>
+        <!-- Mini Gold Star -->
+        <path d="M60 6 L61.3 9.4 L64.8 9.6 L62.1 11.8 L63 15.2 L60 13.3 L57 15.2 L57.9 11.8 L55.2 9.6 L58.7 9.4 Z" fill="#E5C158"/>
+    </svg>`;
+}
+
+function createStageCornerSvg(isRight = false) {
+    const transform = isRight ? 'transform="scale(-1, 1) translate(-136, 0)"' : '';
+    return `<svg width="136" height="54" viewBox="0 0 136 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g ${transform}>
+            <path d="M0 7 C30 9, 64 13, 108 3" stroke="#16422A" stroke-width="3.8" stroke-linecap="round"/>
+            <path d="M10 8 C15 18, 8 25, 3 30 M28 10 C33 20, 26 26, 20 30 M48 11 C53 20, 46 25, 40 28 M70 9 C75 18, 69 22, 63 25 M92 6 C96 14, 90 18, 84 20" stroke="#246B44" stroke-width="2" stroke-linecap="round"/>
+            <line x1="16" y1="11" x2="16" y2="27" stroke="#D4AF37" stroke-width="1.2"/>
+            <circle cx="16" cy="34" r="7" fill="#B53338" stroke="#E5C158" stroke-width="1.2"/>
+            <rect x="14" y="25.5" width="4" height="2.2" rx="0.8" fill="#E5C158"/>
+            <circle cx="14" cy="31.5" r="1.6" fill="#FFD6D6" opacity="0.65"/>
+            <line x1="60" y1="10" x2="60" y2="20" stroke="#D4AF37" stroke-width="1.1"/>
+            <path d="M60 20 C56 20, 54.5 24, 54 28 H66 C65.5 24, 64 20, 60 20 Z" fill="#E5C158" stroke="#B68D40" stroke-width="0.9"/>
+            <circle cx="60" cy="29.5" r="1.6" fill="#B68D40"/>
+            <circle cx="34" cy="11" r="2.4" fill="#C9353B"/>
+            <circle cx="38" cy="13.2" r="2.1" fill="#9E2A2B"/>
+            <circle cx="80" cy="10" r="2.2" fill="#C9353B"/>
+        </g>
     </svg>`;
 }
 
 function createCornerOrnamentSvg() {
-    return `<svg width="48" height="48" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M50 4 C38 4, 28 9, 20 18" stroke="#1F5E3B" stroke-width="2.5" stroke-linecap="round"/>
-        <path d="M48 6 C40 12, 32 13, 25 14 M44 10 C42 18, 36 22, 30 24 M36 8 C30 8, 25 11, 21 15" stroke="#277349" stroke-width="1.6" stroke-linecap="round"/>
-        <line x1="39" y1="12" x2="39" y2="23" stroke="#D4AF37" stroke-width="1.2"/>
-        <circle cx="39" cy="29" r="6.5" fill="#B53338" stroke="#E5C158" stroke-width="1.2"/>
-        <rect x="37" y="21.5" width="4" height="2.2" rx="0.8" fill="#E5C158"/>
-        <circle cx="37" cy="27" r="1.6" fill="#FFD6D6" opacity="0.65"/>
-        <circle cx="29" cy="14" r="2.2" fill="#B53338"/>
-        <circle cx="33" cy="16" r="2" fill="#9E2A2B"/>
+    return `<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M62 5 C46 5, 34 11, 24 22" stroke="#194D31" stroke-width="3" stroke-linecap="round"/>
+        <path d="M58 8 C48 15, 38 16, 30 18 M53 13 C50 23, 42 28, 35 31 M42 10 C35 10, 29 14, 24 19" stroke="#277349" stroke-width="1.9" stroke-linecap="round"/>
+        <line x1="48" y1="15" x2="48" y2="30" stroke="#D4AF37" stroke-width="1.3"/>
+        <circle cx="48" cy="38" r="8" fill="#B53338" stroke="#E5C158" stroke-width="1.3"/>
+        <rect x="45.5" y="28.5" width="5" height="2.6" rx="0.9" fill="#E5C158"/>
+        <circle cx="45.5" cy="35.5" r="2" fill="#FFD6D6" opacity="0.65"/>
+        <line x1="33" y1="16" x2="33" y2="25" stroke="#D4AF37" stroke-width="1.1"/>
+        <path d="M33 25 C29.5 25, 28 28.5, 27.5 32 H38.5 C38 28.5, 36.5 25, 33 25 Z" fill="#E5C158" stroke="#B68D40" stroke-width="0.9"/>
+        <circle cx="35" cy="16" r="2.6" fill="#C9353B"/>
+        <circle cx="39.5" cy="18.5" r="2.3" fill="#9E2A2B"/>
     </svg>`;
 }
 
 function createSaverCornerSvg(isRight = false) {
-    const transform = isRight ? 'transform="scale(-1, 1) translate(-148, 0)"' : '';
-    return `<svg width="148" height="92" viewBox="0 0 148 92" fill="none" xmlns="http://www.w3.org/2000/svg">
+    const transform = isRight ? 'transform="scale(-1, 1) translate(-188, 0)"' : '';
+    return `<svg width="188" height="114" viewBox="0 0 188 114" fill="none" xmlns="http://www.w3.org/2000/svg">
         <g ${transform}>
-            <path d="M0 10 C32 12, 68 18, 114 4" stroke="#194D31" stroke-width="4" stroke-linecap="round"/>
-            <path d="M12 10 C18 22, 10 30, 4 36 M32 13 C38 25, 30 33, 24 38 M54 14 C60 26, 52 32, 46 36 M78 12 C84 23, 78 29, 72 32 M100 8 C104 18, 98 24, 92 26" stroke="#246B44" stroke-width="2.2" stroke-linecap="round"/>
-            <line x1="36" y1="15" x2="36" y2="34" stroke="#D4AF37" stroke-width="1.3"/>
-            <circle cx="36" cy="43" r="9" fill="#B53338" stroke="#E5C158" stroke-width="1.3"/>
-            <rect x="33.5" y="32.5" width="5" height="2.8" rx="1" fill="#E5C158"/>
-            <circle cx="33" cy="40" r="2.2" fill="#FFD6D6" opacity="0.6"/>
-            <line x1="84" y1="12" x2="84" y2="26" stroke="#D4AF37" stroke-width="1.2"/>
-            <path d="M84 27 C79 27, 77 32, 76 37 H92 C91 32, 89 27, 84 27 Z" fill="#E5C158" stroke="#B68D40" stroke-width="1"/>
-            <circle cx="84" cy="38.5" r="2" fill="#B68D40"/>
-            <circle cx="22" cy="14" r="2.8" fill="#B53338"/>
-            <circle cx="26.5" cy="16.5" r="2.5" fill="#9E2A2B"/>
-            <circle cx="64" cy="15" r="2.6" fill="#B53338"/>
+            <path d="M0 12 C42 15, 88 22, 148 5" stroke="#16422A" stroke-width="5" stroke-linecap="round"/>
+            <path d="M14 13 C22 28, 12 38, 4 46 M38 16 C46 31, 36 41, 28 48 M66 18 C74 33, 64 41, 56 46 M96 15 C103 29, 95 37, 87 41 M126 10 C131 23, 124 30, 116 33" stroke="#246B44" stroke-width="2.6" stroke-linecap="round"/>
+            <!-- Crimson Glass Bauble -->
+            <line x1="44" y1="18" x2="44" y2="42" stroke="#D4AF37" stroke-width="1.4"/>
+            <circle cx="44" cy="53" r="11" fill="#B53338" stroke="#E5C158" stroke-width="1.4"/>
+            <rect x="41" y="40" width="6" height="3.2" rx="1" fill="#E5C158"/>
+            <circle cx="40.5" cy="49.5" r="2.7" fill="#FFD6D6" opacity="0.65"/>
+            <!-- Gold Jingle Bell -->
+            <line x1="98" y1="16" x2="98" y2="33" stroke="#D4AF37" stroke-width="1.3"/>
+            <path d="M98 33 C92 33, 89.5 39, 88.5 45 H107.5 C106.5 39, 104 33, 98 33 Z" fill="#E5C158" stroke="#B68D40" stroke-width="1.1"/>
+            <circle cx="98" cy="47" r="2.3" fill="#B68D40"/>
+            <!-- Secondary Emerald Bauble -->
+            <line x1="138" y1="8" x2="138" y2="24" stroke="#D4AF37" stroke-width="1.2"/>
+            <circle cx="138" cy="31" r="7" fill="#1F5E3B" stroke="#E5C158" stroke-width="1.2"/>
+            <rect x="136" y="22.5" width="4" height="2.2" rx="0.8" fill="#E5C158"/>
+            <!-- Holly Berries -->
+            <circle cx="26" cy="17" r="3.2" fill="#C9353B"/>
+            <circle cx="31" cy="20" r="2.8" fill="#9E2A2B"/>
+            <circle cx="78" cy="19" r="3" fill="#C9353B"/>
+            <circle cx="82.5" cy="21.5" r="2.6" fill="#9E2A2B"/>
         </g>
     </svg>`;
 }
 
 function decorateAppChrome() {
-    // Nav rail bottom stocking & candy cane ornament
-    const navRail = document.querySelector('.nav-rail');
-    if (navRail && !navRail.querySelector('.xmas-nav-accent')) {
-        const navAccent = document.createElement('div');
-        navAccent.className = 'xmas-nav-accent';
-        navAccent.setAttribute('aria-hidden', 'true');
-        navAccent.innerHTML = createNavStockingSvg();
-        navRail.appendChild(navAccent);
+    // Clean up any legacy bottom nav stocking if present
+    document.querySelectorAll('.xmas-nav-accent').forEach((el) => el.remove());
+
+    // Top-left & top-right pine garland corners on .main-stage
+    const mainStage = document.querySelector('.main-stage');
+    if (mainStage) {
+        if (!mainStage.querySelector('.xmas-stage-corner--tl')) {
+            const tl = document.createElement('div');
+            tl.className = 'xmas-stage-corner xmas-stage-corner--tl';
+            tl.setAttribute('aria-hidden', 'true');
+            tl.innerHTML = createStageCornerSvg(false);
+            mainStage.appendChild(tl);
+        }
+        if (!mainStage.querySelector('.xmas-stage-corner--tr')) {
+            const tr = document.createElement('div');
+            tr.className = 'xmas-stage-corner xmas-stage-corner--tr';
+            tr.setAttribute('aria-hidden', 'true');
+            tr.innerHTML = createStageCornerSvg(true);
+            mainStage.appendChild(tr);
+        }
     }
 
-    // Page headers holly & berry sprig (respecting headers that already have right-side buttons)
+    // Page headers festive candy-cane + holly + gold star sprig
     document.querySelectorAll('.page-header').forEach((header) => {
         if (header.querySelector('.xmas-header-ornament')) return;
         const hasRightButton = !!header.querySelector('.icon-btn-ghost');
         const ornament = document.createElement('span');
         ornament.className = `xmas-header-ornament ${hasRightButton ? 'xmas-header-ornament--inline' : 'xmas-header-ornament--right'}`;
         ornament.setAttribute('aria-hidden', 'true');
-        ornament.innerHTML = createHollySvg(32, 20);
+        ornament.innerHTML = createHeaderFestiveSvg();
         if (hasRightButton) {
             const title = header.querySelector('.page-title');
             if (title) {
@@ -269,8 +315,8 @@ function decorateAppChrome() {
         }
     });
 
-    // Modals & popovers top-right pine & ornament trim
-    document.querySelectorAll('.modal-card, .conn-card, .critical-card').forEach((card) => {
+    // Modals, popovers & featured cards top-right pine, bell & ornament trim
+    document.querySelectorAll('.modal-card, .conn-card, .critical-card, .wp-qr-card, .survey-card').forEach((card) => {
         if (card.querySelector('.xmas-card-corner-tr')) return;
         const corner = document.createElement('div');
         corner.className = 'xmas-card-corner-tr';

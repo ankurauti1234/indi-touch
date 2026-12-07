@@ -47,42 +47,42 @@
 }
 
 body.light-mode {
-    --bg-app: #F8F6F1;
-    --bg-surface: #F2EFE8;
-    --bg-surface-container-low: #FFFFFF;
-    --bg-surface-container: #FFFFFF;
-    --bg-surface-container-high: #EFECE3;
-    --bg-card: #FFFFFF;
-    --bg-card-hover: #F5F2EA;
+    --bg-app: #F6EFE2;
+    --bg-surface: #EFE5D3;
+    --bg-surface-container-low: #FAF4E8;
+    --bg-surface-container: #FFFDF8;
+    --bg-surface-container-high: #F2E8D5;
+    --bg-card: #FFFDF8;
+    --bg-card-hover: #F2E8D5;
 
-    --text-main: #15241D;
-    --text-sub: #475B52;
+    --text-main: #182920;
+    --text-sub: #47584E;
 
     --primary: #1B4332;
-    --on-primary: #FFFFFF;
-    --primary-container: #9B2226;
-    --on-primary-container: #FFFFFF;
+    --on-primary: #FFFDF8;
+    --primary-container: #9E2A2B;
+    --on-primary-container: #FFFDF8;
 
-    --secondary-container: #E6EDE9;
+    --secondary-container: #E8DEC9;
     --on-secondary-container: #1B4332;
 
-    --surface-variant: #E3E8E4;
-    --on-surface-variant: #354A40;
-    --outline: #7A8A82;
-    --outline-variant: rgba(27, 67, 50, 0.14);
-    --error: #9B2226;
-    --on-error: #FFFFFF;
+    --surface-variant: #E5DAC2;
+    --on-surface-variant: #32463B;
+    --outline: #7D6E52;
+    --outline-variant: rgba(182, 141, 64, 0.34);
+    --error: #9E2A2B;
+    --on-error: #FFFDF8;
 
-    --green-shadow: 0 4px 16px rgba(182, 141, 64, 0.2);
+    --green-shadow: 0 4px 16px rgba(182, 141, 64, 0.24);
     --green-border: #B68D40;
 
     --xmas-gold: #B68D40;
     --xmas-gold-soft: #C9A45A;
-    --xmas-gold-border: rgba(27, 67, 50, 0.14);
-    --xmas-gold-border-strong: rgba(182, 141, 64, 0.72);
-    --xmas-crimson: #9B2226;
-    --xmas-crimson-bright: #B22D32;
-    --xmas-flake-rgb: 148, 172, 164;
+    --xmas-gold-border: rgba(182, 141, 64, 0.32);
+    --xmas-gold-border-strong: rgba(182, 141, 64, 0.78);
+    --xmas-crimson: #9E2A2B;
+    --xmas-crimson-bright: #B53338;
+    --xmas-flake-rgb: 154, 146, 130;
 }
 
 body {
@@ -177,11 +177,11 @@ body.light-mode.screensaver-active #screensaver.has-wallpaper ~ .xmas-global-sno
 }
 
 body.light-mode .xmas-snow-ridge-back {
-    fill: rgba(204, 220, 216, 0.58);
+    fill: rgba(226, 214, 192, 0.72);
 }
 
 body.light-mode .xmas-snow-ridge-front {
-    fill: rgba(255, 255, 255, 0.94);
+    fill: rgba(255, 253, 248, 0.96);
     stroke: rgba(255, 255, 255, 0.98);
 }
 
@@ -209,12 +209,13 @@ body.light-mode #screensaver.has-wallpaper .xmas-snow-ridge-front {
 body.light-mode #app-frame,
 body.light-mode .main-stage {
     background:
-        radial-gradient(circle at 14% 12%, rgba(155, 34, 38, 0.05) 0%, transparent 45%),
-        radial-gradient(circle at 86% 88%, rgba(27, 67, 50, 0.06) 0%, transparent 52%),
-        linear-gradient(165deg, #F8F6F1 0%, #F2EFE8 100%);
+        radial-gradient(circle at 14% 12%, rgba(158, 42, 43, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 86% 88%, rgba(27, 67, 50, 0.08) 0%, transparent 52%),
+        linear-gradient(165deg, #FAF4E8 0%, #EFE4D0 100%);
 }
 
 .nav-rail {
+    position: relative;
     background-color: var(--bg-surface);
     border-right: 1px solid var(--xmas-gold-border);
 }
@@ -233,8 +234,8 @@ body.light-mode .nav-btn.active {
 }
 
 body.light-mode .nav-btn.active::before {
-    background: #E6EDE9;
-    border: 1px solid rgba(182, 141, 64, 0.45);
+    background: #F2E8D5;
+    border: 1px solid rgba(182, 141, 64, 0.55);
 }
 
 .nav-btn.guest-btn.active {
@@ -267,12 +268,20 @@ body.light-mode .info-card,
 body.light-mode .wp-preview-card,
 body.light-mode .wp-qr-card,
 body.light-mode .survey-card {
-    box-shadow: 0 4px 16px rgba(27, 67, 50, 0.06);
+    background: #FFFDF8;
+    border: 1px solid rgba(182, 141, 64, 0.32);
+    box-shadow: 0 5px 16px rgba(92, 68, 32, 0.08);
+}
+
+body.light-mode .page-title {
+    color: #1B4332;
 }
 
 .modal-card,
 .conn-card,
 .critical-card {
+    position: relative;
+    overflow: hidden;
     background: var(--bg-surface-container);
     border: 1px solid var(--xmas-gold-border);
     border-top: 2px solid var(--xmas-gold-border-strong);
@@ -282,7 +291,10 @@ body.light-mode .survey-card {
 body.light-mode .modal-card,
 body.light-mode .conn-card,
 body.light-mode .critical-card {
-    box-shadow: 0 18px 44px rgba(27, 67, 50, 0.14);
+    background: #FFFDF8;
+    border: 1px solid rgba(182, 141, 64, 0.35);
+    border-top: 2px solid #B68D40;
+    box-shadow: 0 18px 44px rgba(68, 48, 22, 0.16);
 }
 
 .back-btn {
@@ -298,7 +310,9 @@ body.light-mode .critical-card {
 }
 
 body.light-mode .icon-box {
+    background: #E8F0EB;
     color: #1B4332;
+    border-color: rgba(27, 67, 50, 0.2);
 }
 
 /* Switches, Chips, Action Buttons & Form Inputs */
@@ -308,12 +322,21 @@ body.light-mode .icon-box {
 }
 
 body.light-mode .switch {
-    background: #D6DDD9;
+    background: #DDD3C0;
+    border-color: rgba(182, 141, 64, 0.35);
 }
 
 .switch.on {
     background: var(--primary);
     border-color: transparent;
+}
+
+body.light-mode .switch.on {
+    background: #1B4332;
+}
+
+body.light-mode .switch.on::after {
+    background: #FFFDF8;
 }
 
 .chip {
@@ -328,8 +351,8 @@ body.light-mode .switch {
 }
 
 body.light-mode .chip.selected {
-    background: #1B4332;
-    color: #FFFFFF;
+    background: #9E2A2B;
+    color: #FFFDF8;
     border-color: #B68D40;
 }
 
@@ -346,9 +369,22 @@ body.light-mode .action-btn,
 body.light-mode .modal-btn.primary,
 body.light-mode .conn-btn-primary,
 body.light-mode .critical-btn {
-    background: linear-gradient(145deg, #1B4332, #143326);
-    color: #FFFFFF;
-    border: 1px solid rgba(182, 141, 64, 0.45);
+    background: linear-gradient(145deg, #B53338, #9E2A2B);
+    color: #FFFDF8;
+    border: 1px solid rgba(182, 141, 64, 0.55);
+}
+
+body.light-mode .input-box {
+    background: #F2E8D5;
+    color: #182920;
+}
+
+body.light-mode .input-box:focus,
+body.light-mode .input-box:focus-visible,
+body.light-mode .input-box.remoteFocused {
+    background: #FFFDF8 !important;
+    border-bottom-color: #1B4332 !important;
+    color: #182920 !important;
 }
 
 .input-box {
@@ -392,7 +428,7 @@ body.light-mode #view-home .member-card.inactive {
 }
 
 body.light-mode #view-home .member-card.local-avatar.inactive {
-    background: #E8E4DA !important;
+    background: #E8DEC9 !important;
 }
 
 #view-home .member-card:not(.inactive) {
@@ -405,11 +441,11 @@ body.light-mode #view-home .member-card.local-avatar.inactive {
 }
 
 body.light-mode #view-home .member-card:not(.inactive) {
-    background: #FFFFFF;
+    background: linear-gradient(155deg, #FFFDF8 0%, #F2E8D5 100%);
     box-shadow:
-        0 10px 26px rgba(27, 67, 50, 0.12),
-        0 0 0 1px rgba(182, 141, 64, 0.22),
-        0 0 18px rgba(182, 141, 64, 0.18);
+        0 10px 26px rgba(27, 67, 50, 0.14),
+        0 0 0 1px rgba(182, 141, 64, 0.28),
+        0 0 18px rgba(182, 141, 64, 0.2);
 }
 
 #view-home .member-card:not(.inactive)::after {
@@ -471,10 +507,10 @@ body.light-mode #view-home .member-card.focused {
 
 body.light-mode #screensaver:not(.has-wallpaper):not(.xmas-has-slideshow) {
     background:
-        radial-gradient(circle at 50% 34%, rgba(182, 141, 64, 0.14) 0%, transparent 52%),
-        radial-gradient(circle at 18% 18%, rgba(155, 34, 38, 0.07) 0%, transparent 45%),
-        radial-gradient(circle at 82% 82%, rgba(27, 67, 50, 0.08) 0%, transparent 52%),
-        linear-gradient(170deg, #F8F6F1 0%, #F1EDE4 100%) !important;
+        radial-gradient(circle at 50% 34%, rgba(182, 141, 64, 0.16) 0%, transparent 52%),
+        radial-gradient(circle at 18% 18%, rgba(158, 42, 43, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 82% 82%, rgba(27, 67, 50, 0.09) 0%, transparent 52%),
+        linear-gradient(170deg, #FAF4E8 0%, #EFE4D0 100%) !important;
     color: var(--text-main);
 }
 
@@ -504,14 +540,14 @@ body.light-mode #screensaver:not(.has-wallpaper):not(.xmas-has-slideshow) {
 }
 
 body.light-mode #screensaver:not(.has-wallpaper):not(.xmas-has-slideshow) .xmas-saver-badge {
-    background: #FFFFFF;
-    border: 1px solid rgba(182, 141, 64, 0.45);
-    color: #9B2226;
-    box-shadow: 0 4px 14px rgba(27, 67, 50, 0.08);
+    background: #9E2A2B;
+    border: 1px solid #B68D40;
+    color: #FFFDF8;
+    box-shadow: 0 4px 14px rgba(158, 42, 43, 0.18);
 }
 
 body.light-mode #screensaver:not(.has-wallpaper):not(.xmas-has-slideshow) .xmas-saver-badge .material-symbols-rounded {
-    color: #B68D40;
+    color: #E5C158;
 }
 
 #screensaver #clock-time {
@@ -543,9 +579,9 @@ body.light-mode #screensaver:not(.has-wallpaper):not(.xmas-has-slideshow) #clock
 }
 
 body.light-mode #screensaver:not(.has-wallpaper):not(.xmas-has-slideshow) .saver-info-row {
-    background: rgba(255, 255, 255, 0.9);
-    border: 1px solid rgba(182, 141, 64, 0.35);
-    box-shadow: 0 8px 24px rgba(27, 67, 50, 0.08);
+    background: rgba(255, 253, 248, 0.92);
+    border: 1px solid rgba(182, 141, 64, 0.42);
+    box-shadow: 0 8px 24px rgba(68, 48, 22, 0.09);
 }
 
 #screensaver #clock-date,
@@ -688,4 +724,68 @@ body.light-mode #screensaver:not(.has-wallpaper):not(.xmas-has-slideshow) .saver
 
 #screensaver.xmas-has-slideshow .saver-member-name {
     text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85), 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+
+
+/* ── 7. CLASSIC CHRISTMAS INLINE SVG DECORATIONS (LIGHTWEIGHT & STATIC) ──── */
+.xmas-header-ornament {
+    display: inline-flex;
+    align-items: center;
+    pointer-events: none !important;
+    user-select: none;
+    flex-shrink: 0;
+    opacity: 0.92;
+}
+
+.xmas-header-ornament--right {
+    margin-left: auto;
+}
+
+.xmas-header-ornament--inline {
+    margin-left: 10px;
+}
+
+.xmas-nav-accent {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none !important;
+    user-select: none;
+    opacity: 0.9;
+}
+
+.xmas-card-corner-tr {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    pointer-events: none !important;
+    user-select: none;
+    z-index: 2;
+    opacity: 0.92;
+}
+
+#screensaver .xmas-saver-corner {
+    position: absolute !important;
+    top: 0;
+    width: 148px;
+    height: 92px;
+    pointer-events: none !important;
+    user-select: none;
+    z-index: 3;
+    opacity: 0.92;
+}
+
+#screensaver .xmas-saver-corner--tl {
+    left: 0;
+}
+
+#screensaver .xmas-saver-corner--tr {
+    right: 0;
+}
+
+#screensaver .xmas-saver-badge .xmas-badge-holly {
+    display: inline-flex;
+    align-items: center;
+    pointer-events: none;
 }

@@ -181,94 +181,56 @@ function initScreensaverSlideshow(screensaver) {
     }
 }
 
-function createHollySvg(width = 38, height = 24) {
-    return `<svg width="${width}" height="${height}" viewBox="0 0 44 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M19 15 C12 5, 3 5, 1 11 C5 12, 6 17, 3 21 C10 22, 15 19, 19 15 Z" fill="#1F5E3B" stroke="#123822" stroke-width="1"/>
-        <path d="M25 15 C32 5, 41 5, 43 11 C39 12, 38 17, 41 21 C34 22, 29 19, 25 15 Z" fill="#277349" stroke="#123822" stroke-width="1"/>
-        <path d="M8 12.5 L17 15 M36 12.5 L27 15" stroke="#D4AF37" stroke-width="1" stroke-linecap="round" opacity="0.8"/>
-        <circle cx="22" cy="13.5" r="3.5" fill="#C9353B"/>
-        <circle cx="18.5" cy="18.2" r="3" fill="#9E2A2B"/>
-        <circle cx="25.5" cy="18.2" r="3" fill="#9E2A2B"/>
-        <circle cx="21" cy="12.3" r="1" fill="#FFD6D6"/>
+function createMinimalStarCrestSvg(size = 18) {
+    return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2 L14.1 9.9 L22 12 L14.1 14.1 L12 22 L9.9 14.1 L2 12 L9.9 9.9 Z" fill="#E5C158"/>
+        <path d="M12 5.5 L12 18.5 M5.5 12 L18.5 12" stroke="#FFF8EB" stroke-width="0.9" stroke-linecap="round" opacity="0.65"/>
+        <circle cx="12" cy="12" r="2" fill="#9E2A2B" stroke="#FFF8EB" stroke-width="0.8"/>
     </svg>`;
 }
 
-function createHeaderFestiveSvg() {
-    return `<svg width="62" height="28" viewBox="0 0 66 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- Candy Cane -->
-        <path d="M14 25 V11 C14 6.5, 21 6.5, 21 11" stroke="#FFFDF8" stroke-width="3.6" stroke-linecap="round"/>
-        <path d="M14 25 V11 C14 6.5, 21 6.5, 21 11" stroke="#B53338" stroke-width="3.6" stroke-dasharray="3 3" stroke-linecap="round"/>
-        <!-- Pine & Holly -->
-        <path d="M36 16 C30 7, 22 7, 20 13 C24 14, 25 18, 22 21 C28 22, 33 19, 36 16 Z" fill="#1F5E3B" stroke="#123822" stroke-width="1"/>
-        <path d="M40 16 C46 7, 54 7, 56 13 C52 14, 51 18, 54 21 C48 22, 43 19, 40 16 Z" fill="#277349" stroke="#123822" stroke-width="1"/>
-        <circle cx="38" cy="15" r="3.4" fill="#C9353B"/>
-        <circle cx="34.8" cy="19.2" r="2.8" fill="#9E2A2B"/>
-        <circle cx="41.2" cy="19.2" r="2.8" fill="#9E2A2B"/>
-        <!-- Mini Gold Star -->
-        <path d="M60 6 L61.3 9.4 L64.8 9.6 L62.1 11.8 L63 15.2 L60 13.3 L57 15.2 L57.9 11.8 L55.2 9.6 L58.7 9.4 Z" fill="#E5C158"/>
+function createHeaderCrestSvg() {
+    return `<svg width="52" height="22" viewBox="0 0 52 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M2 11 H15 M37 11 H50" stroke="#D4AF37" stroke-width="1" stroke-linecap="round" opacity="0.55"/>
+        <path d="M26 2 L27.9 9.1 L35 11 L27.9 12.9 L26 20 L24.1 12.9 L17 11 L24.1 9.1 Z" fill="#E5C158"/>
+        <path d="M21 6 L31 16 M31 6 L21 16" stroke="#D4AF37" stroke-width="0.9" stroke-linecap="round" opacity="0.65"/>
+        <circle cx="26" cy="11" r="2.1" fill="#9E2A2B" stroke="#FFF8EB" stroke-width="0.7"/>
     </svg>`;
 }
 
-function createStageCornerSvg(isRight = false) {
-    const transform = isRight ? 'transform="scale(-1, 1) translate(-136, 0)"' : '';
-    return `<svg width="136" height="54" viewBox="0 0 136 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+function createStylizedCornerGarlandSvg(isRight = false, width = 148, height = 64) {
+    const transform = isRight ? 'transform="scale(-1, 1) translate(-160, 0)"' : '';
+    return `<svg width="${width}" height="${height}" viewBox="0 0 160 70" fill="none" xmlns="http://www.w3.org/2000/svg">
         <g ${transform}>
-            <path d="M0 7 C30 9, 64 13, 108 3" stroke="#16422A" stroke-width="3.8" stroke-linecap="round"/>
-            <path d="M10 8 C15 18, 8 25, 3 30 M28 10 C33 20, 26 26, 20 30 M48 11 C53 20, 46 25, 40 28 M70 9 C75 18, 69 22, 63 25 M92 6 C96 14, 90 18, 84 20" stroke="#246B44" stroke-width="2" stroke-linecap="round"/>
-            <line x1="16" y1="11" x2="16" y2="27" stroke="#D4AF37" stroke-width="1.2"/>
-            <circle cx="16" cy="34" r="7" fill="#B53338" stroke="#E5C158" stroke-width="1.2"/>
-            <rect x="14" y="25.5" width="4" height="2.2" rx="0.8" fill="#E5C158"/>
-            <circle cx="14" cy="31.5" r="1.6" fill="#FFD6D6" opacity="0.65"/>
-            <line x1="60" y1="10" x2="60" y2="20" stroke="#D4AF37" stroke-width="1.1"/>
-            <path d="M60 20 C56 20, 54.5 24, 54 28 H66 C65.5 24, 64 20, 60 20 Z" fill="#E5C158" stroke="#B68D40" stroke-width="0.9"/>
-            <circle cx="60" cy="29.5" r="1.6" fill="#B68D40"/>
-            <circle cx="34" cy="11" r="2.4" fill="#C9353B"/>
-            <circle cx="38" cy="13.2" r="2.1" fill="#9E2A2B"/>
-            <circle cx="80" cy="10" r="2.2" fill="#C9353B"/>
+            <!-- Stylized Pine Bough -->
+            <path d="M0 8 C38 11, 78 16, 134 4" stroke="#18472E" stroke-width="4.2" stroke-linecap="round"/>
+            <path d="M10 9 C15 21, 8 28, 2 34 M28 11 C34 23, 27 30, 20 35 M48 13 C54 24, 47 30, 40 34 M72 12 C77 22, 71 27, 65 30 M98 10 C102 19, 96 24, 90 26 M122 6 C125 14, 120 18, 114 20" stroke="#246843" stroke-width="2" stroke-linecap="round"/>
+            <!-- Subtle Gold Ribbon Sweep -->
+            <path d="M4 13 C34 21, 74 9, 124 11" stroke="#E5C158" stroke-width="1.2" stroke-linecap="round" opacity="0.8"/>
+            <!-- Hanging Faceted Ornament -->
+            <line x1="22" y1="13" x2="22" y2="30" stroke="#D4AF37" stroke-width="1.1"/>
+            <circle cx="22" cy="39" r="8.5" fill="#9E2A2B" stroke="#E5C158" stroke-width="1.3"/>
+            <rect x="19.5" y="29" width="5" height="2.4" rx="0.9" fill="#E5C158"/>
+            <path d="M18.5 36.5 A4.5 4.5 0 0 1 22.5 33.5" stroke="#FFD6D6" stroke-width="1.2" stroke-linecap="round" opacity="0.65"/>
+            <!-- Delicate Hanging Star -->
+            <line x1="68" y1="12" x2="68" y2="23" stroke="#D4AF37" stroke-width="1"/>
+            <path d="M68 23 L69.5 27.5 L74 29 L69.5 30.5 L68 35 L66.5 30.5 L62 29 L66.5 27.5 Z" fill="#E5C158"/>
+            <!-- Holly Berry Cluster -->
+            <circle cx="42" cy="14" r="2.6" fill="#B53338"/>
+            <circle cx="46.5" cy="16.5" r="2.3" fill="#9E2A2B"/>
+            <circle cx="92" cy="11" r="2.3" fill="#B53338"/>
         </g>
     </svg>`;
 }
 
-function createCornerOrnamentSvg() {
-    return `<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M62 5 C46 5, 34 11, 24 22" stroke="#194D31" stroke-width="3" stroke-linecap="round"/>
-        <path d="M58 8 C48 15, 38 16, 30 18 M53 13 C50 23, 42 28, 35 31 M42 10 C35 10, 29 14, 24 19" stroke="#277349" stroke-width="1.9" stroke-linecap="round"/>
-        <line x1="48" y1="15" x2="48" y2="30" stroke="#D4AF37" stroke-width="1.3"/>
-        <circle cx="48" cy="38" r="8" fill="#B53338" stroke="#E5C158" stroke-width="1.3"/>
-        <rect x="45.5" y="28.5" width="5" height="2.6" rx="0.9" fill="#E5C158"/>
-        <circle cx="45.5" cy="35.5" r="2" fill="#FFD6D6" opacity="0.65"/>
-        <line x1="33" y1="16" x2="33" y2="25" stroke="#D4AF37" stroke-width="1.1"/>
-        <path d="M33 25 C29.5 25, 28 28.5, 27.5 32 H38.5 C38 28.5, 36.5 25, 33 25 Z" fill="#E5C158" stroke="#B68D40" stroke-width="0.9"/>
-        <circle cx="35" cy="16" r="2.6" fill="#C9353B"/>
-        <circle cx="39.5" cy="18.5" r="2.3" fill="#9E2A2B"/>
-    </svg>`;
-}
-
-function createSaverCornerSvg(isRight = false) {
-    const transform = isRight ? 'transform="scale(-1, 1) translate(-188, 0)"' : '';
-    return `<svg width="188" height="114" viewBox="0 0 188 114" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <g ${transform}>
-            <path d="M0 12 C42 15, 88 22, 148 5" stroke="#16422A" stroke-width="5" stroke-linecap="round"/>
-            <path d="M14 13 C22 28, 12 38, 4 46 M38 16 C46 31, 36 41, 28 48 M66 18 C74 33, 64 41, 56 46 M96 15 C103 29, 95 37, 87 41 M126 10 C131 23, 124 30, 116 33" stroke="#246B44" stroke-width="2.6" stroke-linecap="round"/>
-            <!-- Crimson Glass Bauble -->
-            <line x1="44" y1="18" x2="44" y2="42" stroke="#D4AF37" stroke-width="1.4"/>
-            <circle cx="44" cy="53" r="11" fill="#B53338" stroke="#E5C158" stroke-width="1.4"/>
-            <rect x="41" y="40" width="6" height="3.2" rx="1" fill="#E5C158"/>
-            <circle cx="40.5" cy="49.5" r="2.7" fill="#FFD6D6" opacity="0.65"/>
-            <!-- Gold Jingle Bell -->
-            <line x1="98" y1="16" x2="98" y2="33" stroke="#D4AF37" stroke-width="1.3"/>
-            <path d="M98 33 C92 33, 89.5 39, 88.5 45 H107.5 C106.5 39, 104 33, 98 33 Z" fill="#E5C158" stroke="#B68D40" stroke-width="1.1"/>
-            <circle cx="98" cy="47" r="2.3" fill="#B68D40"/>
-            <!-- Secondary Emerald Bauble -->
-            <line x1="138" y1="8" x2="138" y2="24" stroke="#D4AF37" stroke-width="1.2"/>
-            <circle cx="138" cy="31" r="7" fill="#1F5E3B" stroke="#E5C158" stroke-width="1.2"/>
-            <rect x="136" y="22.5" width="4" height="2.2" rx="0.8" fill="#E5C158"/>
-            <!-- Holly Berries -->
-            <circle cx="26" cy="17" r="3.2" fill="#C9353B"/>
-            <circle cx="31" cy="20" r="2.8" fill="#9E2A2B"/>
-            <circle cx="78" cy="19" r="3" fill="#C9353B"/>
-            <circle cx="82.5" cy="21.5" r="2.6" fill="#9E2A2B"/>
-        </g>
+function createMinimalCornerCrestSvg() {
+    return `<svg width="46" height="46" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M46 4 C34 4, 24 9, 16 17" stroke="#246843" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+        <path d="M44 6 C38 11, 31 12, 25 13 M38 10 C35 16, 30 19, 25 21" stroke="#D4AF37" stroke-width="1" stroke-linecap="round" opacity="0.7"/>
+        <path d="M35 15 L36.5 20.5 L42 22 L36.5 23.5 L35 29 L33.5 23.5 L28 22 L33.5 20.5 Z" fill="#E5C158" opacity="0.92"/>
+        <circle cx="35" cy="22" r="1.8" fill="#9E2A2B"/>
+        <circle cx="27" cy="12" r="2" fill="#B53338"/>
+        <circle cx="30.5" cy="14" r="1.8" fill="#9E2A2B"/>
     </svg>`;
 }
 
@@ -276,33 +238,33 @@ function decorateAppChrome() {
     // Clean up any legacy bottom nav stocking if present
     document.querySelectorAll('.xmas-nav-accent').forEach((el) => el.remove());
 
-    // Top-left & top-right pine garland corners on .main-stage
+    // Top-left & top-right stylized pine & gold-ribbon corner garlands on .main-stage
     const mainStage = document.querySelector('.main-stage');
     if (mainStage) {
         if (!mainStage.querySelector('.xmas-stage-corner--tl')) {
             const tl = document.createElement('div');
             tl.className = 'xmas-stage-corner xmas-stage-corner--tl';
             tl.setAttribute('aria-hidden', 'true');
-            tl.innerHTML = createStageCornerSvg(false);
+            tl.innerHTML = createStylizedCornerGarlandSvg(false, 136, 56);
             mainStage.appendChild(tl);
         }
         if (!mainStage.querySelector('.xmas-stage-corner--tr')) {
             const tr = document.createElement('div');
             tr.className = 'xmas-stage-corner xmas-stage-corner--tr';
             tr.setAttribute('aria-hidden', 'true');
-            tr.innerHTML = createStageCornerSvg(true);
+            tr.innerHTML = createStylizedCornerGarlandSvg(true, 136, 56);
             mainStage.appendChild(tr);
         }
     }
 
-    // Page headers festive candy-cane + holly + gold star sprig
+    // Page headers minimalist holiday star/snowflake crest
     document.querySelectorAll('.page-header').forEach((header) => {
         if (header.querySelector('.xmas-header-ornament')) return;
         const hasRightButton = !!header.querySelector('.icon-btn-ghost');
         const ornament = document.createElement('span');
         ornament.className = `xmas-header-ornament ${hasRightButton ? 'xmas-header-ornament--inline' : 'xmas-header-ornament--right'}`;
         ornament.setAttribute('aria-hidden', 'true');
-        ornament.innerHTML = createHeaderFestiveSvg();
+        ornament.innerHTML = createHeaderCrestSvg();
         if (hasRightButton) {
             const title = header.querySelector('.page-title');
             if (title) {
@@ -315,13 +277,13 @@ function decorateAppChrome() {
         }
     });
 
-    // Modals, popovers & featured cards top-right pine, bell & ornament trim
+    // Modals, popovers & featured cards minimalist corner crest
     document.querySelectorAll('.modal-card, .conn-card, .critical-card, .wp-qr-card, .survey-card').forEach((card) => {
         if (card.querySelector('.xmas-card-corner-tr')) return;
         const corner = document.createElement('div');
         corner.className = 'xmas-card-corner-tr';
         corner.setAttribute('aria-hidden', 'true');
-        corner.innerHTML = createCornerOrnamentSvg();
+        corner.innerHTML = createMinimalCornerCrestSvg();
         card.appendChild(corner);
     });
 }
@@ -381,13 +343,13 @@ function createCardLightsSvg() {
     ];
     const bulbMarkup = bulbs.map((b) => `
         <g transform="translate(${b.x}, ${b.y})">
-            <circle class="xmas-bulb-halo ${b.cls}" cx="0" cy="6" r="7.5"/>
-            <rect class="xmas-bulb-cap" x="-2" y="-1" width="4" height="3" rx="0.8"/>
-            <path class="xmas-bulb ${b.cls}" d="M0 2 C-3.2 2, -3.8 6.5, 0 10 C3.8 6.5, 3.2 2, 0 2 Z"/>
+            <circle class="xmas-bulb-halo ${b.cls}" cx="0" cy="7.5" r="9.5"/>
+            <rect class="xmas-bulb-cap" x="-2.4" y="-1" width="4.8" height="3.5" rx="1"/>
+            <path class="xmas-bulb ${b.cls}" d="M0 2.5 C-4.3 2.5, -5 8.5, 0 13 C5 8.5, 4.3 2.5, 0 2.5 Z"/>
         </g>
     `).join('');
 
-    return `<svg viewBox="0 0 240 24" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    return `<svg viewBox="0 0 240 28" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
         <path class="xmas-lights-wire" d="M0,4 Q24,12 56,8 T120,8 T184,8 Q214,11 240,4" fill="none" stroke-width="1.6" stroke-linecap="round"/>
         ${bulbMarkup}
     </svg>`;
@@ -405,8 +367,8 @@ function decorateMemberCards() {
 }
 
 function initChristmasTheme() {
-    // 1. Clean up any duplicate or legacy snow layers so strictly ONE root overlay exists
-    document.querySelectorAll('.xmas-snow-layer').forEach((el) => el.remove());
+    // 1. Clean up any duplicate or legacy snow layers AND per-view snowdrifts
+    document.querySelectorAll('.xmas-snow-layer, .xmas-snow-bank').forEach((el) => el.remove());
     const existingGlobal = document.querySelectorAll('.xmas-global-snow-layer');
     existingGlobal.forEach((el, idx) => {
         if (idx > 0 || el.parentElement !== document.body) {
@@ -414,7 +376,7 @@ function initChristmasTheme() {
         }
     });
 
-    // 2. Mount single unified global snowfall layer at document body root
+    // 2. Mount single unified global snowfall + bottom snowdrift overlay at document body root
     let snowLayer = document.body.querySelector('#xmas-global-snow-layer') || document.body.querySelector('.xmas-global-snow-layer');
     if (!snowLayer) {
         snowLayer = createSnowLayer();
@@ -422,7 +384,12 @@ function initChristmasTheme() {
         document.body.appendChild(snowLayer);
     }
 
-    // 2b. Add lightweight flying Santa & sleigh inside the global non-interactive overlay
+    // 2b. Single unified bottom snowdrift inside the root overlay
+    if (!snowLayer.querySelector('.xmas-snow-bank')) {
+        snowLayer.appendChild(createSnowBank());
+    }
+
+    // 2c. Lightweight flying Santa & sleigh inside the global non-interactive overlay
     if (!snowLayer.querySelector('.xmas-santa-sleigh')) {
         const santa = document.createElement('div');
         santa.className = 'xmas-santa-sleigh';
@@ -431,16 +398,10 @@ function initChristmasTheme() {
         snowLayer.appendChild(santa);
     }
 
-    // 3. Bottom snowdrift across main app views (.main-stage)
-    const mainStage = document.querySelector('.main-stage');
-    if (mainStage && !mainStage.querySelector('.xmas-snow-bank')) {
-        mainStage.appendChild(createSnowBank());
-    }
-
-    // 4. Classic Christmas SVG accents across headers, nav rail, and modals
+    // 3. Classic Christmas SVG accents across headers, top corners, and modals
     decorateAppChrome();
 
-    // 4b. State-driven Christmas string lights on member cards (kept in sync on re-renders)
+    // 4. State-driven Christmas string lights on member cards (kept in sync on re-renders)
     decorateMemberCards();
     const gridContainer = document.getElementById('grid-container');
     if (gridContainer && !gridContainer._xmasLightsObserved) {
@@ -449,25 +410,22 @@ function initChristmasTheme() {
         gridContainer._xmasLightsObserved = true;
     }
 
-    // 5. Screensaver snowdrift, corner pine garlands, greeting & wallpaper slideshow
+    // 5. Screensaver corner pine garlands, greeting & wallpaper slideshow
     const screensaver = document.getElementById('screensaver');
     if (screensaver) {
         initScreensaverSlideshow(screensaver);
-        if (!screensaver.querySelector('.xmas-snow-bank')) {
-            screensaver.appendChild(createSnowBank());
-        }
         if (!screensaver.querySelector('.xmas-saver-corner--tl')) {
             const tl = document.createElement('div');
             tl.className = 'xmas-saver-corner xmas-saver-corner--tl';
             tl.setAttribute('aria-hidden', 'true');
-            tl.innerHTML = createSaverCornerSvg(false);
+            tl.innerHTML = createStylizedCornerGarlandSvg(false, 188, 84);
             screensaver.appendChild(tl);
         }
         if (!screensaver.querySelector('.xmas-saver-corner--tr')) {
             const tr = document.createElement('div');
             tr.className = 'xmas-saver-corner xmas-saver-corner--tr';
             tr.setAttribute('aria-hidden', 'true');
-            tr.innerHTML = createSaverCornerSvg(true);
+            tr.innerHTML = createStylizedCornerGarlandSvg(true, 188, 84);
             screensaver.appendChild(tr);
         }
         const saverClock = screensaver.querySelector('.saver-clock');
@@ -476,9 +434,9 @@ function initChristmasTheme() {
             badge.className = 'xmas-saver-badge';
             badge.setAttribute('aria-hidden', 'true');
             badge.innerHTML = `
-                <span class="xmas-badge-holly">${createHollySvg(24, 16)}</span>
+                <span class="xmas-badge-holly">${createMinimalStarCrestSvg(16)}</span>
                 <span>Merry Christmas</span>
-                <span class="xmas-badge-holly">${createHollySvg(24, 16)}</span>
+                <span class="xmas-badge-holly">${createMinimalStarCrestSvg(16)}</span>
             `;
             saverClock.insertBefore(badge, saverClock.firstChild);
         }

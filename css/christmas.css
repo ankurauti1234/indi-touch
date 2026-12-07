@@ -167,26 +167,17 @@ body.light-mode.screensaver-active #screensaver.has-wallpaper ~ .xmas-global-sno
 }
 
 
-/* ── 3. ORGANIC LAYERED BOTTOM SNOWDRIFT (.main-stage & #screensaver) ─────── */
-.main-stage .xmas-snow-bank,
-#screensaver .xmas-snow-bank {
-    position: absolute !important;
+/* ── 3. UNIFIED ORGANIC LAYERED BOTTOM SNOWDRIFT (INSIDE ROOT OVERLAY) ─────── */
+.xmas-global-snow-layer .xmas-snow-bank {
+    position: fixed !important;
     left: 0;
     right: 0;
     bottom: 0;
+    height: 30px;
     pointer-events: none !important;
     user-select: none;
     overflow: hidden;
-}
-
-.main-stage .xmas-snow-bank {
-    height: 26px;
-    z-index: 12;
-}
-
-#screensaver .xmas-snow-bank {
-    height: 38px;
-    z-index: 2;
+    z-index: 1;
 }
 
 .xmas-snow-bank svg {
@@ -196,18 +187,14 @@ body.light-mode.screensaver-active #screensaver.has-wallpaper ~ .xmas-global-sno
 }
 
 .xmas-snow-ridge-back {
-    fill: rgba(226, 238, 240, 0.2);
+    fill: rgba(226, 238, 240, 0.22);
 }
 
 .xmas-snow-ridge-front {
-    fill: rgba(246, 251, 253, 0.42);
-    stroke: rgba(255, 255, 255, 0.38);
+    fill: rgba(246, 251, 253, 0.48);
+    stroke: rgba(255, 255, 255, 0.4);
     stroke-width: 1.25px;
     vector-effect: non-scaling-stroke;
-}
-
-#screensaver .xmas-snow-ridge-front {
-    fill: rgba(246, 251, 253, 0.55);
 }
 
 body.light-mode .xmas-snow-ridge-back {
@@ -219,14 +206,14 @@ body.light-mode .xmas-snow-ridge-front {
     stroke: rgba(255, 255, 255, 0.98);
 }
 
-body.light-mode #screensaver.xmas-has-slideshow .xmas-snow-ridge-back,
-body.light-mode #screensaver.has-wallpaper .xmas-snow-ridge-back {
+body.light-mode.xmas-saver-photo .xmas-snow-ridge-back,
+body.light-mode.screensaver-active .xmas-snow-ridge-back {
     fill: rgba(226, 238, 240, 0.24);
 }
 
-body.light-mode #screensaver.xmas-has-slideshow .xmas-snow-ridge-front,
-body.light-mode #screensaver.has-wallpaper .xmas-snow-ridge-front {
-    fill: rgba(246, 251, 253, 0.55);
+body.light-mode.xmas-saver-photo .xmas-snow-ridge-front,
+body.light-mode.screensaver-active .xmas-snow-ridge-front {
+    fill: rgba(246, 251, 253, 0.52);
     stroke: rgba(255, 255, 255, 0.42);
 }
 
@@ -844,7 +831,7 @@ body.light-mode #screensaver:not(.has-wallpaper):not(.xmas-has-slideshow) .saver
     top: 0;
     left: 0;
     right: 0;
-    height: 24px;
+    height: 28px;
     pointer-events: none !important;
     user-select: none;
     z-index: 2;

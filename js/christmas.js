@@ -51,9 +51,9 @@ function createSnowBank() {
     bank.className = 'xmas-snow-bank';
     bank.setAttribute('aria-hidden', 'true');
     bank.innerHTML = `
-        <svg viewBox="0 0 1200 28" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-            <path class="xmas-snow-ridge-back" d="M0,18 C140,8 280,22 440,14 C600,6 760,22 920,13 C1050,6 1135,16 1200,12 L1200,28 L0,28 Z"/>
-            <path class="xmas-snow-ridge-front" d="M0,22 C180,14 340,25 520,17 C700,10 860,24 1030,17 C1110,14 1165,20 1200,18 L1200,28 L0,28 Z"/>
+        <svg viewBox="0 0 1200 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path class="xmas-snow-ridge-back" d="M0,22 C95,8 175,38 295,28 C410,18 485,4 615,24 C735,42 825,14 955,20 C1060,25 1130,6 1200,18 L1200,60 L0,60 Z"/>
+            <path class="xmas-snow-ridge-front" d="M0,36 C125,24 215,46 355,34 C465,24 560,44 695,30 C815,18 910,44 1045,33 C1115,27 1160,38 1200,30 L1200,60 L0,60 Z"/>
         </svg>
     `;
     return bank;

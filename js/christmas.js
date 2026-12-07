@@ -280,13 +280,67 @@ function decorateAppChrome() {
     });
 }
 
+function createSantaSleighSvg() {
+    return `<svg width="200" height="62" viewBox="0 0 220 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Reins -->
+        <path d="M62 42 C92 38, 126 32, 168 29" stroke="#E5C158" stroke-width="1.2" opacity="0.85"/>
+        <path d="M62 45 C95 42, 130 37, 174 34" stroke="#E5C158" stroke-width="1" opacity="0.7"/>
+
+        <!-- Lead Reindeer -->
+        <g transform="translate(154, 14)">
+            <ellipse cx="22" cy="22" rx="11" ry="5.5" fill="#7A4E2D"/>
+            <path d="M29 19 L35 9 L41 11 L36 20 Z" fill="#7A4E2D"/>
+            <circle cx="41.5" cy="11" r="2" fill="#E53935"/>
+            <path d="M34 9 L31 2 M34 6 L37 3 M36 9 L39 2" stroke="#D4AF37" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M14 25 L9 34 M19 26 L18 35 M27 25 L31 33 M30 24 L36 30" stroke="#5E3A20" stroke-width="2" stroke-linecap="round"/>
+        </g>
+
+        <!-- Second Reindeer -->
+        <g transform="translate(110, 20)">
+            <ellipse cx="22" cy="22" rx="10.5" ry="5" fill="#8C5B35"/>
+            <path d="M28 19 L34 10 L39 12 L35 20 Z" fill="#8C5B35"/>
+            <path d="M33 10 L30 3 M35 10 L38 4" stroke="#D4AF37" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M14 25 L10 34 M19 26 L18 35 M27 25 L31 33" stroke="#6B4324" stroke-width="1.9" stroke-linecap="round"/>
+        </g>
+
+        <!-- Sleigh Runners -->
+        <path d="M10 56 H64 C72 56, 77 51, 76 45" stroke="#E5C158" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M24 56 L26 48 M52 56 L52 48" stroke="#D4AF37" stroke-width="2" stroke-linecap="round"/>
+
+        <!-- Gift Sack -->
+        <circle cx="24" cy="36" r="9.5" fill="#1F5E3B" stroke="#D4AF37" stroke-width="1.1"/>
+        <path d="M20 27 L28 27" stroke="#E5C158" stroke-width="1.5" stroke-linecap="round"/>
+
+        <!-- Santa -->
+        <circle cx="44" cy="33" r="6" fill="#B53338"/>
+        <circle cx="45" cy="24.5" r="4.2" fill="#FAD7B8"/>
+        <path d="M41 25 C41 29, 48 29, 49 25 Z" fill="#FFFDF8"/>
+        <path d="M40.5 23 C42 16, 48 16, 49 23 Z" fill="#B53338"/>
+        <circle cx="41" cy="17.5" r="1.6" fill="#FFFDF8"/>
+
+        <!-- Sleigh Body -->
+        <path d="M14 34 C16 46, 24 50, 38 50 H60 C66 50, 70 44, 68 38 C63 40, 56 39, 51 39 H32 C24 39, 19 37, 14 34 Z" fill="#9E2A2B" stroke="#E5C158" stroke-width="1.4"/>
+    </svg>`;
+}
+
 function initChristmasTheme() {
     // 1. Clean up any legacy per-view snow layers if present
     document.querySelectorAll('.xmas-snow-layer').forEach((el) => el.remove());
 
     // 2. Mount single unified global snowfall layer at document body root
-    if (!document.body.querySelector('.xmas-global-snow-layer')) {
-        document.body.appendChild(createSnowLayer());
+    let snowLayer = document.body.querySelector('.xmas-global-snow-layer');
+    if (!snowLayer) {
+        snowLayer = createSnowLayer();
+        document.body.appendChild(snowLayer);
+    }
+
+    // 2b. Add lightweight flying Santa & sleigh inside the global non-interactive overlay
+    if (!snowLayer.querySelector('.xmas-santa-sleigh')) {
+        const santa = document.createElement('div');
+        santa.className = 'xmas-santa-sleigh';
+        santa.setAttribute('aria-hidden', 'true');
+        santa.innerHTML = createSantaSleighSvg();
+        snowLayer.appendChild(santa);
     }
 
     // 3. Bottom snowdrift across main app views (.main-stage)

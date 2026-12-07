@@ -132,6 +132,40 @@ body.light-mode.screensaver-active #screensaver.has-wallpaper ~ .xmas-global-sno
     display: none !important;
 }
 
+/* ── 2b. FLYING SANTA & SLEIGH (PURE CSS GPU-ACCELERATED FLY-BY) ──────────── */
+@keyframes xmasSantaFly {
+    0% {
+        transform: translate3d(-260px, 28px, 0) rotate(-3deg);
+        opacity: 0;
+    }
+    4% {
+        opacity: 0.88;
+    }
+    34% {
+        opacity: 0.88;
+    }
+    40% {
+        transform: translate3d(calc(100vw + 260px), -26px, 0) rotate(-6deg);
+        opacity: 0;
+    }
+    100% {
+        transform: translate3d(calc(100vw + 260px), -26px, 0) rotate(-6deg);
+        opacity: 0;
+    }
+}
+
+.xmas-santa-sleigh {
+    position: absolute;
+    top: 9%;
+    left: 0;
+    width: 200px;
+    height: 62px;
+    pointer-events: none !important;
+    user-select: none;
+    will-change: transform, opacity;
+    animation: xmasSantaFly 26s linear 2s infinite;
+}
+
 
 /* ── 3. ORGANIC LAYERED BOTTOM SNOWDRIFT (.main-stage & #screensaver) ─────── */
 .main-stage .xmas-snow-bank,
@@ -788,96 +822,4 @@ body.light-mode #screensaver:not(.has-wallpaper):not(.xmas-has-slideshow) .saver
     display: inline-flex;
     align-items: center;
     pointer-events: none;
-}
-
-
-/* ── 8. SPLASH LOADING, ONBOARDING WIZARD & ON-SCREEN KEYBOARD ────────────── */
-#app-loading {
-    background:
-        radial-gradient(circle at 50% 42%, rgba(212, 175, 55, 0.1) 0%, transparent 52%),
-        linear-gradient(165deg, #091410 0%, #0E1D18 100%);
-}
-
-body.light-mode #app-loading {
-    background:
-        radial-gradient(circle at 50% 42%, rgba(182, 141, 64, 0.14) 0%, transparent 52%),
-        linear-gradient(165deg, #FAF4E8 0%, #EFE4D0 100%);
-}
-
-#app-loading .loading-logo {
-    color: var(--primary);
-    filter: none;
-    text-shadow: 0 0 28px rgba(212, 175, 55, 0.28);
-}
-
-/* Onboarding Wizard */
-#onboarding-layer .wizard-card::before {
-    background: radial-gradient(circle at 30% 30%, rgba(212, 175, 55, 0.08) 0%, transparent 45%);
-}
-
-#onboarding-layer .setup-btn,
-#onboarding-layer .btn-next:not(:disabled) {
-    background: linear-gradient(145deg, var(--xmas-crimson-bright), var(--xmas-crimson));
-    color: #FFFDF8;
-    border: 1px solid rgba(229, 193, 88, 0.45);
-}
-
-body.light-mode #onboarding-layer .wizard-card,
-body.light-mode #onboarding-layer .welcome-left {
-    background: linear-gradient(165deg, #FAF4E8 0%, #EFE4D0 100%);
-}
-
-/* On-Screen Keyboard (OSK) */
-#osk-container,
-#osk-container.numeric-mode {
-    background-color: #0C1A15;
-    border-top: 1px solid var(--xmas-gold-border);
-}
-
-#osk-container .osk-key {
-    background: #142620;
-    color: #F7F3E9;
-    border: 1px solid rgba(212, 175, 55, 0.14);
-}
-
-#osk-container .osk-key.wide {
-    background: #1A3129;
-}
-
-#osk-container .osk-key.action {
-    background: var(--xmas-crimson);
-    color: #FFF8EB;
-    border-color: rgba(229, 193, 88, 0.45);
-}
-
-#osk-container .osk-key.shift-active {
-    background: var(--xmas-gold-soft);
-    color: #181205;
-}
-
-body.light-mode #osk-container,
-body.light-mode #osk-container.numeric-mode {
-    background-color: #EFE5D3;
-    border-top: 1px solid rgba(182, 141, 64, 0.35);
-}
-
-body.light-mode #osk-container .osk-key {
-    background: #FFFDF8;
-    color: #182920;
-    border: 1px solid rgba(182, 141, 64, 0.28);
-}
-
-body.light-mode #osk-container .osk-key.wide {
-    background: #F2E8D5;
-}
-
-body.light-mode #osk-container .osk-key.action {
-    background: #9E2A2B;
-    color: #FFFDF8;
-    border-color: #B68D40;
-}
-
-body.light-mode #osk-container .osk-key.shift-active {
-    background: #1B4332;
-    color: #FFFDF8;
 }

@@ -1,7 +1,14 @@
-/* css/christmas.css — Nordic Holiday Edition
- * Scoped strictly to #app-frame, #screensaver, and post-onboarding popovers/toasts
- * so #onboarding-layer and #app-loading remain 100% untouched.
+/* css/christmas.css — Nordic Holiday Luxury Edition
+ * Advanced theming: layered glassmorphism, metallic conic rims, frosted snow caps,
+ * holly accents, aurora backdrop, and 3-layer parallax lockscreen.
+ * Strictly scoped away from #onboarding-layer and #app-loading.
  */
+
+@property --xmas-aurora-shift {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
 
 /* ── 1. Scoped Design Tokens (Dark: Midnight Evergreen & Champagne Gold) ── */
 #app-frame,
@@ -10,33 +17,33 @@
 #toast-container,
 #usb-warning-overlay,
 #wifi-warning-overlay {
-    --bg-app: #071310;
-    --bg-surface: #0B1B16;
-    --bg-surface-container-low: #10241D;
-    --bg-surface-container: #142B23;
-    --bg-surface-container-high: #1B372D;
-    --bg-card: #132820;
-    --bg-card-hover: #1B372D;
+    --bg-app: #06120E;
+    --bg-surface: #0A1B15;
+    --bg-surface-container-low: #0F231C;
+    --bg-surface-container: #132A22;
+    --bg-surface-container-high: #1A362C;
+    --bg-card: rgba(18, 42, 33, 0.86);
+    --bg-card-hover: rgba(27, 60, 48, 0.94);
 
-    --text-main: #F7F3EA;
-    --text-sub: #A5C0B3;
+    --text-main: #FBF7EE;
+    --text-sub: #A9C4B7;
 
     --primary: #F3C969;
-    --on-primary: #2B1B00;
-    --primary-container: #8C1D2C;
-    --on-primary-container: #FFE8EB;
+    --on-primary: #291800;
+    --primary-container: #8F1B2B;
+    --on-primary-container: #FFE8EC;
 
-    --secondary-container: #1D3E32;
-    --on-secondary-container: #F9E7BE;
+    --secondary-container: #1B3E31;
+    --on-secondary-container: #FAE8C0;
 
-    --surface-variant: #25483B;
-    --on-surface-variant: #CFE0D7;
-    --outline: #6B9181;
-    --outline-variant: #234236;
+    --surface-variant: #25493B;
+    --on-surface-variant: #D3E4DB;
+    --outline: #6E9686;
+    --outline-variant: #244539;
     --error: #FF8A80;
     --on-error: #5C0F14;
 
-    --green-shadow: 0 8px 24px rgba(82, 214, 129, 0.25);
+    --green-shadow: 0 12px 30px rgba(62, 207, 132, 0.28);
     --green-border: #52D681;
 
     --sev-info: #F3C969;
@@ -44,274 +51,360 @@
     --sev-alert: #FF8A80;
     --sev-success: #7EE2A8;
 
-    --xmas-crimson: #B8293D;
-    --xmas-crimson-deep: #7E1726;
+    --xmas-crimson: #C4253B;
+    --xmas-crimson-deep: #7B1120;
     --xmas-gold: #F3C969;
-    --xmas-gold-soft: rgba(243, 201, 105, 0.16);
-    --xmas-pine-border: rgba(243, 201, 105, 0.14);
+    --xmas-gold-light: #FFF1C9;
+    --xmas-emerald: #4ADE80;
+    --xmas-pine-border: rgba(243, 201, 105, 0.16);
+    --xmas-specular: inset 0 1px 0 rgba(255, 248, 224, 0.14);
+    --xmas-candy: repeating-linear-gradient(
+        -45deg,
+        #C4253B 0px,
+        #C4253B 6px,
+        #F7EFE2 6px,
+        #F7EFE2 12px
+    );
 }
 
-/* ── 2. Scoped Light Mode Tokens (Frosted Porcelain & Holly Berry) ──────── */
+/* ── 2. Scoped Light Mode Tokens (Frosted Porcelain, Mint Pine & Royal Holly) ── */
 body.light-mode #app-frame,
 body.light-mode #critical-popover,
 body.light-mode #still-watching-popover,
 body.light-mode #toast-container,
 body.light-mode #usb-warning-overlay,
 body.light-mode #wifi-warning-overlay {
-    --bg-app: #F7F4EE;
-    --bg-surface: #EFEAE0;
+    --bg-app: #F6F2EA;
+    --bg-surface: #ECE6DA;
     --bg-surface-container-low: #FFFFFF;
-    --bg-surface-container: #F2EDE3;
-    --bg-surface-container-high: #E7E0D3;
-    --bg-card: #FFFFFF;
-    --bg-card-hover: #FAF7F0;
+    --bg-surface-container: #F4EFE5;
+    --bg-surface-container-high: #E8E1D3;
+    --bg-card: rgba(255, 255, 255, 0.9);
+    --bg-card-hover: #FCF9F2;
 
-    --text-main: #15251E;
-    --text-sub: #4F665B;
+    --text-main: #14261E;
+    --text-sub: #4D665A;
 
     --primary: #A61C31;
     --on-primary: #FFFFFF;
     --primary-container: #FBE6E9;
     --on-primary-container: #5C0B1A;
 
-    --secondary-container: #E1ECE5;
-    --on-secondary-container: #133125;
+    --secondary-container: #E0ECE5;
+    --on-secondary-container: #123124;
 
-    --surface-variant: #DCE5DF;
-    --on-surface-variant: #3D544A;
-    --outline: #859E92;
-    --outline-variant: #D7D0C3;
+    --surface-variant: #DBE5DF;
+    --on-surface-variant: #3B5449;
+    --outline: #839D90;
+    --outline-variant: #D6CFC1;
 
     --error: #B3261E;
     --on-error: #FFFFFF;
 
-    --green-shadow: 0 6px 18px rgba(34, 139, 84, 0.22);
-    --green-border: #228B54;
+    --green-shadow: 0 10px 24px rgba(27, 134, 79, 0.24);
+    --green-border: #1E8A52;
 
     --xmas-crimson: #A61C31;
-    --xmas-crimson-deep: #7A1121;
-    --xmas-gold: #C6922C;
-    --xmas-gold-soft: rgba(166, 28, 49, 0.09);
+    --xmas-crimson-deep: #781020;
+    --xmas-gold: #C69028;
+    --xmas-gold-light: #FFF4D6;
+    --xmas-emerald: #1E8A52;
     --xmas-pine-border: rgba(166, 28, 49, 0.14);
+    --xmas-specular: inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
 /* ── 3. App Frame & Winter Stage Atmosphere ─────────────────────────────── */
 #app-frame {
     background:
-        radial-gradient(circle at 88% 8%, rgba(243, 201, 105, 0.07) 0%, transparent 42%),
-        radial-gradient(circle at 18% 92%, rgba(184, 41, 61, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 86% 6%, rgba(243, 201, 105, 0.11) 0%, transparent 40%),
+        radial-gradient(circle at 14% 94%, rgba(196, 37, 59, 0.12) 0%, transparent 44%),
+        radial-gradient(circle at 50% 50%, rgba(26, 78, 56, 0.24) 0%, transparent 72%),
         var(--bg-app);
     color: var(--text-main);
 }
 
+body.light-mode #app-frame {
+    background:
+        radial-gradient(circle at 88% 8%, rgba(198, 144, 40, 0.12) 0%, transparent 42%),
+        radial-gradient(circle at 15% 92%, rgba(166, 28, 49, 0.08) 0%, transparent 44%),
+        var(--bg-app);
+}
+
 .main-stage {
     background:
-        radial-gradient(ellipse at 50% 0%, rgba(243, 201, 105, 0.07) 0%, transparent 55%),
-        radial-gradient(ellipse at 95% 95%, rgba(27, 68, 52, 0.38) 0%, transparent 55%),
+        radial-gradient(ellipse at 50% -10%, rgba(243, 201, 105, 0.09) 0%, transparent 52%),
+        radial-gradient(ellipse at 92% 98%, rgba(28, 79, 58, 0.42) 0%, transparent 55%),
         transparent !important;
 }
 
 body.light-mode #app-frame .main-stage {
     background:
-        radial-gradient(ellipse at 50% 0%, rgba(198, 146, 44, 0.08) 0%, transparent 55%),
-        radial-gradient(ellipse at 95% 95%, rgba(22, 92, 60, 0.06) 0%, transparent 55%),
+        radial-gradient(ellipse at 50% -10%, rgba(198, 144, 40, 0.09) 0%, transparent 52%),
+        radial-gradient(ellipse at 92% 98%, rgba(30, 138, 82, 0.07) 0%, transparent 55%),
         transparent !important;
 }
 
-/* Top String Fairy Lights Garland (subtle, inside top padding of .main-stage) */
+/* Top Pine Garland & Twinkling Fairy Lights */
 .xmas-garland-bar {
     position: absolute;
     top: 0;
     left: 0;
     right: 0;
-    height: 22px;
+    height: 28px;
     pointer-events: none;
     z-index: 40;
     overflow: hidden;
-    opacity: 0.92;
+    opacity: 0.96;
 }
 
 .xmas-garland-svg {
     width: 100%;
-    height: 22px;
+    height: 28px;
     display: block;
 }
 
 .xmas-bulb {
-    animation: xmasTwinkle 3.4s ease-in-out infinite;
+    animation: xmasTwinkle 3.2s ease-in-out infinite;
     transform-origin: center;
 }
 
 .xmas-bulb-b {
-    animation-delay: 1.1s;
+    animation-delay: 1.05s;
 }
 
 .xmas-bulb-c {
-    animation-delay: 2.2s;
+    animation-delay: 2.1s;
 }
 
 @keyframes xmasTwinkle {
     0%, 100% {
-        opacity: 0.55;
+        opacity: 0.52;
         filter: drop-shadow(0 0 2px currentColor);
     }
     50% {
         opacity: 1;
-        filter: drop-shadow(0 0 6px currentColor);
+        filter: drop-shadow(0 0 8px currentColor);
     }
 }
 
-/* ── 4. Navigation Rail ─────────────────────────────────────────────────── */
+/* ── 4. Glassmorphic Navigation Rail ────────────────────────────────────── */
 #app-frame .nav-rail {
-    background: linear-gradient(180deg, rgba(14, 34, 27, 0.96) 0%, rgba(9, 22, 18, 0.98) 100%);
-    border-right: 1px solid rgba(243, 201, 105, 0.14);
-    box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.03);
-    padding: 28px 0 20px;
+    background:
+        linear-gradient(180deg, rgba(16, 40, 31, 0.96) 0%, rgba(8, 22, 17, 0.98) 100%);
+    backdrop-filter: blur(18px) saturate(140%);
+    border-right: 1px solid rgba(243, 201, 105, 0.2);
+    box-shadow:
+        inset -1px 0 0 rgba(255, 248, 224, 0.05),
+        6px 0 24px rgba(0, 0, 0, 0.28);
+    padding: 28px 0 18px;
 }
 
 body.light-mode #app-frame .nav-rail {
-    background: linear-gradient(180deg, #F3EEE4 0%, #EAE3D5 100%);
-    border-right: 1px solid rgba(166, 28, 49, 0.12);
+    background: linear-gradient(180deg, rgba(244, 239, 229, 0.96) 0%, rgba(232, 225, 211, 0.98) 100%);
+    border-right: 1px solid rgba(166, 28, 49, 0.14);
+    box-shadow: 6px 0 24px rgba(20, 38, 30, 0.06);
 }
 
 #app-frame .nav-btn {
-    height: 38px;
-    border-radius: 19px;
+    height: 40px;
+    border-radius: 20px;
 }
 
 #app-frame .nav-btn::before {
-    height: 38px;
-    border-radius: 19px;
-    background: linear-gradient(135deg, rgba(243, 201, 105, 0.22), rgba(184, 41, 61, 0.24));
-    border: 1px solid rgba(243, 201, 105, 0.25);
+    height: 40px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, rgba(243, 201, 105, 0.24), rgba(196, 37, 59, 0.28));
+    border: 1px solid rgba(243, 201, 105, 0.34);
+    box-shadow:
+        0 6px 16px rgba(0, 0, 0, 0.28),
+        inset 0 1px 0 rgba(255, 250, 230, 0.18);
 }
 
 #app-frame .nav-btn.active {
-    color: var(--xmas-gold);
+    color: var(--xmas-gold-light);
+    filter: drop-shadow(0 2px 8px rgba(243, 201, 105, 0.35));
 }
 
 body.light-mode #app-frame .nav-btn::before {
-    background: linear-gradient(135deg, rgba(166, 28, 49, 0.14), rgba(198, 146, 44, 0.16));
-    border: 1px solid rgba(166, 28, 49, 0.22);
+    background: linear-gradient(135deg, rgba(166, 28, 49, 0.14), rgba(198, 144, 40, 0.18));
+    border: 1px solid rgba(166, 28, 49, 0.26);
+    box-shadow: 0 4px 12px rgba(166, 28, 49, 0.12);
 }
 
 body.light-mode #app-frame .nav-btn.active {
     color: var(--primary);
+    filter: none;
 }
 
 #app-frame .nav-btn.guest-btn.active::before {
-    background: linear-gradient(135deg, #B8293D, #8C1D2C);
-    border-color: rgba(243, 201, 105, 0.45);
+    background: linear-gradient(135deg, #C4253B, #871222);
+    border-color: rgba(243, 201, 105, 0.55);
 }
 
 #app-frame .nav-btn.guest-btn.active {
-    color: #FFF7E6;
+    color: #FFF8EA;
 }
 
 #app-frame .badge {
-    background: linear-gradient(135deg, #D93848, #9E1B2E);
-    color: #FFF7E6;
+    background: linear-gradient(135deg, #E23D4E, #9C182A);
+    color: #FFF8EA;
     border: 2px solid var(--bg-surface);
-    box-shadow: 0 2px 6px rgba(184, 41, 61, 0.45);
+    box-shadow: 0 3px 8px rgba(196, 37, 59, 0.5);
 }
 
 .xmas-rail-crest {
     margin-top: auto;
-    padding-top: 12px;
+    padding-top: 10px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 4px;
-    opacity: 0.72;
+    opacity: 0.92;
     pointer-events: none;
     flex-shrink: 0;
 }
 
 .xmas-rail-crest svg {
-    width: 26px;
-    height: 26px;
-    filter: drop-shadow(0 2px 6px rgba(243, 201, 105, 0.28));
+    width: 36px;
+    height: 40px;
+    filter: drop-shadow(0 4px 10px rgba(243, 201, 105, 0.28));
 }
 
-body.light-mode .xmas-rail-crest {
-    opacity: 0.85;
-}
-
-/* ── 5. Home / Member Grid ──────────────────────────────────────────────── */
+/* ── 5. Home / Member Grid (Snow Caps, Holly Badges & Conic Rims) ────────── */
 #app-frame .member-card {
     background: var(--bg-card);
-    border: 2px solid rgba(243, 201, 105, 0.14);
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+    border: 2px solid rgba(243, 201, 105, 0.16);
+    box-shadow:
+        var(--xmas-specular),
+        0 10px 26px rgba(0, 0, 0, 0.34);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.28s ease,
+                border-color 0.28s ease,
+                filter 0.28s ease;
 }
 
+/* Active member card: Emerald + Gold conic rim + inner specular glow */
 #app-frame .member-card:not(.inactive) {
-    border: 3px solid #52D681;
+    border: 3px solid transparent;
+    background:
+        linear-gradient(155deg, rgba(28, 92, 62, 0.52) 0%, rgba(12, 38, 29, 0.94) 100%) padding-box,
+        linear-gradient(135deg, #5CE08C 0%, #F3C969 48%, #34B673 100%) border-box;
     box-shadow:
-        0 0 0 1px rgba(243, 201, 105, 0.42),
-        0 10px 26px rgba(17, 68, 44, 0.45),
-        0 4px 16px rgba(82, 214, 129, 0.25);
-    background: linear-gradient(155deg, rgba(31, 95, 65, 0.42) 0%, rgba(16, 46, 35, 0.92) 100%);
+        0 12px 30px rgba(12, 58, 36, 0.52),
+        0 0 22px rgba(243, 201, 105, 0.16);
 }
 
 #app-frame .member-card.local-avatar:not(.inactive) {
-    background: linear-gradient(155deg, #257E55 0%, #175438 65%, #113F2A 100%) !important;
+    background:
+        linear-gradient(155deg, #2B8A5E 0%, #17573B 62%, #0F3B27 100%) padding-box,
+        linear-gradient(135deg, #6CE89A 0%, #F3C969 50%, #37BA78 100%) border-box !important;
 }
 
-#app-frame .member-card.inactive {
-    filter: grayscale(72%) brightness(0.84);
-    border: 2px solid rgba(255, 255, 255, 0.09);
-    opacity: 0.74;
+/* Frosted snow cap along the top edge of active member cards */
+#app-frame .member-card:not(.inactive)::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 20px;
+    z-index: 3;
+    pointer-events: none;
+    opacity: 0.88;
+    background-image: url('../assets/images/christmas/snow-cap.svg');
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
 }
 
-#app-frame .member-card.local-avatar.inactive {
-    background: linear-gradient(155deg, #24302C 0%, #19211E 100%) !important;
-    filter: grayscale(70%) brightness(0.82) !important;
-}
-
-body.light-mode #app-frame .member-card.local-avatar.inactive {
-    background: linear-gradient(155deg, #D5DCD8 0%, #C2CBC6 100%) !important;
-}
-
-/* Subtle snowflake corner watermark on active cards */
+/* Bespoke Holly & Crimson Berry corner accent on active member cards */
 #app-frame .member-card:not(.inactive)::after {
     content: '';
     position: absolute;
-    top: 12px;
-    right: 12px;
-    width: 28px;
-    height: 28px;
+    top: 6px;
+    right: 6px;
+    width: 44px;
+    height: 44px;
+    z-index: 4;
     pointer-events: none;
-    opacity: 0.75;
+    background-image: url('../assets/images/christmas/holly-corner.svg');
     background-repeat: no-repeat;
     background-size: contain;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F3C969' stroke-width='1.7' stroke-linecap='round'%3E%3Cpath d='M12 2v20M4.93 7l14.14 10M19.07 7L4.93 17'/%3E%3Cpath d='M9.5 4.5L12 7l2.5-2.5M9.5 19.5L12 17l2.5 2.5M4.5 9.5L7 10l-1 2.5M19.5 14.5L17 14l1-2.5'/%3E%3C/svg%3E");
-    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45));
+    filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.45));
+}
+
+/* Frosted Winter Slate for inactive cards (not muddy grey) */
+#app-frame .member-card.inactive {
+    filter: grayscale(62%) saturate(0.78) brightness(0.86);
+    border: 2px solid rgba(186, 224, 238, 0.18);
+    opacity: 0.78;
+}
+
+#app-frame .member-card.local-avatar.inactive {
+    background: linear-gradient(155deg, #213032 0%, #151F21 100%) !important;
+    filter: grayscale(58%) saturate(0.8) brightness(0.86) !important;
+}
+
+body.light-mode #app-frame .member-card.local-avatar.inactive {
+    background: linear-gradient(155deg, #D8E2E4 0%, #C2CFD2 100%) !important;
 }
 
 #app-frame .member-overlay {
-    background: linear-gradient(to top, rgba(5, 16, 12, 0.94) 0%, rgba(5, 16, 12, 0.48) 58%, transparent 100%);
+    background: linear-gradient(
+        to top,
+        rgba(4, 15, 11, 0.95) 0%,
+        rgba(4, 15, 11, 0.56) 54%,
+        transparent 100%
+    );
+    z-index: 2;
+}
+
+#app-frame .member-card:not(.inactive) .m-name {
+    color: #FFF9EC;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
 }
 
 #app-frame .member-card.focused {
     outline: 3px solid var(--xmas-gold);
     outline-offset: 3px;
-    box-shadow: 0 0 0 6px rgba(243, 201, 105, 0.28), var(--green-shadow);
+    box-shadow: 0 0 0 6px rgba(243, 201, 105, 0.34), var(--green-shadow);
 }
 
 #app-frame .grid-lock-overlay {
-    background: radial-gradient(circle at center, rgba(16, 40, 31, 0.92), rgba(5, 14, 11, 0.95));
-    border: 1px solid rgba(243, 201, 105, 0.2);
+    background: radial-gradient(circle at center, rgba(16, 42, 32, 0.92), rgba(4, 13, 10, 0.96));
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(243, 201, 105, 0.25);
 }
 
 #app-frame .grid-lock-overlay .lock-icon {
     color: var(--xmas-gold);
+    filter: drop-shadow(0 0 18px rgba(243, 201, 105, 0.35));
 }
 
 /* ── 6. Page Headers, Lists, Settings Cards & Controls ──────────────────── */
 #app-frame .page-header {
     padding-bottom: 12px;
-    border-bottom: 1px solid var(--xmas-pine-border);
+    border-bottom: 1px solid transparent;
+    border-image: linear-gradient(90deg, rgba(243, 201, 105, 0.38), rgba(196, 37, 59, 0.25), transparent) 1;
     margin-bottom: 18px;
+}
+
+/* Decorative Holly Sprig at right edge of every main/settings header */
+#app-frame .page-header::after {
+    content: '';
+    width: 34px;
+    height: 34px;
+    margin-left: auto;
+    flex-shrink: 0;
+    pointer-events: none;
+    opacity: 0.88;
+    background: url('../assets/images/christmas/holly-corner.svg') no-repeat center / contain;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+}
+
+/* Keep refresh buttons aligned beside the holly accent in Connectivity & System Info */
+#set-connectivity .page-header::after,
+#set-system .page-header::after {
+    margin-left: 8px;
 }
 
 #app-frame .page-title {
@@ -322,6 +415,7 @@ body.light-mode #app-frame .member-card.local-avatar.inactive {
 #app-frame .back-btn {
     background: var(--bg-card);
     border: 1px solid var(--xmas-pine-border);
+    box-shadow: var(--xmas-specular), 0 4px 12px rgba(0, 0, 0, 0.18);
     transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
 }
 
@@ -331,120 +425,164 @@ body.light-mode #app-frame .member-card.local-avatar.inactive {
 }
 
 #app-frame .list-item {
+    background: var(--bg-card);
+    backdrop-filter: blur(14px) saturate(135%);
     border: 1px solid var(--xmas-pine-border);
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+    box-shadow:
+        var(--xmas-specular),
+        0 6px 18px rgba(0, 0, 0, 0.18);
 }
 
 body.light-mode #app-frame .list-item {
-    box-shadow: 0 3px 12px rgba(21, 37, 30, 0.05);
+    box-shadow:
+        var(--xmas-specular),
+        0 4px 14px rgba(20, 38, 30, 0.06);
 }
 
 #app-frame .list-item:hover {
-    border-color: rgba(243, 201, 105, 0.3);
+    border-color: rgba(243, 201, 105, 0.38);
+    box-shadow:
+        var(--xmas-specular),
+        0 8px 22px rgba(0, 0, 0, 0.24),
+        0 0 18px rgba(243, 201, 105, 0.08);
 }
 
 body.light-mode #app-frame .list-item:hover {
-    border-color: rgba(166, 28, 49, 0.26);
+    border-color: rgba(166, 28, 49, 0.3);
+    box-shadow: 0 6px 18px rgba(166, 28, 49, 0.08);
 }
 
+/* Tactile beveled Holiday Icon Tiles */
 #app-frame .icon-box {
-    background: linear-gradient(145deg, rgba(184, 41, 61, 0.25), rgba(243, 201, 105, 0.14));
-    color: var(--xmas-gold);
-    border: 1px solid rgba(243, 201, 105, 0.22);
+    background: linear-gradient(145deg, rgba(196, 37, 59, 0.32), rgba(243, 201, 105, 0.16));
+    color: var(--xmas-gold-light);
+    border: 1px solid rgba(243, 201, 105, 0.28);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 248, 224, 0.22),
+        0 4px 10px rgba(0, 0, 0, 0.22);
 }
 
 body.light-mode #app-frame .icon-box {
-    background: linear-gradient(145deg, rgba(166, 28, 49, 0.12), rgba(198, 146, 44, 0.12));
+    background: linear-gradient(145deg, rgba(166, 28, 49, 0.13), rgba(198, 144, 40, 0.14));
     color: var(--primary);
-    border: 1px solid rgba(166, 28, 49, 0.16);
+    border: 1px solid rgba(166, 28, 49, 0.2);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
 }
 
 #app-frame .chevron {
     color: var(--xmas-gold);
-    opacity: 0.72;
+    opacity: 0.78;
 }
 
 #app-frame .switch {
-    background: rgba(255, 255, 255, 0.16);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(243, 201, 105, 0.16);
 }
 
 body.light-mode #app-frame .switch {
-    background: #C7D1CB;
-    border: 1px solid rgba(21, 37, 30, 0.12);
+    background: #C8D2CC;
+    border: 1px solid rgba(20, 38, 30, 0.12);
 }
 
 #app-frame .switch.on {
-    background: linear-gradient(135deg, var(--primary), #D9A43B);
-    border-color: transparent;
+    background: linear-gradient(135deg, #F6D37B, #D79C2E);
+    border-color: rgba(255, 246, 214, 0.45);
+    box-shadow: 0 0 14px rgba(243, 201, 105, 0.35);
 }
 
 body.light-mode #app-frame .switch.on {
-    background: linear-gradient(135deg, #B8293D, #8F1829);
+    background: linear-gradient(135deg, #BE2238, #8E1526);
+    box-shadow: 0 0 12px rgba(166, 28, 49, 0.28);
 }
 
 #app-frame .chip {
     border-color: var(--outline-variant);
-    background: rgba(255, 255, 255, 0.03);
+    background: rgba(255, 255, 255, 0.04);
+    box-shadow: var(--xmas-specular);
 }
 
 #app-frame .chip.selected {
-    background: linear-gradient(135deg, var(--primary), #DEA93E);
-    color: var(--on-primary);
-    box-shadow: 0 4px 12px rgba(243, 201, 105, 0.28);
+    background: linear-gradient(135deg, #F5CF73, #D69B2D);
+    color: #291800;
+    font-weight: 600;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 250, 230, 0.45),
+        0 6px 16px rgba(243, 201, 105, 0.3);
 }
 
 body.light-mode #app-frame .chip.selected {
-    background: linear-gradient(135deg, #B8293D, #8F1829);
+    background: linear-gradient(135deg, #BD2238, #8C1525);
     color: #FFFFFF;
-    box-shadow: 0 4px 12px rgba(166, 28, 49, 0.22);
+    box-shadow: 0 6px 14px rgba(166, 28, 49, 0.24);
 }
 
 #app-frame .action-btn {
-    background: linear-gradient(135deg, #F3C969 0%, #DDA636 100%);
-    color: #2A1900;
+    background: linear-gradient(135deg, #F7D47D 0%, #DA9E30 100%);
+    color: #291800;
     font-weight: 600;
-    box-shadow: 0 8px 22px rgba(243, 201, 105, 0.24);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 252, 236, 0.5),
+        0 10px 26px rgba(243, 201, 105, 0.28);
 }
 
 body.light-mode #app-frame .action-btn {
-    background: linear-gradient(135deg, #B8293D 0%, #8C1D2C 100%);
+    background: linear-gradient(135deg, #C02339 0%, #8C1526 100%);
     color: #FFFFFF;
-    box-shadow: 0 8px 20px rgba(166, 28, 49, 0.24);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 220, 225, 0.32),
+        0 10px 24px rgba(166, 28, 49, 0.26);
 }
 
-/* Override Guest Cycle Info Banner inline purple in guest.js */
+/* Guest Cycle Info Banner */
 #guest-list-container > div:last-child {
-    border-color: rgba(243, 201, 105, 0.28) !important;
-    background: rgba(243, 201, 105, 0.08) !important;
+    border-color: rgba(243, 201, 105, 0.32) !important;
+    background: linear-gradient(135deg, rgba(243, 201, 105, 0.1), rgba(196, 37, 59, 0.08)) !important;
     color: var(--primary) !important;
 }
 
 body.light-mode #guest-list-container > div:last-child {
-    border-color: rgba(166, 28, 49, 0.22) !important;
+    border-color: rgba(166, 28, 49, 0.24) !important;
     background: rgba(166, 28, 49, 0.06) !important;
 }
 
 #app-frame .guest-avatar-circle {
-    border-color: rgba(243, 201, 105, 0.45);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    border-color: rgba(243, 201, 105, 0.55);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
 }
 
-/* Notifications */
+/* Notifications with Festive Candy-Ribbon Unread Strip */
 #view-notifications .list-item.unread {
-    border-left: 4px solid var(--xmas-crimson);
-    background: linear-gradient(90deg, rgba(184, 41, 61, 0.14) 0%, var(--bg-card) 45%);
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(95deg, rgba(196, 37, 59, 0.18) 0%, var(--bg-card) 48%);
+    border-color: rgba(243, 201, 105, 0.3);
+}
+
+#view-notifications .list-item.unread::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 5px;
+    background: var(--xmas-candy);
 }
 
 #view-notifications .empty-state .material-symbols-rounded {
     color: var(--xmas-gold);
-    opacity: 0.75;
+    opacity: 0.85;
+    filter: drop-shadow(0 6px 16px rgba(243, 201, 105, 0.25));
 }
 
 /* Settings Subpanels */
-#app-frame .info-group {
+#app-frame .info-group,
+#app-frame .stat-card,
+#app-frame .wp-qr-card,
+#app-frame .wp-preview-card {
     background: var(--bg-card);
+    backdrop-filter: blur(14px);
     border: 1px solid var(--xmas-pine-border);
+    box-shadow: var(--xmas-specular), 0 8px 22px rgba(0, 0, 0, 0.18);
 }
 
 #app-frame .info-row {
@@ -459,72 +597,110 @@ body.light-mode #guest-list-container > div:last-child {
     color: var(--text-main);
 }
 
-#app-frame .remoteFocused {
-    outline: 3px solid var(--xmas-gold) !important;
-    box-shadow: 0 0 0 6px rgba(243, 201, 105, 0.32) !important;
+#app-frame .progress-fill {
+    background: linear-gradient(90deg, var(--xmas-crimson), var(--xmas-gold));
 }
 
 #app-frame .hw-grid-item {
     border-color: var(--xmas-pine-border);
+    box-shadow: var(--xmas-specular);
 }
 
 #app-frame .active-net,
 #app-frame .wifi-item.connected {
-    border: 1px solid rgba(82, 214, 129, 0.35);
-    background: rgba(82, 214, 129, 0.08);
+    border: 1px solid rgba(82, 214, 129, 0.42);
+    background: linear-gradient(135deg, rgba(82, 214, 129, 0.12), rgba(243, 201, 105, 0.05));
 }
 
 #app-frame .wifi-badge.saved {
-    background: rgba(243, 201, 105, 0.16);
+    background: rgba(243, 201, 105, 0.18);
     color: var(--xmas-gold);
 }
 
 #app-frame .avatar-option {
     border: 2px solid var(--xmas-pine-border);
+    box-shadow: var(--xmas-specular);
 }
 
 #app-frame .avatar-option.selected {
     border-color: var(--primary);
-    background: linear-gradient(145deg, rgba(184, 41, 61, 0.22), rgba(243, 201, 105, 0.14));
+    background: linear-gradient(145deg, rgba(196, 37, 59, 0.24), rgba(243, 201, 105, 0.16));
+    box-shadow: 0 8px 20px rgba(243, 201, 105, 0.18);
 }
 
 #set-power .icon-box {
-    background: linear-gradient(145deg, rgba(184, 41, 61, 0.25), rgba(243, 201, 105, 0.14)) !important;
-    color: var(--xmas-gold) !important;
+    background: linear-gradient(145deg, rgba(196, 37, 59, 0.32), rgba(243, 201, 105, 0.16)) !important;
+    color: var(--xmas-gold-light) !important;
 }
 
 body.light-mode #set-power .icon-box {
-    background: linear-gradient(145deg, rgba(166, 28, 49, 0.12), rgba(198, 146, 44, 0.12)) !important;
+    background: linear-gradient(145deg, rgba(166, 28, 49, 0.13), rgba(198, 144, 40, 0.14)) !important;
     color: var(--primary) !important;
+}
+
+#app-frame .remoteFocused {
+    outline: 3px solid var(--xmas-gold) !important;
+    box-shadow: 0 0 0 6px rgba(243, 201, 105, 0.34) !important;
 }
 
 /* Survey */
 #app-frame .survey-card {
-    border: 1px solid rgba(243, 201, 105, 0.22);
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    background:
+        linear-gradient(160deg, rgba(19, 44, 35, 0.94), rgba(11, 27, 21, 0.96)) padding-box,
+        linear-gradient(135deg, rgba(243, 201, 105, 0.45), rgba(196, 37, 59, 0.35), rgba(82, 214, 129, 0.35)) border-box;
+    border: 1.5px solid transparent;
+    backdrop-filter: blur(18px);
+    box-shadow: 0 26px 64px rgba(0, 0, 0, 0.5);
+}
+
+body.light-mode #app-frame .survey-card {
+    background: var(--bg-card);
+    border: 1.5px solid rgba(166, 28, 49, 0.22);
 }
 
 #app-frame .survey-opt-btn {
     border: 1px solid var(--xmas-pine-border);
+    box-shadow: var(--xmas-specular);
 }
 
 #app-frame .survey-opt-btn:hover {
     border-color: var(--primary);
 }
 
-/* ── 7. Lockscreen / Screensaver (#screensaver) ─────────────────────────── */
+/* ── 7. Lockscreen / Screensaver — Cinematic Winter Scene ───────────────── */
 #app-frame #screensaver {
     background:
-        radial-gradient(ellipse at 50% 15%, rgba(243, 201, 105, 0.16) 0%, transparent 48%),
-        radial-gradient(ellipse at 20% 85%, rgba(184, 41, 61, 0.14) 0%, transparent 45%),
-        radial-gradient(circle at 80% 78%, rgba(29, 92, 68, 0.35) 0%, transparent 50%),
-        linear-gradient(180deg, #06130F 0%, #0A1E17 55%, #040D0A 100%);
-    color: #F7F3EA;
-    border: 1px solid rgba(243, 201, 105, 0.16);
+        radial-gradient(ellipse at 50% 10%, rgba(243, 201, 105, 0.18) 0%, transparent 45%),
+        radial-gradient(ellipse at 16% 84%, rgba(196, 37, 59, 0.15) 0%, transparent 42%),
+        radial-gradient(circle at 82% 76%, rgba(26, 94, 68, 0.36) 0%, transparent 50%),
+        linear-gradient(180deg, #040E0B 0%, #091E17 52%, #030A07 100%);
+    color: #FBF7EE;
+    border: 1px solid rgba(243, 201, 105, 0.2);
 }
 
 #app-frame #screensaver.has-wallpaper::before {
-    background: linear-gradient(180deg, rgba(4, 14, 10, 0.56) 0%, rgba(4, 14, 10, 0.68) 100%);
+    background: linear-gradient(180deg, rgba(4, 13, 10, 0.54) 0%, rgba(4, 13, 10, 0.72) 100%);
+}
+
+/* Subtle Northern Lights / Winter Aurora Sweep */
+.xmas-saver-aurora {
+    position: absolute !important;
+    inset: -20% -10% 35% -10% !important;
+    pointer-events: none;
+    z-index: 0 !important;
+    opacity: 0.45;
+    background:
+        radial-gradient(ellipse at 28% 35%, rgba(56, 178, 126, 0.22) 0%, transparent 52%),
+        radial-gradient(ellipse at 72% 28%, rgba(243, 201, 105, 0.16) 0%, transparent 48%),
+        conic-gradient(from var(--xmas-aurora-shift) at 50% 20%, rgba(46, 155, 108, 0.14), rgba(243, 201, 105, 0.08), rgba(196, 37, 59, 0.08), rgba(46, 155, 108, 0.14));
+    filter: blur(28px);
+    animation: xmasAuroraDrift 18s linear infinite;
+}
+
+@keyframes xmasAuroraDrift {
+    to {
+        --xmas-aurora-shift: 360deg;
+    }
 }
 
 #xmas-snow-canvas {
@@ -533,22 +709,57 @@ body.light-mode #set-power .icon-box {
     width: 100%;
     height: 100%;
     pointer-events: none;
-    z-index: 1 !important;
+    z-index: 2 !important;
 }
 
+/* Hanging 3D Shaded Ornaments on Top Corners */
+.xmas-ornament {
+    position: absolute !important;
+    top: -4px !important;
+    width: 124px;
+    height: auto;
+    pointer-events: none;
+    z-index: 2 !important;
+    transform-origin: top center;
+    filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.55));
+}
+
+.xmas-ornament-left {
+    left: 6px !important;
+    animation: xmasSwayLeft 6.5s ease-in-out infinite;
+}
+
+.xmas-ornament-right {
+    right: 6px !important;
+    animation: xmasSwayRight 7.2s ease-in-out infinite;
+}
+
+@keyframes xmasSwayLeft {
+    0%, 100% { transform: rotate(-1.6deg); }
+    50% { transform: rotate(1.8deg); }
+}
+
+@keyframes xmasSwayRight {
+    0%, 100% { transform: rotate(1.6deg); }
+    50% { transform: rotate(-1.8deg); }
+}
+
+/* Layered Winter Village & Snowy Pines Horizon */
 .xmas-saver-hills {
     position: absolute !important;
     left: 0 !important;
     right: 0 !important;
     bottom: 0 !important;
     width: 100%;
-    height: 120px;
+    height: 138px;
+    object-fit: cover;
     pointer-events: none;
     z-index: 1 !important;
-    opacity: 0.48;
+    opacity: 0.78;
 }
 
-#app-frame #screensaver.has-wallpaper .xmas-saver-hills {
+#app-frame #screensaver.has-wallpaper .xmas-saver-hills,
+#app-frame #screensaver.has-wallpaper .xmas-saver-aurora {
     display: none;
 }
 
@@ -560,10 +771,13 @@ body.light-mode #set-power .icon-box {
 }
 
 #app-frame #clock-time {
-    color: #FFF9EE;
-    text-shadow:
-        0 0 42px rgba(243, 201, 105, 0.22),
-        0 14px 34px rgba(0, 0, 0, 0.58);
+    filter: drop-shadow(0 12px 30px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 28px rgba(243, 201, 105, 0.16));
+}
+
+#app-frame .clock-main-digits {
+    background: linear-gradient(180deg, #FFFFFF 18%, #FFF2D0 64%, #E8BA57 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
 .xmas-greeting-pill {
@@ -571,68 +785,80 @@ body.light-mode #set-power .icon-box {
     align-items: center;
     gap: 8px;
     margin-top: 10px;
-    padding: 5px 16px;
+    padding: 6px 18px;
     border-radius: 100px;
-    background: rgba(184, 41, 61, 0.28);
-    border: 1px solid rgba(243, 201, 105, 0.38);
-    color: #F9DF9F;
+    background:
+        linear-gradient(135deg, rgba(196, 37, 59, 0.34), rgba(16, 44, 34, 0.72)) padding-box,
+        linear-gradient(135deg, rgba(243, 201, 105, 0.7), rgba(196, 37, 59, 0.55), rgba(82, 214, 129, 0.45)) border-box;
+    border: 1px solid transparent;
+    backdrop-filter: blur(12px);
+    color: #FCE8B2;
     font-size: 13px;
     font-weight: 600;
-    letter-spacing: 1.6px;
+    letter-spacing: 1.5px;
     text-transform: uppercase;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 250, 230, 0.22),
+        0 6px 18px rgba(0, 0, 0, 0.32);
 }
 
 .xmas-greeting-pill svg {
     width: 14px;
     height: 14px;
     flex-shrink: 0;
+    filter: drop-shadow(0 0 6px rgba(243, 201, 105, 0.6));
 }
 
 #app-frame #screensaver.compact-view .xmas-greeting-pill {
     margin-top: 6px;
-    padding: 3px 12px;
+    padding: 3px 13px;
     font-size: 11px;
 }
 
 #app-frame .saver-tv-tag {
     background: rgba(82, 214, 129, 0.18);
-    color: #7EE2A8;
-    border: 1px solid rgba(82, 214, 129, 0.32);
+    color: #84EAB0;
+    border: 1px solid rgba(82, 214, 129, 0.36);
 }
 
 #app-frame .saver-members-title {
-    color: #E7D6AC;
-    opacity: 0.72;
+    color: #F4DFAB;
+    opacity: 0.78;
 }
 
+/* Metallic Holiday Wreath Ring around Active Watching Avatars */
 #app-frame .saver-member-avatar {
-    border: 3px solid rgba(243, 201, 105, 0.65);
-    background: rgba(19, 43, 34, 0.6);
+    border: 3.5px solid transparent;
+    background:
+        linear-gradient(#0E261E, #0E261E) padding-box,
+        conic-gradient(from 40deg, #F3C969, #C4253B, #52D681, #F3C969) border-box;
     box-shadow:
-        0 0 24px rgba(243, 201, 105, 0.22),
-        0 10px 28px rgba(0, 0, 0, 0.55);
+        0 0 26px rgba(243, 201, 105, 0.26),
+        0 12px 28px rgba(0, 0, 0, 0.6);
 }
 
 #app-frame .hub-notif-card {
-    background: rgba(13, 33, 26, 0.78);
-    border: 1px solid rgba(243, 201, 105, 0.24);
+    background: rgba(12, 32, 25, 0.82);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(243, 201, 105, 0.28);
+    box-shadow: var(--xmas-specular), 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 
 #app-frame .hub-notif-title {
-    color: #F7F3EA;
+    color: #FBF7EE;
 }
 
 #app-frame .hub-notif-text {
-    color: #B4CDC1;
+    color: #B6CFC3;
 }
 
 /* ── 8. Modals, Popovers & System Alerts ────────────────────────────────── */
 #app-frame .modal-card,
 #app-frame .popover-card {
     background: var(--bg-surface-container);
-    border: 1px solid rgba(243, 201, 105, 0.25);
-    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(18px);
+    border: 1.5px solid rgba(243, 201, 105, 0.32);
+    box-shadow: var(--xmas-specular), 0 28px 72px rgba(0, 0, 0, 0.68);
 }
 
 body.light-mode #app-frame .input-field-v2 input {
@@ -642,26 +868,42 @@ body.light-mode #app-frame .input-field-v2 input {
 /* Active Member Reminder (#critical-popover) */
 #critical-popover {
     background:
-        radial-gradient(circle at 50% 42%, rgba(243, 201, 105, 0.15), transparent 48%),
-        radial-gradient(circle at 50% 70%, rgba(184, 41, 61, 0.14), transparent 55%),
-        rgba(4, 12, 9, 0.84);
+        radial-gradient(circle at 50% 42%, rgba(243, 201, 105, 0.18), transparent 48%),
+        radial-gradient(circle at 50% 72%, rgba(196, 37, 59, 0.16), transparent 56%),
+        rgba(3, 10, 8, 0.86);
 }
 
 #critical-popover .critical-card {
     background:
-        linear-gradient(#10241D, #0C1B16) padding-box,
+        linear-gradient(170deg, rgba(18, 41, 33, 0.96), rgba(10, 24, 19, 0.98)) padding-box,
         linear-gradient(135deg,
-            rgba(243, 201, 105, 0.65),
-            rgba(184, 41, 61, 0.55) 52%,
-            rgba(82, 214, 129, 0.48)) border-box;
+            rgba(243, 201, 105, 0.78),
+            rgba(196, 37, 59, 0.65) 50%,
+            rgba(82, 214, 129, 0.58)) border-box;
     box-shadow:
-        0 35px 100px rgba(0, 0, 0, 0.75),
-        0 0 70px rgba(243, 201, 105, 0.12);
+        inset 0 1px 0 rgba(255, 248, 224, 0.18),
+        0 35px 100px rgba(0, 0, 0, 0.78),
+        0 0 80px rgba(243, 201, 105, 0.14);
+}
+
+#critical-popover .critical-card::after {
+    content: '';
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    width: 52px;
+    height: 52px;
+    pointer-events: none;
+    background: url('../assets/images/christmas/holly-corner.svg') no-repeat center / contain;
+    opacity: 0.9;
 }
 
 #critical-popover .critical-icon-container {
-    background: linear-gradient(145deg, rgba(184, 41, 61, 0.34), rgba(243, 201, 105, 0.14));
-    border: 1px solid rgba(243, 201, 105, 0.36);
+    background: linear-gradient(145deg, rgba(196, 37, 59, 0.38), rgba(243, 201, 105, 0.18));
+    border: 1px solid rgba(243, 201, 105, 0.42);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 248, 224, 0.25),
+        0 14px 32px rgba(0, 0, 0, 0.4);
 }
 
 #critical-popover .critical-icon-container::after {
@@ -670,54 +912,81 @@ body.light-mode #app-frame .input-field-v2 input {
 }
 
 #critical-popover .critical-icon {
-    color: #FBE7B2;
+    color: #FCE9B8;
 }
 
 #critical-popover .critical-title::after {
-    background: linear-gradient(90deg, #B8293D, #F3C969);
+    background: linear-gradient(90deg, #C4253B, #F3C969);
 }
 
 #critical-popover .critical-btn {
-    background: linear-gradient(135deg, #F3C969, #DDA636);
-    color: #2A1900;
-    border-color: rgba(255, 245, 220, 0.35);
-    box-shadow: 0 12px 30px rgba(243, 201, 105, 0.22);
+    background: linear-gradient(135deg, #F7D47D, #DA9E30);
+    color: #291800;
+    border-color: rgba(255, 248, 224, 0.42);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 252, 236, 0.5),
+        0 14px 34px rgba(243, 201, 105, 0.26);
 }
 
 /* Still Watching & Connection Overlays */
 #still-watching-popover .conn-card,
 #usb-warning-overlay .conn-card,
 #wifi-warning-overlay .conn-card {
-    background: linear-gradient(160deg, #132A22 0%, #0C1C16 100%);
-    border: 1px solid rgba(243, 201, 105, 0.28);
+    position: relative;
+    overflow: hidden;
+    background:
+        linear-gradient(160deg, rgba(19, 44, 35, 0.96) 0%, rgba(10, 24, 19, 0.98) 100%) padding-box,
+        linear-gradient(135deg, rgba(243, 201, 105, 0.55), rgba(196, 37, 59, 0.42), rgba(82, 214, 129, 0.4)) border-box;
+    border: 1.5px solid transparent;
+}
+
+#still-watching-popover .conn-card::after {
+    content: '';
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    width: 48px;
+    height: 48px;
+    pointer-events: none;
+    background: url('../assets/images/christmas/holly-corner.svg') no-repeat center / contain;
+    opacity: 0.85;
 }
 
 #still-watching-popover .conn-icon {
-    background: rgba(243, 201, 105, 0.16) !important;
-    border: 1px solid rgba(243, 201, 105, 0.25);
+    background: linear-gradient(145deg, rgba(243, 201, 105, 0.22), rgba(196, 37, 59, 0.2)) !important;
+    border: 1px solid rgba(243, 201, 105, 0.34);
 }
 
 #still-watching-popover .conn-btn-primary,
 #wifi-warning-overlay .conn-btn-primary {
-    background: linear-gradient(135deg, #F3C969, #DDA636);
-    color: #2A1900;
-    box-shadow: 0 8px 24px rgba(243, 201, 105, 0.25);
+    background: linear-gradient(135deg, #F7D47D, #DA9E30);
+    color: #291800;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 252, 236, 0.45),
+        0 8px 24px rgba(243, 201, 105, 0.28);
 }
 
 /* Toasts */
 #toast-container .toast-card {
-    background: #142B23;
-    color: #F7F3EA;
-    border: 1px solid rgba(243, 201, 105, 0.3);
+    background: rgba(18, 42, 33, 0.94);
+    backdrop-filter: blur(14px);
+    color: #FBF7EE;
+    border: 1px solid rgba(243, 201, 105, 0.35);
+    box-shadow: var(--xmas-specular), 0 10px 26px rgba(0, 0, 0, 0.45);
 }
 
 #toast-container .toast-card .material-symbols-rounded {
     color: #F3C969;
 }
 
-/* Reduce Animations Override */
-body.reduce-animations .xmas-bulb {
+/* ── 9. Performance Mode: Reduce Animations ─────────────────────────────── */
+body.reduce-animations .xmas-bulb,
+body.reduce-animations .xmas-ornament,
+body.reduce-animations .xmas-saver-aurora {
     animation: none !important;
+}
+
+body.reduce-animations .xmas-bulb {
     opacity: 0.85;
 }
 

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 210" fill="none">
+  <defs>
+    <radialGradient id="baubleGold" cx="35%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#FFF7D6"/>
+      <stop offset="35%" stop-color="#F3C969"/>
+      <stop offset="80%" stop-color="#B87E1E"/>
+      <stop offset="100%" stop-color="#6B4408"/>
+    </radialGradient>
+    <radialGradient id="baubleRed" cx="35%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#FF9BA5"/>
+      <stop offset="38%" stop-color="#D92B42"/>
+      <stop offset="82%" stop-color="#871121"/>
+      <stop offset="100%" stop-color="#4A0710"/>
+    </radialGradient>
+    <linearGradient id="capGold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#B57E1D"/>
+      <stop offset="50%" stop-color="#FCE4A6"/>
+      <stop offset="100%" stop-color="#9A6612"/>
+    </linearGradient>
+  </defs>
+  <!-- Pine corner bough -->
+  <path d="M0 0 Q55 18 112 8 Q72 28 18 32 Z" fill="#174D36" opacity="0.9"/>
+  <path d="M0 14 Q45 36 82 28 Q45 45 6 44 Z" fill="#216B4B" opacity="0.85"/>
+  <!-- Left tall crimson ornament -->
+  <line x1="48" y1="0" x2="48" y2="84" stroke="#F3C969" stroke-width="1.4" stroke-opacity="0.75"/>
+  <rect x="40" y="81" width="16" height="9" rx="2.5" fill="url(#capGold)"/>
+  <circle cx="48" cy="118" r="29" fill="url(#baubleRed)"/>
+  <path d="M24 114 Q48 128 72 114" stroke="#FCE39D" stroke-width="1.6" stroke-opacity="0.65" fill="none"/>
+  <path d="M26 123 Q48 137 70 123" stroke="#FCE39D" stroke-width="1.1" stroke-opacity="0.45" fill="none"/>
+  <ellipse cx="38" cy="105" rx="7" ry="11" transform="rotate(-24 38 105)" fill="#FFFFFF" opacity="0.32"/>
+  <!-- Right smaller gold ornament -->
+  <line x1="114" y1="0" x2="114" y2="50" stroke="#F3C969" stroke-width="1.2" stroke-opacity="0.7"/>
+  <rect x="108" y="47" width="12" height="7" rx="2" fill="url(#capGold)"/>
+  <circle cx="114" cy="76" r="22" fill="url(#baubleGold)"/>
+  <path d="M114 62L116.8 69.2L124.4 69.7L118.5 74.6L120.4 82L114 77.9L107.6 82L109.5 74.6L103.6 69.7L111.2 69.2Z" fill="#FFF7DE" opacity="0.68"/>
+  <ellipse cx="106" cy="66" rx="5" ry="8" transform="rotate(-22 106 66)" fill="#FFFFFF" opacity="0.38"/>
+</svg>

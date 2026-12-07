@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 28" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="snowGrad" x1="0" y1="0" x2="0" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96"/>
+      <stop offset="65%" stop-color="#E7F3F8" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#BCE0EE" stop-opacity="0.35"/>
+    </linearGradient>
+  </defs>
+  <path d="M0 0 H400 V10 C372 22 346 6 318 15 C288 24 260 8 232 17 C202 26 172 9 144 16 C116 23 86 7 58 16 C32 24 14 11 0 14 Z" fill="url(#snowGrad)"/>
+  <path d="M0 2 H400" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.9"/>
+</svg>

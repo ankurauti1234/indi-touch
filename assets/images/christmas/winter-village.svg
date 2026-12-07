@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 165" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="hillFar" x1="0" y1="30" x2="0" y2="165" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#174433" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#091D16" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="hillMid" x1="0" y1="75" x2="0" y2="165" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#113628" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#06140F" stop-opacity="0.98"/>
+    </linearGradient>
+    <linearGradient id="hillNear" x1="0" y1="108" x2="0" y2="165" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0C261C"/>
+      <stop offset="100%" stop-color="#040D0A"/>
+    </linearGradient>
+    <linearGradient id="snowRim" x1="0" y1="0" x2="1024" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D7ECE6" stop-opacity="0.22"/>
+      <stop offset="50%" stop-color="#FFF6DF" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#D7ECE6" stop-opacity="0.22"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Distant snowy mountain silhouettes -->
+  <path d="M0 116 L130 58 L255 112 L390 66 L525 116 L665 56 L810 108 L930 62 L1024 106 L1024 165 L0 165 Z" fill="url(#hillFar)"/>
+
+  <!-- Midground evergreen hill -->
+  <path d="M0 124 Q190 78 395 118 T805 108 T1024 118 L1024 165 L0 165 Z" fill="url(#hillMid)"/>
+
+  <!-- Left & right pine clusters with frosted highlights -->
+  <g fill="#123D2D">
+    <path d="M36 130 L52 72 L68 130 Z"/>
+    <path d="M60 132 L74 84 L88 132 Z"/>
+    <path d="M92 134 L102 96 L112 134 Z"/>
+    <path d="M168 132 L180 92 L192 132 Z"/>
+    <path d="M845 130 L857 90 L869 130 Z"/>
+    <path d="M896 134 L911 78 L926 134 Z"/>
+    <path d="M934 132 L952 66 L970 132 Z"/>
+    <path d="M968 134 L982 88 L996 134 Z"/>
+  </g>
+  <!-- Snow tips on pines -->
+  <g fill="#E9F5F0" opacity="0.45">
+    <path d="M52 72 L46 92 L52 89 L58 92 Z"/>
+    <path d="M74 84 L69 99 L74 97 L79 99 Z"/>
+    <path d="M911 78 L905 95 L911 93 L917 95 Z"/>
+    <path d="M952 66 L945 87 L952 84 L959 87 Z"/>
+  </g>
+
+  <!-- Cozy glowing winter cabins (subtle warm focal dots) -->
+  <g>
+    <path d="M126 132 L126 116 L140 106 L154 116 L154 132 Z" fill="#0B2219"/>
+    <path d="M123 117 L140 104 L157 117" stroke="#E9F5F0" stroke-width="2" stroke-opacity="0.55" stroke-linecap="round"/>
+    <rect x="133" y="119" width="6" height="6" rx="1" fill="#F3C969" opacity="0.9"/>
+    <rect x="142" y="119" width="5" height="6" rx="1" fill="#F3C969" opacity="0.75"/>
+
+    <path d="M870 130 L870 118 L881 110 L892 118 L892 130 Z" fill="#0B2219"/>
+    <path d="M868 119 L881 108 L894 119" stroke="#E9F5F0" stroke-width="1.8" stroke-opacity="0.5" stroke-linecap="round"/>
+    <rect x="877" y="120" width="7" height="5" rx="1" fill="#F3C969" opacity="0.88"/>
+  </g>
+
+  <!-- Foreground snowy drift -->
+  <path d="M0 134 Q240 108 512 130 T1024 128 L1024 165 L0 165 Z" fill="url(#hillNear)"/>
+  <path d="M0 134 Q240 108 512 130 T1024 128" stroke="url(#snowRim)" stroke-width="2" fill="none"/>
+</svg>

@@ -68,48 +68,6 @@ body.light-mode #view-home {
         radial-gradient(circle at 88% 92%, rgba(24, 88, 60, 0.08) 0%, transparent 48%);
 }
 
-/* Subtle non-intrusive holiday header accent inside existing 24px top padding */
-#view-home .xmas-home-accent {
-    position: absolute;
-    top: 4px;
-    left: 24px;
-    right: 24px;
-    height: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    pointer-events: none;
-    z-index: 7;
-}
-
-#view-home .xmas-home-line {
-    flex: 1;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.35), transparent);
-}
-
-#view-home .xmas-home-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 2px 10px;
-    border-radius: 999px;
-    background: rgba(139, 30, 36, 0.72);
-    border: 1px solid rgba(229, 193, 88, 0.45);
-    color: #FFF6DF;
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 1.4px;
-    text-transform: uppercase;
-    white-space: nowrap;
-}
-
-#view-home .xmas-home-pill .material-symbols-rounded {
-    font-size: 12px;
-    color: #E5C158;
-}
-
 /* Active Member Cards: Pine green & warm gold accents */
 #view-home .member-card:not(.inactive) {
     border: 3px solid #D4AF37;

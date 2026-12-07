@@ -26,8 +26,8 @@ function createSnowLayer() {
 
         // 3 depth tiers for subtle parallax feel without blur filters
         const tier = i % 3;
-        const sizePx = tier === 0 ? 3 : tier === 1 ? 4.5 : 6;
-        const opacity = tier === 0 ? 0.32 : tier === 1 ? 0.48 : 0.65;
+        const sizePx = tier === 0 ? 4.5 : tier === 1 ? 6.5 : 8.5;
+        const opacity = tier === 0 ? 0.35 : tier === 1 ? 0.52 : 0.7;
         const durationSec = tier === 0 ? 15 + (i % 4) : tier === 1 ? 11 + (i % 3) : 8.5 + (i % 3);
         const delaySec = -((i * 1.37) % durationSec);
         const driftPx = ((i % 2 === 0 ? 1 : -1) * (8 + (i % 5) * 4));
@@ -52,20 +52,6 @@ function initChristmasTheme() {
         if (!homeView.querySelector('.xmas-snow-layer')) {
             homeView.appendChild(createSnowLayer());
         }
-        if (!homeView.querySelector('.xmas-home-accent')) {
-            const accent = document.createElement('div');
-            accent.className = 'xmas-home-accent';
-            accent.setAttribute('aria-hidden', 'true');
-            accent.innerHTML = `
-                <span class="xmas-home-line"></span>
-                <span class="xmas-home-pill">
-                    <span class="material-symbols-rounded">ac_unit</span>
-                    <span>Happy Holidays</span>
-                </span>
-                <span class="xmas-home-line"></span>
-            `;
-            homeView.insertBefore(accent, homeView.firstChild);
-        }
     }
 
     const screensaver = document.getElementById('screensaver');
@@ -80,7 +66,7 @@ function initChristmasTheme() {
             badge.setAttribute('aria-hidden', 'true');
             badge.innerHTML = `
                 <span class="material-symbols-rounded">ac_unit</span>
-                <span>Season's Greetings</span>
+                <span>Merry Christmas</span>
             `;
             saverClock.insertBefore(badge, saverClock.firstChild);
         }

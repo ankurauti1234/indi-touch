@@ -46,11 +46,27 @@ function createSnowLayer() {
     return layer;
 }
 
+function createSnowBank() {
+    const bank = document.createElement('div');
+    bank.className = 'xmas-snow-bank';
+    bank.setAttribute('aria-hidden', 'true');
+    bank.innerHTML = `
+        <svg viewBox="0 0 1200 28" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path class="xmas-snow-ridge-back" d="M0,18 C140,8 280,22 440,14 C600,6 760,22 920,13 C1050,6 1135,16 1200,12 L1200,28 L0,28 Z"/>
+            <path class="xmas-snow-ridge-front" d="M0,22 C180,14 340,25 520,17 C700,10 860,24 1030,17 C1110,14 1165,20 1200,18 L1200,28 L0,28 Z"/>
+        </svg>
+    `;
+    return bank;
+}
+
 function initChristmasTheme() {
     const homeView = document.getElementById('view-home');
     if (homeView) {
         if (!homeView.querySelector('.xmas-snow-layer')) {
             homeView.appendChild(createSnowLayer());
+        }
+        if (!homeView.querySelector('.xmas-snow-bank')) {
+            homeView.appendChild(createSnowBank());
         }
     }
 
@@ -58,6 +74,9 @@ function initChristmasTheme() {
     if (screensaver) {
         if (!screensaver.querySelector('.xmas-snow-layer')) {
             screensaver.appendChild(createSnowLayer());
+        }
+        if (!screensaver.querySelector('.xmas-snow-bank')) {
+            screensaver.appendChild(createSnowBank());
         }
         const saverClock = screensaver.querySelector('.saver-clock');
         if (saverClock && !saverClock.querySelector('.xmas-saver-badge')) {

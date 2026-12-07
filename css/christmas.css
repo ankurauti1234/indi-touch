@@ -51,6 +51,54 @@
     display: none !important;
 }
 
+/* ── THIN ACCUMULATED BOTTOM SNOW LAYER ───────────────────────────────────── */
+#view-home .xmas-snow-bank,
+#screensaver .xmas-snow-bank {
+    position: absolute !important;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 16px;
+    pointer-events: none !important;
+    user-select: none;
+    overflow: hidden;
+}
+
+#view-home .xmas-snow-bank {
+    z-index: 6;
+}
+
+#screensaver .xmas-snow-bank {
+    z-index: 2;
+}
+
+#view-home .xmas-snow-bank svg,
+#screensaver .xmas-snow-bank svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+#view-home .xmas-snow-ridge-back,
+#screensaver .xmas-snow-ridge-back {
+    fill: rgba(236, 244, 242, 0.22);
+}
+
+#view-home .xmas-snow-ridge-front,
+#screensaver .xmas-snow-ridge-front {
+    fill: rgba(255, 255, 255, 0.42);
+}
+
+body.light-mode #view-home .xmas-snow-ridge-back,
+body.light-mode #screensaver:not(.has-wallpaper) .xmas-snow-ridge-back {
+    fill: rgba(212, 224, 220, 0.55);
+}
+
+body.light-mode #view-home .xmas-snow-ridge-front,
+body.light-mode #screensaver:not(.has-wallpaper) .xmas-snow-ridge-front {
+    fill: rgba(255, 255, 255, 0.9);
+}
+
 
 /* ==========================================================================
    1. MAIN PAGE (#view-home) FESTIVE THEME
@@ -167,22 +215,42 @@ body.light-mode #view-home {
     text-shadow: 0 10px 30px rgba(0, 0, 0, 0.65), 0 0 28px rgba(229, 193, 88, 0.14);
 }
 
-/* Cozy pine & gold-bordered info bar */
+/* Cozy pine & gold-bordered info bar (Compact & Snug) */
 #screensaver .saver-info-row {
+    width: fit-content;
+    max-width: 90%;
+    margin: 10px auto 0;
     background: rgba(14, 34, 26, 0.72);
     border: 1px solid rgba(229, 193, 88, 0.28);
     border-radius: 40px;
-    padding: 8px 24px;
+    padding: 6px 16px;
+    gap: 12px;
     opacity: 0.95;
-    margin-top: 10px;
+}
+
+#screensaver.center-clock .saver-info-row {
+    width: fit-content;
+    padding: 8px 20px;
+    gap: 14px;
 }
 
 #screensaver #clock-date,
 #screensaver .weather-temp {
     color: #FFF8E7;
+    font-size: 24px;
+}
+
+#screensaver .weather-desc-inline {
+    font-size: 21px;
+}
+
+#screensaver #saver-weather img {
+    width: 34px !important;
+    height: 34px !important;
 }
 
 #screensaver .saver-dot {
+    margin: 0 2px;
     background: #E5C158;
     opacity: 0.75;
 }
@@ -199,11 +267,9 @@ body.light-mode #view-home {
     border: 1px solid rgba(254, 202, 202, 0.22);
 }
 
-/* Watching Now section */
+/* Watching Now section (Title removed for cleaner layout) */
 #screensaver .saver-members-title {
-    color: #E5C158;
-    opacity: 0.8;
-    font-weight: 600;
+    display: none !important;
 }
 
 #screensaver .saver-member-avatar {

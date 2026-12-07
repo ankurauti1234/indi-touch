@@ -178,20 +178,45 @@ function initScreensaverSlideshow(screensaver) {
     }
 }
 
-/* ── 1. SLIM TOP-EDGE PINE & FAIRY-LIGHT TRIM FOR MAIN STAGE (22px) ───────── */
+/* ── 1. CLEAN TOP-EDGE GOLD HAIRLINE & DELICATE SNOWFLAKE/STAR TRIM (18px) ─── */
 function createStageTopTrimSvg() {
-    const lights = [
-        [44, 10], [116, 13], [192, 9], [274, 13], [356, 9], [438, 12],
-        [520, 9], [602, 13], [684, 9], [766, 12], [848, 9], [918, 13]
-    ].map(([x, y]) => `
-        <circle cx="${x}" cy="${y}" r="3.8" fill="#FFE58F" opacity="0.3"/>
-        <circle cx="${x}" cy="${y}" r="1.6" fill="#FFF7D6"/>
-    `).join('');
+    const stars = [
+        { x: 64, y: 9, r: 4.2, type: 'star', o: 0.58 },
+        { x: 148, y: 10, r: 3.2, type: 'dot', o: 0.45 },
+        { x: 236, y: 9, r: 4.5, type: 'flake', o: 0.55 },
+        { x: 332, y: 10, r: 3.6, type: 'star', o: 0.5 },
+        { x: 428, y: 9, r: 4.5, type: 'flake', o: 0.55 },
+        { x: 532, y: 9, r: 4.5, type: 'flake', o: 0.55 },
+        { x: 628, y: 10, r: 3.6, type: 'star', o: 0.5 },
+        { x: 724, y: 9, r: 4.5, type: 'flake', o: 0.55 },
+        { x: 812, y: 10, r: 3.2, type: 'dot', o: 0.45 },
+        { x: 896, y: 9, r: 4.2, type: 'star', o: 0.58 }
+    ].map((s) => {
+        if (s.type === 'flake') {
+            return `<g transform="translate(${s.x}, ${s.y})" stroke="#E5C158" stroke-width="1.2" stroke-linecap="round" opacity="${s.o}">
+                <line x1="0" y1="-${s.r}" x2="0" y2="${s.r}"/>
+                <line x1="-${(s.r * 0.86).toFixed(1)}" y1="-${(s.r * 0.5).toFixed(1)}" x2="${(s.r * 0.86).toFixed(1)}" y2="${(s.r * 0.5).toFixed(1)}"/>
+                <line x1="${(s.r * 0.86).toFixed(1)}" y1="-${(s.r * 0.5).toFixed(1)}" x2="-${(s.r * 0.86).toFixed(1)}" y2="${(s.r * 0.5).toFixed(1)}"/>
+            </g>`;
+        }
+        if (s.type === 'star') {
+            return `<path d="M${s.x} ${s.y - s.r} L${s.x + 1.1} ${s.y - 1.1} L${s.x + s.r} ${s.y} L${s.x + 1.1} ${s.y + 1.1} L${s.x} ${s.y + s.r} L${s.x - 1.1} ${s.y + 1.1} L${s.x - s.r} ${s.y} L${s.x - 1.1} ${s.y - 1.1} Z" fill="#E5C158" opacity="${s.o}"/>`;
+        }
+        return `<circle cx="${s.x}" cy="${s.y}" r="1.6" fill="#B53338" opacity="${s.o + 0.15}"/>`;
+    }).join('');
 
-    return `<svg width="100%" height="22" viewBox="0 0 960 22" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M0 5 Q80 15 160 6 Q240 14 320 6 Q400 15 480 6 Q560 15 640 6 Q720 14 800 6 Q880 15 960 5" stroke="#143A26" stroke-width="5" stroke-linecap="round" fill="none"/>
-        <path d="M0 5 Q80 15 160 6 Q240 14 320 6 Q400 15 480 6 Q560 15 640 6 Q720 14 800 6 Q880 15 960 5" stroke="#226842" stroke-width="2.6" stroke-dasharray="5 4" stroke-linecap="round" fill="none"/>
-        ${lights}
+    return `<svg width="100%" height="18" viewBox="0 0 960 18" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <linearGradient id="xmasTopRule" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.1"/>
+                <stop offset="20%" stop-color="#D4AF37" stop-opacity="0.55"/>
+                <stop offset="50%" stop-color="#E5C158" stop-opacity="0.75"/>
+                <stop offset="80%" stop-color="#D4AF37" stop-opacity="0.55"/>
+                <stop offset="100%" stop-color="#D4AF37" stop-opacity="0.1"/>
+            </linearGradient>
+        </defs>
+        <line x1="0" y1="1.5" x2="960" y2="1.5" stroke="url(#xmasTopRule)" stroke-width="1.5"/>
+        ${stars}
     </svg>`;
 }
 
@@ -510,12 +535,7 @@ function initChristmasTheme() {
                     <span class="xmas-saver-greeting">Merry Christmas</span>
                     <span class="xmas-badge-holly">${createGreetingFlourishSvg(true)}</span>
                 `;
-                const starEl = saverClock.querySelector('.xmas-north-star');
-                if (starEl) {
-                    starEl.insertAdjacentElement('afterend', badge);
-                } else {
-                    saverClock.insertBefore(badge, saverClock.firstChild);
-                }
+                saverClock.appendChild(badge);
             }
         }
     }

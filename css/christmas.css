@@ -543,12 +543,29 @@ body.light-mode #screensaver:not(.has-wallpaper):not(.xmas-has-slideshow) {
     background: rgba(9, 20, 16, 0.52);
 }
 
+#screensaver .saver-clock {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding-top: 44px;
+    padding-bottom: 12px;
+    margin: 0 auto;
+}
+
+#screensaver.center-clock .saver-clock {
+    padding-top: 40px;
+    padding-bottom: 32px;
+    margin: 0 auto !important;
+}
+
 #screensaver .xmas-saver-badge {
     display: inline-flex;
     align-items: center;
     gap: 10px;
     padding: 5px 18px;
-    margin-bottom: 6px;
+    margin: 2px 0 0;
     border-radius: 999px;
     background: rgba(158, 42, 43, 0.45);
     border: 1px solid rgba(229, 193, 88, 0.45);
@@ -571,7 +588,7 @@ body.light-mode #screensaver:not(.has-wallpaper):not(.xmas-has-slideshow) {
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 2px;
+    margin: 0;
     pointer-events: none;
 }
 
@@ -588,15 +605,11 @@ body.light-mode #screensaver:not(.has-wallpaper):not(.xmas-has-slideshow) .xmas-
     filter: none;
 }
 
-#screensaver .saver-clock {
-    padding-top: 36px;
-    gap: 4px;
-}
-
 #screensaver #clock-time {
     font-family: Georgia, 'Times New Roman', serif;
     font-size: 244px !important;
     line-height: 0.85;
+    margin: 0;
     font-variant-numeric: tabular-nums;
     letter-spacing: -2px;
     color: #FFFDF7;
@@ -621,7 +634,7 @@ body.light-mode #screensaver:not(.has-wallpaper):not(.xmas-has-slideshow) #clock
 #screensaver .saver-info-row {
     width: fit-content;
     max-width: 92%;
-    margin: 12px auto 0;
+    margin: 0 auto;
     background: rgba(20, 38, 32, 0.78);
     border: 1px solid rgba(212, 175, 55, 0.35);
     border-radius: 40px;
@@ -632,6 +645,7 @@ body.light-mode #screensaver:not(.has-wallpaper):not(.xmas-has-slideshow) #clock
 
 #screensaver.center-clock .saver-info-row {
     width: fit-content;
+    margin: 0 auto;
     padding: 12px 32px;
     gap: 22px;
 }
@@ -813,7 +827,7 @@ body.light-mode .page-header .page-title {
     top: 0;
     left: 0;
     right: 0;
-    height: 22px;
+    height: 18px;
     pointer-events: none !important;
     user-select: none;
     z-index: 11;

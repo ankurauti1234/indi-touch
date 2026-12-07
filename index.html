@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="css/onboarding.css" />
   <link rel="stylesheet" href="css/keyboard.css" />
   <link rel="stylesheet" href="css/loading.css" />
+  <link rel="stylesheet" href="css/christmas.css" />
 </head>
 
 <body>
@@ -234,9 +235,32 @@
           <span class="material-symbols-rounded">settings</span>
         </button>
       </div>
+      <div class="xmas-rail-crest" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 2.5L17.4 5.4L20.6 5.8L18.3 8L18.8 11.2L16 9.7L13.2 11.2L13.7 8L11.4 5.8L14.6 5.4L16 2.5Z" fill="#F3C969"/>
+          <path d="M16 10L23 18.5H19L24.5 25.5H7.5L13 18.5H9L16 10Z" fill="#2A7A54" stroke="#F3C969" stroke-width="1.2" stroke-linejoin="round"/>
+          <rect x="14.3" y="25.5" width="3.4" height="3.5" rx="0.8" fill="#8C5A3C"/>
+        </svg>
+      </div>
     </nav>
 
     <div class="main-stage">
+      <div class="xmas-garland-bar" aria-hidden="true">
+        <svg class="xmas-garland-svg" viewBox="0 0 936 22" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0 3 Q78 16 156 4 T312 4 T468 4 T624 4 T780 4 T936 3" stroke="rgba(243,201,105,0.34)" stroke-width="1.2" fill="none"/>
+          <circle class="xmas-bulb" cx="78" cy="10" r="2.8" fill="#F3C969" color="#F3C969"/>
+          <circle class="xmas-bulb xmas-bulb-b" cx="156" cy="4" r="2.6" fill="#E0485A" color="#E0485A"/>
+          <circle class="xmas-bulb xmas-bulb-c" cx="234" cy="10" r="2.8" fill="#52D681" color="#52D681"/>
+          <circle class="xmas-bulb" cx="312" cy="4" r="2.6" fill="#F3C969" color="#F3C969"/>
+          <circle class="xmas-bulb xmas-bulb-b" cx="390" cy="10" r="2.8" fill="#E0485A" color="#E0485A"/>
+          <circle class="xmas-bulb xmas-bulb-c" cx="468" cy="4" r="2.8" fill="#F3C969" color="#F3C969"/>
+          <circle class="xmas-bulb" cx="546" cy="10" r="2.6" fill="#52D681" color="#52D681"/>
+          <circle class="xmas-bulb xmas-bulb-b" cx="624" cy="4" r="2.8" fill="#E0485A" color="#E0485A"/>
+          <circle class="xmas-bulb xmas-bulb-c" cx="702" cy="10" r="2.8" fill="#F3C969" color="#F3C969"/>
+          <circle class="xmas-bulb" cx="780" cy="4" r="2.6" fill="#52D681" color="#52D681"/>
+          <circle class="xmas-bulb xmas-bulb-b" cx="858" cy="10" r="2.8" fill="#E0485A" color="#E0485A"/>
+        </svg>
+      </div>
       <section id="view-home" class="view active">
         <div id="grid-container"></div>
         <div id="tv-off-overlay" class="grid-lock-overlay tv-only" style="display: none;">
@@ -732,6 +756,12 @@
     </div>
 
     <div id="screensaver">
+      <canvas id="xmas-snow-canvas" aria-hidden="true"></canvas>
+      <svg class="xmas-saver-hills" viewBox="0 0 1024 120" preserveAspectRatio="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 92 Q180 56 380 88 T780 80 T1024 88 L1024 120 L0 120 Z" fill="rgba(18, 52, 39, 0.72)"/>
+        <path d="M0 104 Q240 76 520 98 T1024 96 L1024 120 L0 120 Z" fill="rgba(10, 30, 22, 0.92)"/>
+        <path d="M52 104 L66 68 L80 104 Z M74 104 L85 78 L96 104 Z M928 104 L944 64 L960 104 Z M952 104 L964 76 L976 104 Z" fill="rgba(25, 76, 55, 0.85)"/>
+      </svg>
       <div class="saver-clock">
         <div id="clock-time">
           <span id="clock-time-digits" class="clock-main-digits">00:00</span>
@@ -748,6 +778,12 @@
             <span class="material-symbols-rounded" style="font-size: 20px;">tv</span>
             <span id="tv-status-saver-text">TV ON</span>
           </div>
+        </div>
+        <div class="xmas-greeting-pill" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L14.2 8.2L20.5 9.2L15.9 13.6L17 20L12 16.9L7 20L8.1 13.6L3.5 9.2L9.8 8.2L12 2Z" fill="#F3C969"/>
+          </svg>
+          <span>Merry Christmas</span>
         </div>
       </div>
 

@@ -10,6 +10,7 @@ import { renderNotifications } from './notifications.js';
 import { openSurvey } from './survey.js';
 import { initRemote } from './remote.js';
 import { initConnectionMonitor, setUsbState, setWifiState, setInternetState } from './connection.js';
+import { initChristmasTheme } from './christmas.js';
 import { timers } from './utils.js';
 
 
@@ -582,6 +583,9 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // 5. Connection state monitoring
     initConnectionMonitor();
+
+    // 6. Christmas lockscreen snowfall
+    initChristmasTheme();
 
     console.log("System initialized.");
 });

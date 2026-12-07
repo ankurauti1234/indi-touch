@@ -546,17 +546,32 @@ body.light-mode #screensaver:not(.has-wallpaper):not(.xmas-has-slideshow) {
 #screensaver .xmas-saver-badge {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    padding: 5px 16px;
-    margin-bottom: 10px;
+    gap: 10px;
+    padding: 6px 20px;
+    margin-bottom: 4px;
     border-radius: 999px;
-    background: rgba(158, 42, 43, 0.55);
-    border: 1px solid rgba(229, 193, 88, 0.45);
-    color: #FFF6DF;
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: 2px;
+    background: rgba(158, 42, 43, 0.42);
+    border: 1px solid rgba(229, 193, 88, 0.5);
+    color: #FFF7E4;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 3.2px;
     text-transform: uppercase;
+    text-shadow: 0 0 14px rgba(229, 193, 88, 0.35);
+}
+
+#screensaver .xmas-saver-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--xmas-gold-soft);
+    margin-bottom: 4px;
+    pointer-events: none;
+}
+
+#screensaver .xmas-saver-badge .xmas-badge-holly {
+    color: #E5C158;
 }
 
 #screensaver .xmas-saver-badge .material-symbols-rounded {
@@ -752,14 +767,34 @@ body.light-mode #screensaver:not(.has-wallpaper):not(.xmas-has-slideshow) .saver
 }
 
 
-/* ── 7. CLASSIC CHRISTMAS INLINE SVG DECORATIONS (LIGHTWEIGHT & STATIC) ──── */
+/* ── 7. MINIMALIST GEOMETRIC FILIGREE & FESTIVE TYPOGRAPHY ────────────────── */
+.page-header .page-title {
+    letter-spacing: 0.5px;
+    font-weight: 500;
+}
+
+.page-header .page-title::before {
+    content: '✦ ';
+    color: var(--xmas-gold-soft);
+    font-size: 0.78em;
+    vertical-align: 1px;
+}
+
+body.light-mode .page-header .page-title::before {
+    color: var(--xmas-crimson);
+}
+
 .xmas-header-ornament {
     display: inline-flex;
     align-items: center;
+    color: var(--xmas-gold-soft);
     pointer-events: none !important;
     user-select: none;
     flex-shrink: 0;
-    opacity: 0.92;
+}
+
+body.light-mode .xmas-header-ornament {
+    color: var(--xmas-gold);
 }
 
 .xmas-header-ornament--right {
@@ -773,12 +808,16 @@ body.light-mode #screensaver:not(.has-wallpaper):not(.xmas-has-slideshow) .saver
 .xmas-stage-corner {
     position: absolute !important;
     top: 0;
-    width: 136px;
-    height: 54px;
+    width: 120px;
+    height: 52px;
+    color: var(--xmas-gold-soft);
     pointer-events: none !important;
     user-select: none;
     z-index: 11;
-    opacity: 0.94;
+}
+
+body.light-mode .xmas-stage-corner {
+    color: var(--xmas-gold);
 }
 
 .xmas-stage-corner--tl {
@@ -791,23 +830,35 @@ body.light-mode #screensaver:not(.has-wallpaper):not(.xmas-has-slideshow) .saver
 
 .xmas-card-corner-tr {
     position: absolute;
-    top: 4px;
-    right: 6px;
+    top: 2px;
+    right: 4px;
+    color: var(--xmas-gold-soft);
     pointer-events: none !important;
     user-select: none;
     z-index: 2;
-    opacity: 0.95;
+}
+
+body.light-mode .xmas-card-corner-tr {
+    color: var(--xmas-gold);
 }
 
 #screensaver .xmas-saver-corner {
     position: absolute !important;
     top: 0;
-    width: 188px;
-    height: 114px;
+    width: 152px;
+    height: 68px;
+    color: var(--xmas-gold-soft);
     pointer-events: none !important;
     user-select: none;
     z-index: 3;
-    opacity: 0.94;
+}
+
+body.light-mode #screensaver:not(.has-wallpaper):not(.xmas-has-slideshow) .xmas-saver-corner {
+    color: var(--xmas-gold);
+}
+
+body.light-mode #screensaver:not(.has-wallpaper):not(.xmas-has-slideshow) .xmas-saver-divider {
+    color: var(--xmas-gold);
 }
 
 #screensaver .xmas-saver-corner--tl {

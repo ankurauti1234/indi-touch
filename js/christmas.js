@@ -181,56 +181,79 @@ function initScreensaverSlideshow(screensaver) {
     }
 }
 
-function createMinimalStarCrestSvg(size = 18) {
+function createGeoSnowflakeSvg(size = 18, color = 'currentColor') {
     return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M12 2 L14.1 9.9 L22 12 L14.1 14.1 L12 22 L9.9 14.1 L2 12 L9.9 9.9 Z" fill="#E5C158"/>
-        <path d="M12 5.5 L12 18.5 M5.5 12 L18.5 12" stroke="#FFF8EB" stroke-width="0.9" stroke-linecap="round" opacity="0.65"/>
-        <circle cx="12" cy="12" r="2" fill="#9E2A2B" stroke="#FFF8EB" stroke-width="0.8"/>
-    </svg>`;
-}
-
-function createHeaderCrestSvg() {
-    return `<svg width="52" height="22" viewBox="0 0 52 22" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M2 11 H15 M37 11 H50" stroke="#D4AF37" stroke-width="1" stroke-linecap="round" opacity="0.55"/>
-        <path d="M26 2 L27.9 9.1 L35 11 L27.9 12.9 L26 20 L24.1 12.9 L17 11 L24.1 9.1 Z" fill="#E5C158"/>
-        <path d="M21 6 L31 16 M31 6 L21 16" stroke="#D4AF37" stroke-width="0.9" stroke-linecap="round" opacity="0.65"/>
-        <circle cx="26" cy="11" r="2.1" fill="#9E2A2B" stroke="#FFF8EB" stroke-width="0.7"/>
-    </svg>`;
-}
-
-function createStylizedCornerGarlandSvg(isRight = false, width = 148, height = 64) {
-    const transform = isRight ? 'transform="scale(-1, 1) translate(-160, 0)"' : '';
-    return `<svg width="${width}" height="${height}" viewBox="0 0 160 70" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <g ${transform}>
-            <!-- Stylized Pine Bough -->
-            <path d="M0 8 C38 11, 78 16, 134 4" stroke="#18472E" stroke-width="4.2" stroke-linecap="round"/>
-            <path d="M10 9 C15 21, 8 28, 2 34 M28 11 C34 23, 27 30, 20 35 M48 13 C54 24, 47 30, 40 34 M72 12 C77 22, 71 27, 65 30 M98 10 C102 19, 96 24, 90 26 M122 6 C125 14, 120 18, 114 20" stroke="#246843" stroke-width="2" stroke-linecap="round"/>
-            <!-- Subtle Gold Ribbon Sweep -->
-            <path d="M4 13 C34 21, 74 9, 124 11" stroke="#E5C158" stroke-width="1.2" stroke-linecap="round" opacity="0.8"/>
-            <!-- Hanging Faceted Ornament -->
-            <line x1="22" y1="13" x2="22" y2="30" stroke="#D4AF37" stroke-width="1.1"/>
-            <circle cx="22" cy="39" r="8.5" fill="#9E2A2B" stroke="#E5C158" stroke-width="1.3"/>
-            <rect x="19.5" y="29" width="5" height="2.4" rx="0.9" fill="#E5C158"/>
-            <path d="M18.5 36.5 A4.5 4.5 0 0 1 22.5 33.5" stroke="#FFD6D6" stroke-width="1.2" stroke-linecap="round" opacity="0.65"/>
-            <!-- Delicate Hanging Star -->
-            <line x1="68" y1="12" x2="68" y2="23" stroke="#D4AF37" stroke-width="1"/>
-            <path d="M68 23 L69.5 27.5 L74 29 L69.5 30.5 L68 35 L66.5 30.5 L62 29 L66.5 27.5 Z" fill="#E5C158"/>
-            <!-- Holly Berry Cluster -->
-            <circle cx="42" cy="14" r="2.6" fill="#B53338"/>
-            <circle cx="46.5" cy="16.5" r="2.3" fill="#9E2A2B"/>
-            <circle cx="92" cy="11" r="2.3" fill="#B53338"/>
+        <g stroke="${color}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="2.5" x2="12" y2="21.5"/>
+            <line x1="3.8" y1="7.25" x2="20.2" y2="16.75"/>
+            <line x1="20.2" y1="7.25" x2="3.8" y2="16.75"/>
+            <path d="M9.5 5 L12 7.2 L14.5 5 M9.5 19 L12 16.8 L14.5 19"/>
+            <path d="M5.4 9.5 L7.6 9.5 L7.6 7 M16.4 17 L16.4 14.5 L18.6 14.5"/>
+            <path d="M18.6 9.5 L16.4 9.5 L16.4 7 M7.6 17 L7.6 14.5 L5.4 14.5"/>
         </g>
     </svg>`;
 }
 
-function createMinimalCornerCrestSvg() {
-    return `<svg width="46" height="46" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M46 4 C34 4, 24 9, 16 17" stroke="#246843" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
-        <path d="M44 6 C38 11, 31 12, 25 13 M38 10 C35 16, 30 19, 25 21" stroke="#D4AF37" stroke-width="1" stroke-linecap="round" opacity="0.7"/>
-        <path d="M35 15 L36.5 20.5 L42 22 L36.5 23.5 L35 29 L33.5 23.5 L28 22 L33.5 20.5 Z" fill="#E5C158" opacity="0.92"/>
-        <circle cx="35" cy="22" r="1.8" fill="#9E2A2B"/>
-        <circle cx="27" cy="12" r="2" fill="#B53338"/>
-        <circle cx="30.5" cy="14" r="1.8" fill="#9E2A2B"/>
+function createHeaderCrestSvg() {
+    return `<svg width="64" height="20" viewBox="0 0 64 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="2" y1="10" x2="18" y2="10" stroke="currentColor" stroke-width="1.2" opacity="0.45"/>
+        <line x1="46" y1="10" x2="62" y2="10" stroke="currentColor" stroke-width="1.2" opacity="0.45"/>
+        <g stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <line x1="32" y1="2.5" x2="32" y2="17.5"/>
+            <line x1="25.5" y1="6.25" x2="38.5" y2="13.75"/>
+            <line x1="38.5" y1="6.25" x2="25.5" y2="13.75"/>
+        </g>
+        <circle cx="21" cy="10" r="1.4" fill="#9E2A2B"/>
+        <circle cx="43" cy="10" r="1.4" fill="#9E2A2B"/>
+    </svg>`;
+}
+
+function createCornerFiligreeSvg(isRight = false, width = 128, height = 56) {
+    const transform = isRight ? 'transform="scale(-1, 1) translate(-128, 0)"' : '';
+    return `<svg width="${width}" height="${height}" viewBox="0 0 128 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g ${transform}>
+            <!-- Art-Deco / Nordic Fine-Line Corner Bracket -->
+            <path d="M10 46 V10 H92" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.58"/>
+            <path d="M16 34 V16 H58" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.36"/>
+            <path d="M10 10 L20 20" stroke="#9E2A2B" stroke-width="1.5" stroke-linecap="round" opacity="0.72"/>
+            <!-- Large 6-point Geometric Snowflake -->
+            <g transform="translate(34, 24)" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.62">
+                <line x1="0" y1="-8" x2="0" y2="8"/>
+                <line x1="-6.9" y1="-4" x2="6.9" y2="4"/>
+                <line x1="6.9" y1="-4" x2="-6.9" y2="4"/>
+            </g>
+            <!-- Small Accent Star -->
+            <g transform="translate(72, 20)" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.45">
+                <line x1="0" y1="-4.5" x2="0" y2="4.5"/>
+                <line x1="-3.9" y1="-2.25" x2="3.9" y2="2.25"/>
+                <line x1="3.9" y1="-2.25" x2="-3.9" y2="2.25"/>
+            </g>
+            <circle cx="104" cy="10" r="1.6" fill="currentColor" opacity="0.45"/>
+        </g>
+    </svg>`;
+}
+
+function createCardFiligreeSvg() {
+    return `<svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 8 H36 V32" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+        <path d="M22 12 H32 V22" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.28"/>
+        <g transform="translate(24, 20)" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity="0.58">
+            <line x1="0" y1="-5" x2="0" y2="5"/>
+            <line x1="-4.3" y1="-2.5" x2="4.3" y2="2.5"/>
+            <line x1="4.3" y1="-2.5" x2="-4.3" y2="2.5"/>
+        </g>
+    </svg>`;
+}
+
+function createSaverDividerSvg() {
+    return `<svg width="240" height="16" viewBox="0 0 240 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="8" y1="8" x2="104" y2="8" stroke="currentColor" stroke-width="1.2" opacity="0.45"/>
+        <line x1="136" y1="8" x2="232" y2="8" stroke="currentColor" stroke-width="1.2" opacity="0.45"/>
+        <g transform="translate(120, 8)" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.85">
+            <line x1="0" y1="-5.5" x2="0" y2="5.5"/>
+            <line x1="-4.8" y1="-2.75" x2="4.8" y2="2.75"/>
+            <line x1="4.8" y1="-2.75" x2="-4.8" y2="2.75"/>
+        </g>
     </svg>`;
 }
 
@@ -238,26 +261,26 @@ function decorateAppChrome() {
     // Clean up any legacy bottom nav stocking if present
     document.querySelectorAll('.xmas-nav-accent').forEach((el) => el.remove());
 
-    // Top-left & top-right stylized pine & gold-ribbon corner garlands on .main-stage
+    // Top-left & top-right geometric filigree corners on .main-stage
     const mainStage = document.querySelector('.main-stage');
     if (mainStage) {
         if (!mainStage.querySelector('.xmas-stage-corner--tl')) {
             const tl = document.createElement('div');
             tl.className = 'xmas-stage-corner xmas-stage-corner--tl';
             tl.setAttribute('aria-hidden', 'true');
-            tl.innerHTML = createStylizedCornerGarlandSvg(false, 136, 56);
+            tl.innerHTML = createCornerFiligreeSvg(false, 120, 52);
             mainStage.appendChild(tl);
         }
         if (!mainStage.querySelector('.xmas-stage-corner--tr')) {
             const tr = document.createElement('div');
             tr.className = 'xmas-stage-corner xmas-stage-corner--tr';
             tr.setAttribute('aria-hidden', 'true');
-            tr.innerHTML = createStylizedCornerGarlandSvg(true, 136, 56);
+            tr.innerHTML = createCornerFiligreeSvg(true, 120, 52);
             mainStage.appendChild(tr);
         }
     }
 
-    // Page headers minimalist holiday star/snowflake crest
+    // Page headers minimalist geometric snowflake crest
     document.querySelectorAll('.page-header').forEach((header) => {
         if (header.querySelector('.xmas-header-ornament')) return;
         const hasRightButton = !!header.querySelector('.icon-btn-ghost');
@@ -277,13 +300,13 @@ function decorateAppChrome() {
         }
     });
 
-    // Modals, popovers & featured cards minimalist corner crest
+    // Modals, popovers & featured cards minimalist corner filigree
     document.querySelectorAll('.modal-card, .conn-card, .critical-card, .wp-qr-card, .survey-card').forEach((card) => {
         if (card.querySelector('.xmas-card-corner-tr')) return;
         const corner = document.createElement('div');
         corner.className = 'xmas-card-corner-tr';
         corner.setAttribute('aria-hidden', 'true');
-        corner.innerHTML = createMinimalCornerCrestSvg();
+        corner.innerHTML = createCardFiligreeSvg();
         card.appendChild(corner);
     });
 }
@@ -410,7 +433,7 @@ function initChristmasTheme() {
         gridContainer._xmasLightsObserved = true;
     }
 
-    // 5. Screensaver corner pine garlands, greeting & wallpaper slideshow
+    // 5. Screensaver corner filigree borders, divider & greeting
     const screensaver = document.getElementById('screensaver');
     if (screensaver) {
         initScreensaverSlideshow(screensaver);
@@ -418,14 +441,14 @@ function initChristmasTheme() {
             const tl = document.createElement('div');
             tl.className = 'xmas-saver-corner xmas-saver-corner--tl';
             tl.setAttribute('aria-hidden', 'true');
-            tl.innerHTML = createStylizedCornerGarlandSvg(false, 188, 84);
+            tl.innerHTML = createCornerFiligreeSvg(false, 152, 68);
             screensaver.appendChild(tl);
         }
         if (!screensaver.querySelector('.xmas-saver-corner--tr')) {
             const tr = document.createElement('div');
             tr.className = 'xmas-saver-corner xmas-saver-corner--tr';
             tr.setAttribute('aria-hidden', 'true');
-            tr.innerHTML = createStylizedCornerGarlandSvg(true, 188, 84);
+            tr.innerHTML = createCornerFiligreeSvg(true, 152, 68);
             screensaver.appendChild(tr);
         }
         const saverClock = screensaver.querySelector('.saver-clock');
@@ -434,11 +457,19 @@ function initChristmasTheme() {
             badge.className = 'xmas-saver-badge';
             badge.setAttribute('aria-hidden', 'true');
             badge.innerHTML = `
-                <span class="xmas-badge-holly">${createMinimalStarCrestSvg(16)}</span>
-                <span>Merry Christmas</span>
-                <span class="xmas-badge-holly">${createMinimalStarCrestSvg(16)}</span>
+                <span class="xmas-badge-holly">${createGeoSnowflakeSvg(15)}</span>
+                <span class="xmas-saver-greeting">Merry Christmas</span>
+                <span class="xmas-badge-holly">${createGeoSnowflakeSvg(15)}</span>
             `;
             saverClock.insertBefore(badge, saverClock.firstChild);
+
+            if (!saverClock.querySelector('.xmas-saver-divider')) {
+                const divider = document.createElement('div');
+                divider.className = 'xmas-saver-divider';
+                divider.setAttribute('aria-hidden', 'true');
+                divider.innerHTML = createSaverDividerSvg();
+                badge.insertAdjacentElement('afterend', divider);
+            }
         }
     }
 }

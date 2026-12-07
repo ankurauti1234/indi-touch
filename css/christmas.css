@@ -588,12 +588,24 @@ body.light-mode #screensaver:not(.has-wallpaper):not(.xmas-has-slideshow) .xmas-
     filter: none;
 }
 
+#screensaver .saver-clock {
+    padding-top: 36px;
+    gap: 4px;
+}
+
 #screensaver #clock-time {
     font-family: Georgia, 'Times New Roman', serif;
+    font-size: 244px !important;
+    line-height: 0.85;
     font-variant-numeric: tabular-nums;
     letter-spacing: -2px;
     color: #FFFDF7;
     text-shadow: 0 2px 16px rgba(0, 0, 0, 0.75), 0 0 24px rgba(212, 175, 55, 0.35);
+}
+
+#screensaver #clock-time.massive {
+    font-size: 304px !important;
+    line-height: 0.85;
 }
 
 #screensaver #clock-time .clock-secs,
@@ -796,54 +808,33 @@ body.light-mode .page-header .page-title {
     color: #9E2A2B;
 }
 
-.xmas-title-emblem {
-    display: inline-flex;
-    align-items: center;
-    vertical-align: middle;
-    margin-left: 8px;
-    pointer-events: none !important;
-    user-select: none;
-}
-
-.xmas-header-baubles {
-    position: absolute;
-    top: -24px;
-    right: 24px;
-    width: 94px;
-    height: 72px;
-    pointer-events: none !important;
-    user-select: none;
-    z-index: 4;
-}
-
-.xmas-header-baubles--offset {
-    right: 76px;
-}
-
-.xmas-stage-corner {
+.xmas-stage-top-trim {
     position: absolute !important;
     top: 0;
-    width: 106px;
-    height: 70px;
+    left: 0;
+    right: 0;
+    height: 22px;
     pointer-events: none !important;
     user-select: none;
     z-index: 11;
 }
 
-.xmas-stage-corner--tl {
-    left: 0;
-}
-
-.xmas-stage-corner--tr {
-    right: 0;
+.xmas-rail-footer {
+    position: absolute;
+    bottom: 34px;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none !important;
+    user-select: none;
+    opacity: 0.78;
 }
 
 .xmas-card-corner-tr {
     position: absolute;
-    top: 6px;
-    right: 8px;
+    top: 8px;
+    right: 10px;
     color: var(--xmas-gold-soft);
-    opacity: 0.45;
+    opacity: 0.34;
     pointer-events: none !important;
     user-select: none;
     z-index: 2;

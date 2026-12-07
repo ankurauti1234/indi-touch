@@ -178,103 +178,36 @@ function initScreensaverSlideshow(screensaver) {
     }
 }
 
-/* ── 1. DETAILED MULTI-LAYERED CORNER GARLAND (TOP-LEFT & TOP-RIGHT) ──────── */
-function createCornerGarlandSvg(isRight = false) {
-    const uid = isRight ? 'r' : 'l';
-    const transform = isRight ? 'transform="scale(-1, 1) translate(-106, 0)"' : '';
-    return `<svg width="106" height="70" viewBox="0 0 106 70" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-            <linearGradient id="xmasBow${uid}" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#F7DF8E"/>
-                <stop offset="55%" stop-color="#D4AF37"/>
-                <stop offset="100%" stop-color="#9A7422"/>
-            </linearGradient>
-            <radialGradient id="xmasBerry${uid}" cx="35%" cy="30%" r="65%">
-                <stop offset="0%" stop-color="#FF6B73"/>
-                <stop offset="55%" stop-color="#C92A35"/>
-                <stop offset="100%" stop-color="#7A1219"/>
-            </radialGradient>
-        </defs>
-        <g ${transform}>
-            <!-- Layered Pine Needles (Back, Mid, Highlight) -->
-            <path d="M2 5 C26 7, 56 12, 98 3" stroke="#133824" stroke-width="5" stroke-linecap="round"/>
-            <path d="M6 12 C12 24, 6 35, 2 44 M14 10 C22 22, 16 33, 10 42 M26 10 C34 22, 28 32, 21 39 M40 10 C47 21, 41 29, 34 35 M56 9 C62 19, 57 26, 50 31 M74 7 C79 16, 74 22, 68 25 M90 4 C93 12, 89 17, 83 19" stroke="#184D31" stroke-width="2.6" stroke-linecap="round"/>
-            <path d="M4 6 C14 14, 10 24, 4 32 M18 7 C27 16, 23 25, 16 32 M32 7 C40 15, 36 23, 29 29 M48 7 C55 15, 51 21, 44 26 M65 6 C71 13, 67 19, 61 22 M82 4 C86 10, 83 15, 78 17" stroke="#28764C" stroke-width="1.6" stroke-linecap="round"/>
-            <path d="M10 4 C18 9, 17 16, 12 22 M24 5 C31 11, 29 18, 24 23 M42 5 C48 11, 46 16, 41 20" stroke="#3B9362" stroke-width="1" stroke-linecap="round" opacity="0.8"/>
+/* ── 1. SLIM TOP-EDGE PINE & FAIRY-LIGHT TRIM FOR MAIN STAGE (22px) ───────── */
+function createStageTopTrimSvg() {
+    const lights = [
+        [44, 10], [116, 13], [192, 9], [274, 13], [356, 9], [438, 12],
+        [520, 9], [602, 13], [684, 9], [766, 12], [848, 9], [918, 13]
+    ].map(([x, y]) => `
+        <circle cx="${x}" cy="${y}" r="3.8" fill="#FFE58F" opacity="0.3"/>
+        <circle cx="${x}" cy="${y}" r="1.6" fill="#FFF7D6"/>
+    `).join('');
 
-            <!-- Tucked Gold Ribbon Bow -->
-            <path d="M18 14 C8 7, 4 17, 15 18 Z" fill="url(#xmasBow${uid})" stroke="#8D691B" stroke-width="0.8" stroke-linejoin="round"/>
-            <path d="M22 14 C32 7, 36 17, 25 18 Z" fill="url(#xmasBow${uid})" stroke="#8D691B" stroke-width="0.8" stroke-linejoin="round"/>
-            <path d="M17 18 L12 31 L16 29 L19 19 Z" fill="url(#xmasBow${uid})"/>
-            <path d="M23 18 L28 31 L24 29 L21 19 Z" fill="url(#xmasBow${uid})"/>
-            <circle cx="20" cy="16" r="2.8" fill="#F7DF8E" stroke="#8D691B" stroke-width="0.8"/>
-
-            <!-- 3 Glossy Red Holly Berries with White Specular Highlight -->
-            <circle cx="48" cy="13" r="3.8" fill="url(#xmasBerry${uid})"/>
-            <circle cx="46.8" cy="11.8" r="1.1" fill="#FFFFFF" opacity="0.88"/>
-            <circle cx="54.5" cy="15.5" r="3.5" fill="url(#xmasBerry${uid})"/>
-            <circle cx="53.4" cy="14.3" r="1" fill="#FFFFFF" opacity="0.88"/>
-            <circle cx="49.5" cy="19.5" r="3.4" fill="url(#xmasBerry${uid})"/>
-            <circle cx="48.4" cy="18.3" r="1" fill="#FFFFFF" opacity="0.88"/>
-        </g>
+    return `<svg width="100%" height="22" viewBox="0 0 960 22" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 5 Q80 15 160 6 Q240 14 320 6 Q400 15 480 6 Q560 15 640 6 Q720 14 800 6 Q880 15 960 5" stroke="#143A26" stroke-width="5" stroke-linecap="round" fill="none"/>
+        <path d="M0 5 Q80 15 160 6 Q240 14 320 6 Q400 15 480 6 Q560 15 640 6 Q720 14 800 6 Q880 15 960 5" stroke="#226842" stroke-width="2.6" stroke-dasharray="5 4" stroke-linecap="round" fill="none"/>
+        ${lights}
     </svg>`;
 }
 
-/* ── 2. HANGING GLASS BAUBLES FOR TOP HEADER BAR (28px, 44px, 34px) ──────── */
-function createHeaderBaublesSvg() {
-    return `<svg width="94" height="72" viewBox="0 0 94 72" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-            <radialGradient id="xmasBaubleRed" cx="35%" cy="32%" r="65%">
-                <stop offset="0%" stop-color="#FF7A82"/>
-                <stop offset="48%" stop-color="#C92A35"/>
-                <stop offset="100%" stop-color="#6B1018"/>
-            </radialGradient>
-            <radialGradient id="xmasBaubleGold" cx="35%" cy="32%" r="65%">
-                <stop offset="0%" stop-color="#FFF2B2"/>
-                <stop offset="48%" stop-color="#D9B143"/>
-                <stop offset="100%" stop-color="#7D5A14"/>
-            </radialGradient>
-            <radialGradient id="xmasBaubleGreen" cx="35%" cy="32%" r="65%">
-                <stop offset="0%" stop-color="#6EE7B7"/>
-                <stop offset="48%" stop-color="#1D7A52"/>
-                <stop offset="100%" stop-color="#0C3825"/>
-            </radialGradient>
-        </defs>
-        <!-- Bauble 1: Crimson Red (28px string) -->
-        <line x1="18" y1="0" x2="18" y2="28" stroke="#D4AF37" stroke-width="1.2" stroke-linecap="round"/>
-        <rect x="15.2" y="27" width="5.6" height="3.2" rx="1" fill="#E5C158" stroke="#9A7422" stroke-width="0.6"/>
-        <circle cx="18" cy="39" r="9.2" fill="url(#xmasBaubleRed)" stroke="#E5C158" stroke-width="0.9"/>
-        <path d="M13.5 36.5 A5.5 5.5 0 0 1 18.5 32.5" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity="0.68"/>
-
-        <!-- Bauble 2: Warm Gold (44px string) -->
-        <line x1="47" y1="0" x2="47" y2="44" stroke="#D4AF37" stroke-width="1.2" stroke-linecap="round"/>
-        <rect x="44" y="43" width="6" height="3.4" rx="1" fill="#FFF2B2" stroke="#9A7422" stroke-width="0.6"/>
-        <circle cx="47" cy="56.5" r="10.5" fill="url(#xmasBaubleGold)" stroke="#FFF2B2" stroke-width="0.9"/>
-        <path d="M42 53.5 A6 6 0 0 1 47.5 49" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.72"/>
-
-        <!-- Bauble 3: Emerald Green (34px string) -->
-        <line x1="76" y1="0" x2="76" y2="34" stroke="#D4AF37" stroke-width="1.2" stroke-linecap="round"/>
-        <rect x="73.2" y="33" width="5.6" height="3.2" rx="1" fill="#E5C158" stroke="#9A7422" stroke-width="0.6"/>
-        <circle cx="76" cy="45" r="9.2" fill="url(#xmasBaubleGreen)" stroke="#E5C158" stroke-width="0.9"/>
-        <path d="M71.5 42.5 A5.5 5.5 0 0 1 76.5 38.5" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity="0.65"/>
-    </svg>`;
-}
-
-/* ── 3. 20px CROSSED CANDY-CANE + HOLLY EMLEM FOR SECTION / PAGE TITLES ──── */
-function createTitleCandyHollySvg() {
-    return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- Crossed Candy Canes -->
-        <path d="M7 20 L14 6.5 C15 4.3, 18.2 5.4, 17.5 8" stroke="#FFFDF8" stroke-width="2.8" stroke-linecap="round"/>
-        <path d="M7 20 L14 6.5 C15 4.3, 18.2 5.4, 17.5 8" stroke="#C92A35" stroke-width="2.8" stroke-dasharray="2.4 2.4" stroke-linecap="round"/>
-        <path d="M17 20 L10 6.5 C9 4.3, 5.8 5.4, 6.5 8" stroke="#FFFDF8" stroke-width="2.8" stroke-linecap="round"/>
-        <path d="M17 20 L10 6.5 C9 4.3, 5.8 5.4, 6.5 8" stroke="#C92A35" stroke-width="2.8" stroke-dasharray="2.4 2.4" stroke-linecap="round"/>
-        <!-- Symmetrical Holly Leaves & Berries -->
-        <path d="M12 13 C8.5 9.5, 4.5 10.5, 4 13.5 C6 14, 6.5 16, 5 17.5 C8 18, 10.5 16, 12 13 Z" fill="#1F6E43" stroke="#113D24" stroke-width="0.8" stroke-linejoin="round"/>
-        <path d="M12 13 C15.5 9.5, 19.5 10.5, 20 13.5 C18 14, 17.5 16, 19 17.5 C16 18, 13.5 16, 12 13 Z" fill="#288753" stroke="#113D24" stroke-width="0.8" stroke-linejoin="round"/>
-        <circle cx="12" cy="13" r="2" fill="#D9323D"/>
-        <circle cx="10.2" cy="15.2" r="1.7" fill="#A61E27"/>
-        <circle cx="13.8" cy="15.2" r="1.7" fill="#A61E27"/>
-        <circle cx="11.5" cy="12.3" r="0.6" fill="#FFFFFF"/>
+/* ── 2. SUBTLE SNOW-DUSTED PINE & STAR MOTIF FOR SIDEBAR EMPTY SPACE ─────── */
+function createRailPineStarSvg() {
+    return `<svg width="46" height="44" viewBox="0 0 46 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Minimalist Pine Silhouette -->
+        <path d="M23 7 L31 19 H26.5 L34 29 H28.5 L36 37 H10 L17.5 29 H12 L19.5 19 H15 Z" fill="#1B4D32" stroke="#D4AF37" stroke-width="1" stroke-linejoin="round"/>
+        <!-- Subtle Snow Dusting -->
+        <path d="M18.5 14 L23 7 L27.5 14 C25.5 15.5, 20.5 15.5, 18.5 14 Z" fill="#FFFDF8" opacity="0.82"/>
+        <!-- Top Star -->
+        <path d="M23 1.5 L24.2 5 L27.8 5.2 L25 7.4 L25.9 10.8 L23 8.8 L20.1 10.8 L21 7.4 L18.2 5.2 L21.8 5 Z" fill="#E5C158"/>
+        <!-- Tiny Warm Garland Dots -->
+        <circle cx="20" cy="24" r="1.4" fill="#FF6B73"/>
+        <circle cx="26" cy="26" r="1.4" fill="#FFE58F"/>
+        <circle cx="22" cy="33" r="1.4" fill="#FFE58F"/>
     </svg>`;
 }
 
@@ -384,55 +317,36 @@ function createGreetingFlourishSvg(isRight = false) {
 }
 
 function decorateAppChrome() {
-    // Clean up any legacy decorations before applying upgraded ones
-    document.querySelectorAll('.xmas-nav-accent, .xmas-header-ornament').forEach((el) => el.remove());
+    // Clean up any overlapping/awkwardly placed decorations
+    document.querySelectorAll('.xmas-nav-accent, .xmas-header-ornament, .xmas-stage-corner, .xmas-header-baubles, .xmas-title-emblem').forEach((el) => el.remove());
 
-    // 1. Top-left & top-right detailed pine + berry + bow corner garlands on .main-stage
+    // 1. Slim 22px evergreen pine & warm fairy-light trim along the very top bezel of .main-stage
     const mainStage = document.querySelector('.main-stage');
-    if (mainStage) {
-        if (!mainStage.querySelector('.xmas-stage-corner--tl')) {
-            const tl = document.createElement('div');
-            tl.className = 'xmas-stage-corner xmas-stage-corner--tl';
-            tl.setAttribute('aria-hidden', 'true');
-            tl.innerHTML = createCornerGarlandSvg(false);
-            mainStage.appendChild(tl);
-        }
-        if (!mainStage.querySelector('.xmas-stage-corner--tr')) {
-            const tr = document.createElement('div');
-            tr.className = 'xmas-stage-corner xmas-stage-corner--tr';
-            tr.setAttribute('aria-hidden', 'true');
-            tr.innerHTML = createCornerGarlandSvg(true);
-            mainStage.appendChild(tr);
-        }
+    if (mainStage && !mainStage.querySelector('.xmas-stage-top-trim')) {
+        const trim = document.createElement('div');
+        trim.className = 'xmas-stage-top-trim';
+        trim.setAttribute('aria-hidden', 'true');
+        trim.innerHTML = createStageTopTrimSvg();
+        mainStage.appendChild(trim);
     }
 
-    // 2. Page headers: 20px crossed candy-cane + holly emblem + 3 hanging glass baubles on right
-    document.querySelectorAll('.page-header').forEach((header) => {
-        const title = header.querySelector('.page-title');
-        if (title && !title.querySelector('.xmas-title-emblem')) {
-            const emblem = document.createElement('span');
-            emblem.className = 'xmas-title-emblem';
-            emblem.setAttribute('aria-hidden', 'true');
-            emblem.innerHTML = createTitleCandyHollySvg();
-            title.appendChild(emblem);
-        }
-        if (!header.querySelector('.xmas-header-baubles')) {
-            const hasRightBtn = !!header.querySelector('.icon-btn-ghost');
-            const baubles = document.createElement('div');
-            baubles.className = `xmas-header-baubles ${hasRightBtn ? 'xmas-header-baubles--offset' : ''}`;
-            baubles.setAttribute('aria-hidden', 'true');
-            baubles.innerHTML = createHeaderBaublesSvg();
-            header.appendChild(baubles);
-        }
-    });
+    // 2. Subtle snow-dusted pine & star motif in open empty space at bottom of .nav-rail
+    const navRail = document.querySelector('.nav-rail');
+    if (navRail && !navRail.querySelector('.xmas-rail-footer')) {
+        const footer = document.createElement('div');
+        footer.className = 'xmas-rail-footer';
+        footer.setAttribute('aria-hidden', 'true');
+        footer.innerHTML = createRailPineStarSvg();
+        navRail.appendChild(footer);
+    }
 
-    // 3. Frosted 6-branch crystalline snowflakes on modals, settings panels & container cards
-    document.querySelectorAll('.modal-card, .conn-card, .critical-card, .wp-qr-card, .wp-preview-card, .survey-card, .info-card, .settings-panel').forEach((card) => {
+    // 3. Minimal corner snowflake accents tucked into outer corners of modals & featured cards
+    document.querySelectorAll('.modal-card, .conn-card, .critical-card, .wp-qr-card, .survey-card').forEach((card) => {
         if (card.querySelector('.xmas-card-corner-tr')) return;
         const corner = document.createElement('div');
         corner.className = 'xmas-card-corner-tr';
         corner.setAttribute('aria-hidden', 'true');
-        corner.innerHTML = createCrystalSnowflakeSvg(card.classList.contains('settings-panel') ? 54 : 42);
+        corner.innerHTML = createCrystalSnowflakeSvg(32);
         card.appendChild(corner);
     });
 

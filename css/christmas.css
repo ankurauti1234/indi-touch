@@ -547,57 +547,63 @@ body.light-mode #screensaver:not(.has-wallpaper):not(.xmas-has-slideshow) {
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    padding: 6px 20px;
-    margin-bottom: 4px;
+    padding: 5px 18px;
+    margin-bottom: 6px;
     border-radius: 999px;
-    background: rgba(158, 42, 43, 0.42);
-    border: 1px solid rgba(229, 193, 88, 0.5);
-    color: #FFF7E4;
-    font-family: Georgia, 'Times New Roman', serif;
-    font-size: 14px;
-    font-weight: 600;
-    letter-spacing: 3.2px;
-    text-transform: uppercase;
-    text-shadow: 0 0 14px rgba(229, 193, 88, 0.35);
+    background: rgba(158, 42, 43, 0.45);
+    border: 1px solid rgba(229, 193, 88, 0.45);
 }
 
-#screensaver .xmas-saver-divider {
+#screensaver .xmas-saver-greeting {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    background: linear-gradient(180deg, #FFFDF7 0%, #F4DC92 55%, #D4AF37 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.72));
+}
+
+#screensaver .xmas-north-star {
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--xmas-gold-soft);
-    margin-bottom: 4px;
+    margin-bottom: 2px;
     pointer-events: none;
-}
-
-#screensaver .xmas-saver-badge .xmas-badge-holly {
-    color: #E5C158;
-}
-
-#screensaver .xmas-saver-badge .material-symbols-rounded {
-    font-size: 16px;
-    color: #E5C158;
 }
 
 body.light-mode #screensaver:not(.has-wallpaper):not(.xmas-has-slideshow) .xmas-saver-badge {
     background: #9E2A2B;
     border: 1px solid #B68D40;
-    color: #FFFDF8;
     box-shadow: 0 4px 14px rgba(158, 42, 43, 0.18);
 }
 
-body.light-mode #screensaver:not(.has-wallpaper):not(.xmas-has-slideshow) .xmas-saver-badge .material-symbols-rounded {
-    color: #E5C158;
+body.light-mode #screensaver:not(.has-wallpaper):not(.xmas-has-slideshow) .xmas-saver-greeting {
+    background: none;
+    -webkit-text-fill-color: #FFFDF8;
+    color: #FFFDF8;
+    filter: none;
 }
 
 #screensaver #clock-time {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -2px;
     color: #FFFDF7;
-    text-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 28px rgba(229, 193, 88, 0.14);
+    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.75), 0 0 24px rgba(212, 175, 55, 0.35);
+}
+
+#screensaver #clock-time .clock-secs,
+#screensaver #clock-time #clock-time-secs {
+    color: #E5C158;
 }
 
 body.light-mode #screensaver:not(.has-wallpaper):not(.xmas-has-slideshow) #clock-time {
     color: #1B4332;
-    text-shadow: 0 8px 24px rgba(27, 67, 50, 0.12);
+    text-shadow: 0 2px 12px rgba(27, 67, 50, 0.16), 0 0 20px rgba(182, 141, 64, 0.25);
 }
 
 #screensaver .saver-info-row {
@@ -605,7 +611,7 @@ body.light-mode #screensaver:not(.has-wallpaper):not(.xmas-has-slideshow) #clock
     max-width: 92%;
     margin: 12px auto 0;
     background: rgba(20, 38, 32, 0.78);
-    border: 1px solid rgba(229, 193, 88, 0.3);
+    border: 1px solid rgba(212, 175, 55, 0.35);
     border-radius: 40px;
     padding: 10px 28px;
     gap: 20px;
@@ -624,14 +630,22 @@ body.light-mode #screensaver:not(.has-wallpaper):not(.xmas-has-slideshow) .saver
     box-shadow: 0 8px 24px rgba(68, 48, 22, 0.09);
 }
 
-#screensaver #clock-date,
-#screensaver .weather-temp {
-    color: #FFF8E7;
+#screensaver #clock-date {
+    color: #FFFDF7;
 }
 
-body.light-mode #screensaver:not(.has-wallpaper):not(.xmas-has-slideshow) #clock-date,
-body.light-mode #screensaver:not(.has-wallpaper):not(.xmas-has-slideshow) .weather-temp {
+#screensaver .weather-temp,
+#screensaver #saver-weather .material-symbols-rounded {
+    color: #E5C158;
+}
+
+body.light-mode #screensaver:not(.has-wallpaper):not(.xmas-has-slideshow) #clock-date {
     color: #1B4332;
+}
+
+body.light-mode #screensaver:not(.has-wallpaper):not(.xmas-has-slideshow) .weather-temp,
+body.light-mode #screensaver:not(.has-wallpaper):not(.xmas-has-slideshow) #saver-weather .material-symbols-rounded {
+    color: #9E2A2B;
 }
 
 #screensaver .saver-dot {
@@ -767,57 +781,53 @@ body.light-mode #screensaver:not(.has-wallpaper):not(.xmas-has-slideshow) .saver
 }
 
 
-/* ── 7. MINIMALIST GEOMETRIC FILIGREE & FESTIVE TYPOGRAPHY ────────────────── */
+/* ── 7. DETAILED CHRISTMAS SVGS, DIVIDERS & FESTIVE TYPOGRAPHY ──────────── */
+.page-header {
+    position: relative;
+}
+
 .page-header .page-title {
-    letter-spacing: 0.5px;
+    color: #E5C158;
+    letter-spacing: 0.02em;
     font-weight: 500;
 }
 
-.page-header .page-title::before {
-    content: '✦ ';
-    color: var(--xmas-gold-soft);
-    font-size: 0.78em;
-    vertical-align: 1px;
+body.light-mode .page-header .page-title {
+    color: #9E2A2B;
 }
 
-body.light-mode .page-header .page-title::before {
-    color: var(--xmas-crimson);
-}
-
-.xmas-header-ornament {
+.xmas-title-emblem {
     display: inline-flex;
     align-items: center;
-    color: var(--xmas-gold-soft);
+    vertical-align: middle;
+    margin-left: 8px;
     pointer-events: none !important;
     user-select: none;
-    flex-shrink: 0;
 }
 
-body.light-mode .xmas-header-ornament {
-    color: var(--xmas-gold);
+.xmas-header-baubles {
+    position: absolute;
+    top: -24px;
+    right: 24px;
+    width: 94px;
+    height: 72px;
+    pointer-events: none !important;
+    user-select: none;
+    z-index: 4;
 }
 
-.xmas-header-ornament--right {
-    margin-left: auto;
-}
-
-.xmas-header-ornament--inline {
-    margin-left: 10px;
+.xmas-header-baubles--offset {
+    right: 76px;
 }
 
 .xmas-stage-corner {
     position: absolute !important;
     top: 0;
-    width: 120px;
-    height: 52px;
-    color: var(--xmas-gold-soft);
+    width: 106px;
+    height: 70px;
     pointer-events: none !important;
     user-select: none;
     z-index: 11;
-}
-
-body.light-mode .xmas-stage-corner {
-    color: var(--xmas-gold);
 }
 
 .xmas-stage-corner--tl {
@@ -830,9 +840,10 @@ body.light-mode .xmas-stage-corner {
 
 .xmas-card-corner-tr {
     position: absolute;
-    top: 2px;
-    right: 4px;
+    top: 6px;
+    right: 8px;
     color: var(--xmas-gold-soft);
+    opacity: 0.45;
     pointer-events: none !important;
     user-select: none;
     z-index: 2;
@@ -842,31 +853,54 @@ body.light-mode .xmas-card-corner-tr {
     color: var(--xmas-gold);
 }
 
-#screensaver .xmas-saver-corner {
+.xmas-star-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    margin: 6px 0 14px;
+    color: var(--xmas-gold-soft);
+    font-size: 11px;
+    line-height: 1;
+    pointer-events: none !important;
+    user-select: none;
+}
+
+.xmas-star-divider::before,
+.xmas-star-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.55), transparent);
+}
+
+.xmas-star-divider--rail {
+    margin: 10px 0 6px;
+    padding: 0 12px;
+    gap: 4px;
+}
+
+body.light-mode .xmas-star-divider {
+    color: var(--xmas-gold);
+}
+
+.badge,
+.status-pill,
+#screensaver .saver-tv-tag {
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+#screensaver .xmas-saver-top-garland {
     position: absolute !important;
     top: 0;
-    width: 152px;
-    height: 68px;
-    color: var(--xmas-gold-soft);
+    left: 0;
+    right: 0;
+    height: 96px;
     pointer-events: none !important;
     user-select: none;
     z-index: 3;
-}
-
-body.light-mode #screensaver:not(.has-wallpaper):not(.xmas-has-slideshow) .xmas-saver-corner {
-    color: var(--xmas-gold);
-}
-
-body.light-mode #screensaver:not(.has-wallpaper):not(.xmas-has-slideshow) .xmas-saver-divider {
-    color: var(--xmas-gold);
-}
-
-#screensaver .xmas-saver-corner--tl {
-    left: 0;
-}
-
-#screensaver .xmas-saver-corner--tr {
-    right: 0;
 }
 
 #screensaver .xmas-saver-badge .xmas-badge-holly {

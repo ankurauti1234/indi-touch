@@ -1,17 +1,16 @@
 /**
- * Modular Christmas Theme Overlay
- * Strictly scoped to:
- *   1. #view-home (Main Page / Members View)
- *   2. #screensaver (Screensaver View)
- *
- * Uses pure CSS GPU-accelerated keyframe animations (zero rAF / canvas loops).
+ * Unified App-Wide Christmas Theme Overlay
+ * - Single global GPU-accelerated snowfall layer (body > .xmas-global-snow-layer)
+ * - Organic layered SVG snowdrifts (.main-stage & #screensaver)
+ * - Screensaver "Merry Christmas" greeting & 10s wallpaper slideshow
  */
 
-const FLAKE_COUNT = 26;
+const FLAKE_COUNT = 28;
+const SLIDESHOW_INTERVAL_MS = 10000;
 
 function createSnowLayer() {
     const layer = document.createElement('div');
-    layer.className = 'xmas-snow-layer';
+    layer.className = 'xmas-global-snow-layer';
     layer.setAttribute('aria-hidden', 'true');
 
     const frag = document.createDocumentFragment();
@@ -58,8 +57,6 @@ function createSnowBank() {
     `;
     return bank;
 }
-
-const SLIDESHOW_INTERVAL_MS = 10000;
 
 function initScreensaverSlideshow(screensaver) {
     if (screensaver.querySelector('.xmas-wallpaper-slideshow')) return;
@@ -144,12 +141,14 @@ function initScreensaverSlideshow(screensaver) {
 
         if (wallpapers.length === 0) {
             screensaver.classList.remove('xmas-has-slideshow');
+            document.body.classList.remove('xmas-saver-photo');
             slideA.classList.remove('is-visible');
             slideB.classList.remove('is-visible');
             return;
         }
 
         screensaver.classList.add('xmas-has-slideshow');
+        document.body.classList.add('xmas-saver-photo');
         currentIndex = currentIndex % wallpapers.length;
         showSlide(wallpapers[currentIndex], true);
 
@@ -170,6 +169,7 @@ function initScreensaverSlideshow(screensaver) {
         if (isActive && !isRunning) {
             startSlideshow();
         } else if (!isActive && (isRunning || rotationTimer !== null)) {
+            document.body.classList.remove('xmas-saver-photo');
             stopSlideshow();
         }
     });
@@ -182,22 +182,24 @@ function initScreensaverSlideshow(screensaver) {
 }
 
 function initChristmasTheme() {
-    const homeView = document.getElementById('view-home');
-    if (homeView) {
-        if (!homeView.querySelector('.xmas-snow-layer')) {
-            homeView.appendChild(createSnowLayer());
-        }
-        if (!homeView.querySelector('.xmas-snow-bank')) {
-            homeView.appendChild(createSnowBank());
-        }
+    // 1. Clean up any legacy per-view snow layers if present
+    document.querySelectorAll('.xmas-snow-layer').forEach((el) => el.remove());
+
+    // 2. Mount single unified global snowfall layer at document body root
+    if (!document.body.querySelector('.xmas-global-snow-layer')) {
+        document.body.appendChild(createSnowLayer());
     }
 
+    // 3. Bottom snowdrift across main app views (.main-stage)
+    const mainStage = document.querySelector('.main-stage');
+    if (mainStage && !mainStage.querySelector('.xmas-snow-bank')) {
+        mainStage.appendChild(createSnowBank());
+    }
+
+    // 4. Screensaver snowdrift, greeting & wallpaper slideshow
     const screensaver = document.getElementById('screensaver');
     if (screensaver) {
         initScreensaverSlideshow(screensaver);
-        if (!screensaver.querySelector('.xmas-snow-layer')) {
-            screensaver.appendChild(createSnowLayer());
-        }
         if (!screensaver.querySelector('.xmas-snow-bank')) {
             screensaver.appendChild(createSnowBank());
         }

@@ -369,14 +369,56 @@ function createSantaSleighSvg() {
     </svg>`;
 }
 
+function createCardLightsSvg() {
+    const bulbs = [
+        { x: 24, y: 11, cls: 'xmas-bulb--red' },
+        { x: 56, y: 8, cls: 'xmas-bulb--gold' },
+        { x: 88, y: 12, cls: 'xmas-bulb--green' },
+        { x: 120, y: 8, cls: 'xmas-bulb--warm' },
+        { x: 152, y: 12, cls: 'xmas-bulb--red' },
+        { x: 184, y: 8, cls: 'xmas-bulb--gold' },
+        { x: 214, y: 10, cls: 'xmas-bulb--green' }
+    ];
+    const bulbMarkup = bulbs.map((b) => `
+        <g transform="translate(${b.x}, ${b.y})">
+            <circle class="xmas-bulb-halo ${b.cls}" cx="0" cy="6" r="7.5"/>
+            <rect class="xmas-bulb-cap" x="-2" y="-1" width="4" height="3" rx="0.8"/>
+            <path class="xmas-bulb ${b.cls}" d="M0 2 C-3.2 2, -3.8 6.5, 0 10 C3.8 6.5, 3.2 2, 0 2 Z"/>
+        </g>
+    `).join('');
+
+    return `<svg viewBox="0 0 240 24" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path class="xmas-lights-wire" d="M0,4 Q24,12 56,8 T120,8 T184,8 Q214,11 240,4" fill="none" stroke-width="1.6" stroke-linecap="round"/>
+        ${bulbMarkup}
+    </svg>`;
+}
+
+function decorateMemberCards() {
+    document.querySelectorAll('#grid-container .member-card').forEach((card) => {
+        if (card.querySelector('.xmas-card-lights')) return;
+        const lights = document.createElement('div');
+        lights.className = 'xmas-card-lights';
+        lights.setAttribute('aria-hidden', 'true');
+        lights.innerHTML = createCardLightsSvg();
+        card.appendChild(lights);
+    });
+}
+
 function initChristmasTheme() {
-    // 1. Clean up any legacy per-view snow layers if present
+    // 1. Clean up any duplicate or legacy snow layers so strictly ONE root overlay exists
     document.querySelectorAll('.xmas-snow-layer').forEach((el) => el.remove());
+    const existingGlobal = document.querySelectorAll('.xmas-global-snow-layer');
+    existingGlobal.forEach((el, idx) => {
+        if (idx > 0 || el.parentElement !== document.body) {
+            el.remove();
+        }
+    });
 
     // 2. Mount single unified global snowfall layer at document body root
-    let snowLayer = document.body.querySelector('.xmas-global-snow-layer');
+    let snowLayer = document.body.querySelector('#xmas-global-snow-layer') || document.body.querySelector('.xmas-global-snow-layer');
     if (!snowLayer) {
         snowLayer = createSnowLayer();
+        snowLayer.id = 'xmas-global-snow-layer';
         document.body.appendChild(snowLayer);
     }
 
@@ -397,6 +439,15 @@ function initChristmasTheme() {
 
     // 4. Classic Christmas SVG accents across headers, nav rail, and modals
     decorateAppChrome();
+
+    // 4b. State-driven Christmas string lights on member cards (kept in sync on re-renders)
+    decorateMemberCards();
+    const gridContainer = document.getElementById('grid-container');
+    if (gridContainer && !gridContainer._xmasLightsObserved) {
+        const gridObserver = new MutationObserver(() => decorateMemberCards());
+        gridObserver.observe(gridContainer, { childList: true });
+        gridContainer._xmasLightsObserved = true;
+    }
 
     // 5. Screensaver snowdrift, corner pine garlands, greeting & wallpaper slideshow
     const screensaver = document.getElementById('screensaver');

@@ -836,3 +836,90 @@ body.light-mode #screensaver:not(.has-wallpaper):not(.xmas-has-slideshow) .saver
     align-items: center;
     pointer-events: none;
 }
+
+
+/* ── 9. STATE-DRIVEN CHRISTMAS STRING LIGHTS ON MEMBER CARDS ─────────────── */
+#view-home .xmas-card-lights {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 24px;
+    pointer-events: none !important;
+    user-select: none;
+    z-index: 2;
+    overflow: hidden;
+}
+
+#view-home .xmas-card-lights svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+#view-home .xmas-lights-wire {
+    stroke: #1B3B2B;
+    opacity: 0.9;
+}
+
+body.light-mode #view-home .xmas-lights-wire {
+    stroke: #2B4538;
+    opacity: 0.78;
+}
+
+#view-home .xmas-bulb-cap {
+    fill: #2B4036;
+}
+
+/* Deactivated / Unlit State: dim glass bulbs, no glow */
+#view-home .member-card.inactive .xmas-bulb {
+    fill: rgba(168, 178, 174, 0.36);
+    stroke: rgba(255, 255, 255, 0.24);
+    stroke-width: 0.6;
+}
+
+body.light-mode #view-home .member-card.inactive .xmas-bulb {
+    fill: rgba(120, 128, 124, 0.32);
+    stroke: rgba(27, 67, 50, 0.22);
+}
+
+#view-home .member-card.inactive .xmas-bulb-halo {
+    opacity: 0;
+}
+
+/* Activated / Lit State: warm festive bulbs + lightweight soft halo */
+#view-home .member-card:not(.inactive) .xmas-bulb--gold {
+    fill: #FFD966;
+}
+
+#view-home .member-card:not(.inactive) .xmas-bulb--red {
+    fill: #FF525A;
+}
+
+#view-home .member-card:not(.inactive) .xmas-bulb--green {
+    fill: #34D399;
+}
+
+#view-home .member-card:not(.inactive) .xmas-bulb--warm {
+    fill: #FFF7D6;
+}
+
+#view-home .member-card:not(.inactive) .xmas-bulb-halo {
+    opacity: 0.32;
+}
+
+#view-home .member-card:not(.inactive) .xmas-bulb-halo.xmas-bulb--gold {
+    fill: #FFD966;
+}
+
+#view-home .member-card:not(.inactive) .xmas-bulb-halo.xmas-bulb--red {
+    fill: #FF525A;
+}
+
+#view-home .member-card:not(.inactive) .xmas-bulb-halo.xmas-bulb--green {
+    fill: #34D399;
+}
+
+#view-home .member-card:not(.inactive) .xmas-bulb-halo.xmas-bulb--warm {
+    fill: #FFF7D6;
+}

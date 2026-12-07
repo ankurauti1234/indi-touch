@@ -325,18 +325,13 @@ function createNorthStarClusterSvg() {
     </svg>`;
 }
 
-/* ── 7. SYMMETRICAL HOLLY + BERRY + GOLD SWIRL FLOURISH AROUND GREETING ───── */
+/* ── 7. MINIMALIST GOLD HAIRLINE & STAR ACCENT AROUND GREETING ─────────────── */
 function createGreetingFlourishSvg(isRight = false) {
-    const transform = isRight ? 'transform="scale(-1, 1) translate(-42, 0)"' : '';
-    return `<svg width="42" height="22" viewBox="0 0 42 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+    const transform = isRight ? 'transform="scale(-1, 1) translate(-28, 0)"' : '';
+    return `<svg width="28" height="12" viewBox="0 0 28 12" fill="none" xmlns="http://www.w3.org/2000/svg">
         <g ${transform}>
-            <path d="M2 14 C10 14, 14 7, 21 9" stroke="#E5C158" stroke-width="1.3" stroke-linecap="round"/>
-            <path d="M8 14 C6 18, 12 20, 15 16" stroke="#E5C158" stroke-width="1.1" stroke-linecap="round" opacity="0.75"/>
-            <path d="M22 11 C25 4, 32 4, 35 8 C32 9, 32 12, 34 14 C29 15, 25 13, 22 11 Z" fill="#247A4B" stroke="#124026" stroke-width="0.9" stroke-linejoin="round"/>
-            <path d="M23 12 C26 17, 31 19, 35 16" stroke="#1F6B41" stroke-width="1.2" stroke-linecap="round"/>
-            <circle cx="36.5" cy="10.5" r="2.4" fill="#D9323D"/>
-            <circle cx="39" cy="13.5" r="2.2" fill="#9E2A2B"/>
-            <circle cx="35.8" cy="9.8" r="0.7" fill="#FFFFFF"/>
+            <line x1="2" y1="6" x2="17" y2="6" stroke="#E5C158" stroke-width="1.1" stroke-linecap="round" opacity="0.6"/>
+            <path d="M23 2 L24.1 4.9 L27 6 L24.1 7.1 L23 10 L21.9 7.1 L19 6 L21.9 4.9 Z" fill="#E5C158" opacity="0.9"/>
         </g>
     </svg>`;
 }

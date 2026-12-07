@@ -535,7 +535,12 @@ function initChristmasTheme() {
                     <span class="xmas-saver-greeting">Merry Christmas</span>
                     <span class="xmas-badge-holly">${createGreetingFlourishSvg(true)}</span>
                 `;
-                saverClock.appendChild(badge);
+                const starEl = saverClock.querySelector('.xmas-north-star');
+                if (starEl) {
+                    starEl.insertAdjacentElement('afterend', badge);
+                } else {
+                    saverClock.insertBefore(badge, saverClock.firstChild);
+                }
             }
         }
     }

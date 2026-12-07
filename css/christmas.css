@@ -279,3 +279,62 @@ body.light-mode #view-home {
 #screensaver .saver-member-name {
     color: #FFFDF7;
 }
+
+/* ── SCREENSAVER WALLPAPER SLIDESHOW LAYER ────────────────────────────────── */
+#screensaver .xmas-wallpaper-slideshow {
+    position: absolute !important;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0 !important;
+    overflow: hidden;
+    pointer-events: none !important;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+#screensaver.xmas-has-slideshow .xmas-wallpaper-slideshow {
+    opacity: 1;
+}
+
+#screensaver .xmas-wp-slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: 0;
+    will-change: opacity;
+    transition: opacity 1.1s ease-in-out;
+    pointer-events: none;
+}
+
+#screensaver .xmas-wp-slide.is-visible {
+    opacity: 1;
+}
+
+#screensaver .xmas-wallpaper-scrim {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        180deg,
+        rgba(6, 14, 11, 0.58) 0%,
+        rgba(6, 14, 11, 0.42) 48%,
+        rgba(6, 14, 11, 0.68) 100%
+    );
+    pointer-events: none;
+}
+
+/* Explicit z-index layering so clock, pill, snow, and bottom drift stay crisp above wallpaper */
+#screensaver .saver-clock,
+#screensaver .saver-active-area {
+    position: relative;
+    z-index: 3;
+}
+
+#screensaver .xmas-snow-layer {
+    z-index: 4;
+}

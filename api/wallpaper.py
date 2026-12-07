@@ -58,6 +58,30 @@ def _clear_wallpapers():
             pass
 
 
+# ── GET /api/wallpaper/slideshow ──────────────────────────────────────────────
+@wallpaper_bp.route("/slideshow", methods=["GET"])
+def wallpaper_slideshow():
+    """List all image files in assets/wallpapers/ for screensaver slideshow."""
+    wallpapers_dir = os.path.abspath(
+        os.path.join(os.path.dirname(__file__), "..", "assets", "wallpapers")
+    )
+    if not os.path.isdir(wallpapers_dir):
+        return jsonify({"wallpapers": []})
+
+    urls = []
+    for name in sorted(os.listdir(wallpapers_dir)):
+        if name.startswith("."):
+            continue
+        ext = name.rsplit(".", 1)[-1].lower() if "." in name else ""
+        if ext in ALLOWED_EXTENSIONS:
+            full_path = os.path.join(wallpapers_dir, name)
+            if os.path.isfile(full_path):
+                mtime = int(os.path.getmtime(full_path))
+                urls.append(f"/assets/wallpapers/{name}?v={mtime}")
+
+    return jsonify({"wallpapers": urls})
+
+
 # ── GET /api/wallpaper/status ─────────────────────────────────────────────────
 @wallpaper_bp.route("/status", methods=["GET"])
 def wallpaper_status():

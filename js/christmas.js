@@ -59,6 +59,128 @@ function createSnowBank() {
     return bank;
 }
 
+const SLIDESHOW_INTERVAL_MS = 10000;
+
+function initScreensaverSlideshow(screensaver) {
+    if (screensaver.querySelector('.xmas-wallpaper-slideshow')) return;
+
+    const container = document.createElement('div');
+    container.className = 'xmas-wallpaper-slideshow';
+    container.setAttribute('aria-hidden', 'true');
+
+    const slideA = document.createElement('img');
+    slideA.className = 'xmas-wp-slide';
+    slideA.alt = '';
+    slideA.decoding = 'async';
+
+    const slideB = document.createElement('img');
+    slideB.className = 'xmas-wp-slide';
+    slideB.alt = '';
+    slideB.decoding = 'async';
+
+    const scrim = document.createElement('div');
+    scrim.className = 'xmas-wallpaper-scrim';
+
+    container.appendChild(slideA);
+    container.appendChild(slideB);
+    container.appendChild(scrim);
+    screensaver.insertBefore(container, screensaver.firstChild);
+
+    const slides = [slideA, slideB];
+    let activeLayer = 0;
+    let currentIndex = 0;
+    let wallpapers = [];
+    let rotationTimer = null;
+    let isRunning = false;
+
+    function stopSlideshow() {
+        isRunning = false;
+        if (rotationTimer !== null) {
+            clearInterval(rotationTimer);
+            rotationTimer = null;
+        }
+    }
+
+    function showSlide(url, immediate = false) {
+        const nextLayer = immediate ? activeLayer : 1 - activeLayer;
+        const incoming = slides[nextLayer];
+        const outgoing = slides[activeLayer];
+
+        const reveal = () => {
+            if (!isRunning) return;
+            incoming.classList.add('is-visible');
+            if (!immediate && outgoing !== incoming) {
+                outgoing.classList.remove('is-visible');
+            }
+            activeLayer = nextLayer;
+        };
+
+        if (incoming.getAttribute('src') === url && incoming.complete) {
+            reveal();
+            return;
+        }
+
+        incoming.onload = reveal;
+        incoming.onerror = () => {
+            // Skip broken/removed image silently without console spam
+        };
+        incoming.src = url;
+    }
+
+    async function startSlideshow() {
+        stopSlideshow();
+        isRunning = true;
+
+        try {
+            const res = await fetch('/api/wallpaper/slideshow', { cache: 'no-store' });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const data = await res.json();
+            wallpapers = Array.isArray(data.wallpapers) ? data.wallpapers : [];
+        } catch {
+            wallpapers = [];
+        }
+
+        if (!isRunning) return;
+
+        if (wallpapers.length === 0) {
+            screensaver.classList.remove('xmas-has-slideshow');
+            slideA.classList.remove('is-visible');
+            slideB.classList.remove('is-visible');
+            return;
+        }
+
+        screensaver.classList.add('xmas-has-slideshow');
+        currentIndex = currentIndex % wallpapers.length;
+        showSlide(wallpapers[currentIndex], true);
+
+        if (wallpapers.length > 1) {
+            rotationTimer = setInterval(() => {
+                if (!screensaver.classList.contains('active')) {
+                    stopSlideshow();
+                    return;
+                }
+                currentIndex = (currentIndex + 1) % wallpapers.length;
+                showSlide(wallpapers[currentIndex], false);
+            }, SLIDESHOW_INTERVAL_MS);
+        }
+    }
+
+    const observer = new MutationObserver(() => {
+        const isActive = screensaver.classList.contains('active');
+        if (isActive && !isRunning) {
+            startSlideshow();
+        } else if (!isActive && (isRunning || rotationTimer !== null)) {
+            stopSlideshow();
+        }
+    });
+
+    observer.observe(screensaver, { attributes: true, attributeFilter: ['class'] });
+
+    if (screensaver.classList.contains('active')) {
+        startSlideshow();
+    }
+}
+
 function initChristmasTheme() {
     const homeView = document.getElementById('view-home');
     if (homeView) {
@@ -72,6 +194,7 @@ function initChristmasTheme() {
 
     const screensaver = document.getElementById('screensaver');
     if (screensaver) {
+        initScreensaverSlideshow(screensaver);
         if (!screensaver.querySelector('.xmas-snow-layer')) {
             screensaver.appendChild(createSnowLayer());
         }

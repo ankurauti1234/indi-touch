@@ -1,10 +1,11 @@
 import { renderGrid } from './grid.js';
 import { renderGuestList } from './guest.js';
-import { config, save, memberData, updateSetting } from './data.js';
+import { renderScreensaverMembers } from './screensaver.js';
+import { config, save, memberData, updateSetting, getAvatarUrl, getAvatarFallbackUrl } from './data.js';
 import { applyRemoteMode, isRemoteMode } from './remote.js';
 import { t } from './i18n.js';
 
-let currentAvatarStyle = 'local'; // Default
+let currentAvatarStyle = 'avataaars'; // Default
 
 export function openSetting(id) {
     // FIX: Clear ALL active settings panels before opening a new one to prevent overlap
@@ -21,6 +22,7 @@ export function openSetting(id) {
     // Trigger specific logic when opening panels
     if (id === 'connectivity') loadWifiList();
     if (id === 'members')      loadMemberSettings();
+    if (id === 'avatars')      initAvatarSettings();
     if (id === 'location')     loadLocationSettings();
     if (id === 'display')      initDisplaySettings();
     if (id === 'sys-info')     loadSystemInfo();
@@ -113,6 +115,16 @@ export function toggleAnimations() {
     if (window.showToast) window.showToast(newVal ? 'Animations Reduced' : 'Animations Restored');
 }
 
+function initAvatarSettings() {
+    const activeStyle = config.avatarStyle || 'avataaars';
+    currentAvatarStyle = activeStyle;
+    document.querySelectorAll('.avatar-option').forEach(opt => opt.classList.remove('selected'));
+    const selectedOpt = document.getElementById('avat-' + activeStyle);
+    if (selectedOpt) {
+        selectedOpt.classList.add('selected');
+    }
+}
+
 export async function selectAvatarStyle(style) {
     currentAvatarStyle = style;
     updateSetting('avatarStyle', style);
@@ -127,11 +139,10 @@ export async function selectAvatarStyle(style) {
     // Save to global state used by Grid
     window.globalAvatarStyle = style;
 
-    // Re-render grid to show new avatars
+    // Re-render grid, guest list, and screensaver immediately
     renderGrid();
-
-    // Re-render guest list immediately
     renderGuestList();
+    renderScreensaverMembers();
 }
 
 
@@ -464,7 +475,9 @@ function loadMemberSettings() {
 
     list.innerHTML = memberData.map((m, index) => `
         <div class="list-item" style="cursor:default">
-            <div class="icon-box"><span class="material-symbols-rounded">person</span></div>
+            <div class="icon-box" style="overflow:hidden;padding:0;border-radius:50%;">
+                <img src="${getAvatarUrl(m)}" data-fallback="${getAvatarFallbackUrl(m)}" onerror="window.handleAvatarError?.(this)" style="width:100%;height:100%;object-fit:cover;display:block;">
+            </div>
             <div class="item-content" style="flex:1">
                 <div style="display:flex;align-items:center;justify-content:space-between">
                     <input type="text" class="input-box member-name-input"

@@ -1,4 +1,4 @@
-import { config, memberData, tvState, getAvatarUrl } from './data.js';
+import { config, memberData, tvState, getAvatarUrl, getAvatarFallbackUrl } from './data.js';
 
 let idleTimer;
 
@@ -195,9 +195,10 @@ export function renderScreensaverMembers() {
 
     container.innerHTML = activeMembers.map(m => {
         const url = getAvatarUrl(m);
+        const fallbackUrl = getAvatarFallbackUrl(m);
         return `
         <div class="saver-member-item">
-            <img src="${url}" class="saver-member-avatar">
+            <img src="${url}" data-fallback="${fallbackUrl}" onerror="window.handleAvatarError?.(this)" class="saver-member-avatar">
             <div class="saver-member-name">${m.name}</div>
         </div>`;
     }).join('');

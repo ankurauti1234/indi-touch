@@ -1,6 +1,6 @@
 import { t } from './i18n.js';
 import { showModal } from './ui.js';
-import { guests, loadGuests, getAvatarUrl } from './data.js';
+import { guests, loadGuests, getAvatarUrl, getAvatarFallbackUrl } from './data.js';
 
 let currentDuration = "24 Hour";
 let currentGender = "Male";
@@ -208,6 +208,7 @@ export function renderGuestList() {
 
     container.innerHTML = guests.map(g => {
         const url = getAvatarUrl(g);
+        const fallbackUrl = getAvatarFallbackUrl(g);
 
         return `
         <div style="
@@ -220,7 +221,7 @@ export function renderGuestList() {
                 class="guest-avatar-circle"
                 title="${g.name || 'Guest'} (${g.gender}, ${g.age})"
             >
-                <img src="${url}" loading="lazy">
+                <img src="${url}" data-fallback="${fallbackUrl}" onerror="window.handleAvatarError?.(this)" loading="lazy">
 
                 <div
                     class="guest-delete-overlay"

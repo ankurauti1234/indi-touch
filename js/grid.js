@@ -1,4 +1,4 @@
-import { config, memberData, tvState, save as legacySave, loadMembers, getAvatarUrl } from './data.js';
+import { config, memberData, tvState, save as legacySave, loadMembers, getAvatarUrl, getAvatarFallbackUrl } from './data.js';
 
 // --- Focus State ---
 let focusedIndex = 0;
@@ -26,7 +26,7 @@ export async function renderGrid() {
     // Refresh data from API if needed
     const data = memberData.length > 0 ? memberData : await loadMembers();
     const count = data.length;
-    const style = config.avatarStyle || 'local';
+    const style = config.avatarStyle || 'avataaars';
 
     let rows = 1;
     if (count > 3) rows = 2;
@@ -44,12 +44,13 @@ export async function renderGrid() {
     if (existingCards.length !== count) {
         container.innerHTML = data.map((m, index) => {
             const url = getAvatarUrl(m);
+            const fallbackUrl = getAvatarFallbackUrl(m);
             const activeClass = m.active ? 'active' : 'inactive';
             const avatarStyleClass = style === 'local' ? 'local-avatar' : '';
 
             return `
             <div class="member-card ${activeClass} ${avatarStyleClass}" data-index="${index}">
-                <img src="${url}" class="member-img" loading="lazy">
+                <img src="${url}" data-fallback="${fallbackUrl}" onerror="window.handleAvatarError?.(this)" class="member-img" loading="lazy">
                 <div class="member-overlay">
                     <span class="m-name" style="font-size:1.2rem; font-weight:500;">${m.name}</span>
                     <span class="m-info" style="font-size:0.9rem; opacity:0.8;">${m.gender}, ${m.age}</span>
@@ -80,8 +81,13 @@ export async function renderGrid() {
             // Update image source if style changed or cache busing needed
             const img = card.querySelector('.member-img');
             const newUrl = getAvatarUrl(m);
-            if (img && img.src !== new URL(newUrl, window.location.origin).href) {
-                img.src = newUrl;
+            const fallbackUrl = getAvatarFallbackUrl(m);
+            if (img) {
+                img.dataset.fallback = fallbackUrl;
+                if (img.src !== new URL(newUrl, window.location.origin).href) {
+                    delete img.dataset.fallbackApplied;
+                    img.src = newUrl;
+                }
             }
         });
     }

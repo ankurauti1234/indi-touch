@@ -1,4 +1,10 @@
 /* js/data.js */
+import {
+    DEFAULT_AVATAR_STYLE,
+    buildDiceBearAvatarUrl,
+    getLocalFallbackAvatarUrl,
+    normalizeAvatarStyle,
+} from './avatars.js';
 
 // Live state objects that components can reference
 export let memberData = [];
@@ -11,7 +17,7 @@ export let config = {
     location: 'auto',
     remoteMode: false,
     onboardingCompleted: false,
-    avatarStyle: 'local',
+    avatarStyle: DEFAULT_AVATAR_STYLE,
     reduceAnimations: false,
     bleAvailable: true,
     lastAutoResetDate: null
@@ -41,7 +47,7 @@ export async function loadConfig() {
         config.remoteMode = dSettings.remoteMode === true;
         config.screenTimeout = dSettings.screenTimeout || 300000;
         config.location = dSettings.location || 'Yerevan';
-        config.avatarStyle = dSettings.avatarStyle || 'local';
+        config.avatarStyle = normalizeAvatarStyle(dSettings.avatarStyle || DEFAULT_AVATAR_STYLE);
         config.reduceAnimations = dSettings.reduceAnimations === true;
         config.brightness = dSettings.brightness !== undefined ? dSettings.brightness : 255;
         config.lastAutoResetDate = dSettings.lastAutoResetDate || null;
@@ -155,32 +161,26 @@ export function toggleTv(state) {
     }
 }
 
+export function getAvatarFallbackUrl(m) {
+    return getLocalFallbackAvatarUrl(m);
+}
+
+export function handleAvatarError(imgEl) {
+    if (!imgEl || imgEl.dataset.fallbackApplied === '1') return;
+    imgEl.dataset.fallbackApplied = '1';
+    imgEl.src = imgEl.dataset.fallback || 'assets/images/avatar/male-middle.png';
+}
+window.handleAvatarError = handleAvatarError;
+
 export function getAvatarUrl(m) {
-    const style = config.avatarStyle || 'local';
-    
+    const style = normalizeAvatarStyle(m?.avatarStyle || config.avatarStyle || DEFAULT_AVATAR_STYLE);
+
     if (style === 'custom') {
         if (m.offline_avatar && !m.offline_avatar.includes('data:image')) {
             return `/api/wallpaper/avatar_image?code=${m.member_code}&t=${Date.now()}`;
         }
-        // Fallback to local if no custom image
-        return getAvatarUrl({...m, avatarStyle: 'local'});
+        return buildDiceBearAvatarUrl(m, DEFAULT_AVATAR_STYLE);
     }
 
-    if (style === 'local') {
-        const gender = (m.gender || 'Male').toLowerCase();
-        const age = parseInt(m.age) || 30;
-        let category = 'middle';
-        
-        if (age < 13) category = 'kid';
-        else if (age < 20) category = 'teen';
-        else if (age < 45) category = 'middle';
-        else if (age < 65) category = 'aged';
-        else category = 'elder';
-        
-        return `assets/images/avatar/${gender}-${category}.png`;
-    }
-    
-    // Dicebear Fallback
-    const seed = m.seed || (m.gender + (m.name || 'User'));
-    return `https://api.dicebear.com/9.x/${style}/svg?seed=${seed}&backgroundColor=c0aede,b6e3f4,ffdfbf`;
+    return buildDiceBearAvatarUrl(m, style);
 }

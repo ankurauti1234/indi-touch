@@ -468,50 +468,48 @@
             <button class="back-btn" onclick="closeSetting()">
               <span class="material-symbols-rounded">arrow_back</span>
             </button>
-            <h2 class="page-title">Avatar Style</h2>
+            <h2 class="page-title" data-i18n="avatar_style">Avatar Style</h2>
           </div>
           <div class="avatar-grid">
-            <!-- Local (Static) -->
-            <div id="avat-local" class="avatar-option selected" onclick="selectAvatarStyle('local')">
-              <img src="assets/images/avatar/male-middle.png" />
-              <div class="avatar-label" data-i18n="default_local">Default Local</div>
-            </div>
-
-
-            <!-- DiceBear Styles -->
-            <div id="avat-adventurer" class="avatar-option" onclick="selectAvatarStyle('adventurer')">
-              <img src="https://api.dicebear.com/9.x/adventurer/svg?seed=A" />
-              <div class="avatar-label" data-i18n="adventurer">Adventurer</div>
-            </div>
-
-            <div id="avat-bottts" class="avatar-option" onclick="selectAvatarStyle('bottts')">
-              <img src="https://api.dicebear.com/9.x/bottts/svg?seed=A" />
-              <div class="avatar-label" data-i18n="bottts">Bottts</div>
-            </div>
-
-            <div id="avat-lorelei" class="avatar-option" onclick="selectAvatarStyle('lorelei')">
-              <img src="https://api.dicebear.com/9.x/lorelei/svg?seed=A" />
-              <div class="avatar-label" data-i18n="lorelei">Lorelei</div>
-            </div>
-
-            <div id="avat-pixel-art" class="avatar-option" onclick="selectAvatarStyle('pixel-art')">
-              <img src="https://api.dicebear.com/9.x/pixel-art/svg?seed=A" />
-              <div class="avatar-label" data-i18n="pixel-art">Pixel Art</div>
-            </div>
-
-            <div id="avat-avataaars" class="avatar-option" onclick="selectAvatarStyle('avataaars')">
-              <img src="https://api.dicebear.com/9.x/avataaars/svg?seed=A" />
+            <!-- DiceBear Human Styles (Age & Gender Aware) -->
+            <div id="avat-avataaars" class="avatar-option selected" onclick="selectAvatarStyle('avataaars')">
+              <img src="https://api.dicebear.com/9.x/avataaars/svg?seed=A&backgroundColor=b6e3f4" />
               <div class="avatar-label" data-i18n="avataaars">Avataaars</div>
             </div>
 
+            <div id="avat-adventurer" class="avatar-option" onclick="selectAvatarStyle('adventurer')">
+              <img src="https://api.dicebear.com/9.x/adventurer/svg?seed=A&backgroundColor=c0aede" />
+              <div class="avatar-label" data-i18n="adventurer">Adventurer</div>
+            </div>
+
+            <div id="avat-personas" class="avatar-option" onclick="selectAvatarStyle('personas')">
+              <img src="https://api.dicebear.com/9.x/personas/svg?seed=A&backgroundColor=ffdfbf" />
+              <div class="avatar-label" data-i18n="personas">Personas</div>
+            </div>
+
             <div id="avat-micah" class="avatar-option" onclick="selectAvatarStyle('micah')">
-              <img src="https://api.dicebear.com/9.x/micah/svg?seed=A" />
+              <img src="https://api.dicebear.com/9.x/micah/svg?seed=A&backgroundColor=b6e3f4" />
               <div class="avatar-label" data-i18n="micah">Micah</div>
             </div>
 
-            <div id="avat-shapes" class="avatar-option" onclick="selectAvatarStyle('shapes')">
-              <img src="https://api.dicebear.com/9.x/shapes/svg?seed=A" />
-              <div class="avatar-label" data-i18n="shapes">Shapes</div>
+            <div id="avat-lorelei" class="avatar-option" onclick="selectAvatarStyle('lorelei')">
+              <img src="https://api.dicebear.com/9.x/lorelei/svg?seed=A&backgroundColor=ffd5dc" />
+              <div class="avatar-label" data-i18n="lorelei">Lorelei</div>
+            </div>
+
+            <div id="avat-open-peeps" class="avatar-option" onclick="selectAvatarStyle('open-peeps')">
+              <img src="https://api.dicebear.com/9.x/open-peeps/svg?seed=A&backgroundColor=d1d4f9" />
+              <div class="avatar-label" data-i18n="open-peeps">Open Peeps</div>
+            </div>
+
+            <div id="avat-big-smile" class="avatar-option" onclick="selectAvatarStyle('big-smile')">
+              <img src="https://api.dicebear.com/9.x/big-smile/svg?seed=A&backgroundColor=ffdfbf" />
+              <div class="avatar-label" data-i18n="big-smile">Big Smile</div>
+            </div>
+
+            <div id="avat-pixel-art" class="avatar-option" onclick="selectAvatarStyle('pixel-art')">
+              <img src="https://api.dicebear.com/9.x/pixel-art/svg?seed=A&backgroundColor=c0aede" />
+              <div class="avatar-label" data-i18n="pixel-art">Pixel Art</div>
             </div>
           </div>
 

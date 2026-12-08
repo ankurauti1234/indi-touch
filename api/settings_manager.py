@@ -11,11 +11,23 @@ DEFAULT_SETTINGS = {
     "location": "Yerevan",
     "remoteMode": False,
     "screenTimeout": 300000,
-    "avatarStyle": "local",
+    "avatarStyle": "avataaars",
     "reduceAnimations": False,
     "theme": "dark",
     "brightness": 255,
     "lastAutoResetDate": None
+}
+
+SUPPORTED_AVATAR_STYLES = {
+    "avataaars",
+    "adventurer",
+    "personas",
+    "micah",
+    "lorelei",
+    "open-peeps",
+    "big-smile",
+    "pixel-art",
+    "custom",
 }
 
 def load_settings():
@@ -29,6 +41,8 @@ def load_settings():
             # Merge with defaults to ensure all keys exist
             settings = DEFAULT_SETTINGS.copy()
             settings.update(data)
+            if settings.get("avatarStyle") not in SUPPORTED_AVATAR_STYLES:
+                settings["avatarStyle"] = DEFAULT_SETTINGS["avatarStyle"]
             return settings
     except Exception as e:
         print(f"[SETTINGS] Error loading {SETTINGS_FILE}: {e}")

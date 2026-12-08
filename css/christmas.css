@@ -1042,7 +1042,7 @@ body.light-mode #view-home .member-card.inactive .xmas-bulb {
 #screensaver .xmas-saver-santa-hat {
     position: absolute;
     top: -11px;
-    left: 55%;
+    left: 57%;
     right: auto;
     width: 68px;
     height: auto;
@@ -1055,7 +1055,7 @@ body.light-mode #view-home .member-card.inactive .xmas-bulb {
 
 #screensaver.compact-view .xmas-saver-santa-hat {
     top: -9px;
-    left: 55%;
+    left: 57%;
     right: auto;
     width: 58px;
 }

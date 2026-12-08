@@ -481,12 +481,23 @@ function decorateMemberCards() {
             lights.innerHTML = createCardLightsSvg();
             card.appendChild(lights);
         }
-        if (!card.querySelector('.xmas-santa-hat')) {
+
+        // Wrap .member-img in .xmas-avatar-wrap so hat & headroom are relative to the avatar box
+        const img = card.querySelector('.member-img');
+        let avatarWrap = card.querySelector('.xmas-avatar-wrap');
+        if (img && !avatarWrap) {
+            avatarWrap = document.createElement('div');
+            avatarWrap.className = 'xmas-avatar-wrap';
+            img.parentNode.insertBefore(avatarWrap, img);
+            avatarWrap.appendChild(img);
+        }
+
+        if (avatarWrap && !avatarWrap.querySelector('.xmas-santa-hat')) {
             const hat = document.createElement('div');
             hat.className = 'xmas-santa-hat';
             hat.setAttribute('aria-hidden', 'true');
             hat.innerHTML = createSantaHatSvg();
-            card.appendChild(hat);
+            avatarWrap.appendChild(hat);
         }
     });
 }

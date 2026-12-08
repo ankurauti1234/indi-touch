@@ -5,6 +5,8 @@ import { syncTvOverlay } from './connection.js';
 export let memberData = [];
 export let guests = [];
 export const tvState = { on: false };
+export const DISABLE_WIFI_TV_OVERLAY = true;
+window.DISABLE_WIFI_TV_OVERLAY = DISABLE_WIFI_TV_OVERLAY;
 export let config = {
     language: 'en',
     screenTimeout: 300000,

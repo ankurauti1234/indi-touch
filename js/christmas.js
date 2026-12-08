@@ -518,32 +518,26 @@ function initChristmasTheme() {
             screensaver.appendChild(garland);
         }
 
-        const saverClock = screensaver.querySelector('.saver-clock');
-        if (saverClock) {
-            if (!saverClock.querySelector('.xmas-north-star')) {
-                const northStar = document.createElement('div');
-                northStar.className = 'xmas-north-star';
-                northStar.setAttribute('aria-hidden', 'true');
-                northStar.innerHTML = createNorthStarClusterSvg();
-                saverClock.insertBefore(northStar, saverClock.firstChild);
-            }
+        if (!screensaver.querySelector('.xmas-saver-top-header')) {
+            const topHeader = document.createElement('div');
+            topHeader.className = 'xmas-saver-top-header';
+            topHeader.setAttribute('aria-hidden', 'true');
 
-            if (!saverClock.querySelector('.xmas-saver-badge')) {
-                const badge = document.createElement('div');
-                badge.className = 'xmas-saver-badge';
-                badge.setAttribute('aria-hidden', 'true');
-                badge.innerHTML = `
-                    <span class="xmas-badge-holly">${createGreetingFlourishSvg(false)}</span>
-                    <span class="xmas-saver-greeting">Merry Christmas</span>
-                    <span class="xmas-badge-holly">${createGreetingFlourishSvg(true)}</span>
-                `;
-                const starEl = saverClock.querySelector('.xmas-north-star');
-                if (starEl) {
-                    starEl.insertAdjacentElement('afterend', badge);
-                } else {
-                    saverClock.insertBefore(badge, saverClock.firstChild);
-                }
-            }
+            const northStar = document.createElement('div');
+            northStar.className = 'xmas-north-star';
+            northStar.innerHTML = createNorthStarClusterSvg();
+
+            const badge = document.createElement('div');
+            badge.className = 'xmas-saver-badge';
+            badge.innerHTML = `
+                <span class="xmas-badge-holly">${createGreetingFlourishSvg(false)}</span>
+                <span class="xmas-saver-greeting">Merry Christmas</span>
+                <span class="xmas-badge-holly">${createGreetingFlourishSvg(true)}</span>
+            `;
+
+            topHeader.appendChild(northStar);
+            topHeader.appendChild(badge);
+            screensaver.appendChild(topHeader);
         }
     }
 }

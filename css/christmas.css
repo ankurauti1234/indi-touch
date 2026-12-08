@@ -543,16 +543,31 @@ body.light-mode #screensaver:not(.has-wallpaper):not(.xmas-has-slideshow) {
     background: rgba(9, 20, 16, 0.52);
 }
 
+#screensaver .xmas-saver-top-header {
+    position: absolute !important;
+    top: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    pointer-events: none !important;
+    user-select: none;
+    z-index: 3;
+    white-space: nowrap;
+}
+
 #screensaver .saver-clock {
-    padding-top: 12px;
+    padding-top: 94px;
     margin-top: 0;
     margin-bottom: 0;
 }
 
 #screensaver.center-clock .saver-clock {
-    padding-top: 0;
-    margin-top: -12px !important;
-    margin-bottom: 16px !important;
+    padding-top: 68px;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
 }
 
 #screensaver .xmas-saver-badge {

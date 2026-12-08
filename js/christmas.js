@@ -467,7 +467,13 @@ function createSantaHatSvg() {
 }
 
 function decorateMemberCards() {
-    document.querySelectorAll('#grid-container .member-card').forEach((card) => {
+    const grid = document.getElementById('grid-container');
+    const cards = document.querySelectorAll('#grid-container .member-card');
+    if (grid) {
+        const rows = parseInt(grid.style.getPropertyValue('--rows') || '1', 10);
+        grid.classList.toggle('xmas-grid-compact', rows >= 2 || cards.length > 3);
+    }
+    cards.forEach((card) => {
         if (!card.querySelector('.xmas-card-lights')) {
             const lights = document.createElement('div');
             lights.className = 'xmas-card-lights';

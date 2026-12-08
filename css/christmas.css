@@ -1016,14 +1016,28 @@ body.light-mode #view-home .member-card.inactive .xmas-bulb {
     border-top-right-radius: calc(var(--radius-card) - 2px);
 }
 
+/* Compact 2x2 / 3x3 Grid Adaptations (4+ Members) */
+#view-home #grid-container.xmas-grid-compact .xmas-card-lights {
+    height: 20px;
+}
+
+#view-home #grid-container.xmas-grid-compact .member-card:not(.inactive)::after {
+    top: 8px;
+    right: 8px;
+    width: 20px;
+    height: 20px;
+    font-size: 10px;
+    line-height: 17px;
+}
+
 #view-home .xmas-santa-hat {
     display: none;
     position: absolute;
     top: -4%;
     left: 50%;
-    width: 44%;
-    max-width: 112px;
-    min-width: 64px;
+    height: 22%;
+    width: auto;
+    aspect-ratio: 120 / 82;
     transform: translateX(-48%) rotate(-10deg);
     pointer-events: none !important;
     user-select: none;
@@ -1037,5 +1051,5 @@ body.light-mode #view-home .member-card.inactive .xmas-bulb {
 #view-home .xmas-santa-hat svg {
     display: block;
     width: 100%;
-    height: auto;
+    height: 100%;
 }

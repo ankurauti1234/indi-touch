@@ -997,38 +997,6 @@ body.light-mode #view-home .member-card.inactive .xmas-bulb {
 }
 
 
-/* ── 11. AVATAR SCALING (SCALE 0.78) & SANTA HAT ON LOCAL AVATARS ───────── */
-#view-home .member-card.local-avatar {
-    overflow: hidden;
-}
-
-#view-home .member-card.local-avatar .xmas-avatar-wrap {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-    transform: scale(0.78);
-    transform-origin: center bottom;
-}
-
-#view-home .member-card.local-avatar .member-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    background: transparent !important;
-}
-
-#view-home .member-card.local-avatar .member-overlay {
-    border-bottom-left-radius: calc(var(--radius-card) - 2px);
-    border-bottom-right-radius: calc(var(--radius-card) - 2px);
-    z-index: 3;
-}
-
-#view-home .member-card.local-avatar .xmas-card-lights {
-    border-top-left-radius: calc(var(--radius-card) - 2px);
-    border-top-right-radius: calc(var(--radius-card) - 2px);
-}
-
 /* Compact 2x2 / 3x3 Grid Adaptations (4+ Members) */
 #view-home #grid-container.xmas-grid-compact .xmas-card-lights {
     height: 20px;
@@ -1041,28 +1009,4 @@ body.light-mode #view-home .member-card.inactive .xmas-bulb {
     height: 20px;
     font-size: 10px;
     line-height: 17px;
-}
-
-#view-home .xmas-santa-hat {
-    display: none;
-    position: absolute;
-    top: -4%;
-    left: 50%;
-    width: 44%;
-    height: auto;
-    aspect-ratio: 120 / 82;
-    transform: translateX(-48%) rotate(-10deg);
-    pointer-events: none !important;
-    user-select: none;
-    z-index: 4;
-}
-
-#view-home .member-card.local-avatar .xmas-santa-hat {
-    display: block;
-}
-
-#view-home .xmas-santa-hat svg {
-    display: block;
-    width: 100%;
-    height: 100%;
 }

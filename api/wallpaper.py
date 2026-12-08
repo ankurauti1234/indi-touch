@@ -5,8 +5,10 @@ import os
 import glob
 import io
 import qrcode
+import hashlib
+from urllib.parse import quote
 from PIL import Image, ImageOps
-from flask import Blueprint, jsonify, request, send_from_directory, send_file
+from flask import Blueprint, jsonify, request, send_from_directory, send_file, abort, make_response
 from .config import WALLPAPER_DIR, AVATAR_DIR
 from .db import load_members_data, update_member_offline_avatar
 
@@ -77,9 +79,55 @@ def wallpaper_slideshow():
             full_path = os.path.join(wallpapers_dir, name)
             if os.path.isfile(full_path):
                 mtime = int(os.path.getmtime(full_path))
-                urls.append(f"/assets/wallpapers/{name}?v={mtime}")
+                urls.append(f"/api/wallpaper/slideshow_image/{quote(name)}?v={mtime}")
 
     return jsonify({"wallpapers": urls})
+
+
+# ── GET /api/wallpaper/slideshow_image/<filename> ─────────────────────────────
+@wallpaper_bp.route("/slideshow_image/<path:filename>", methods=["GET"])
+def wallpaper_slideshow_image(filename):
+    """Serve a display-sized (max 1024x600) cached wallpaper for fast Pi decoding."""
+    safe_name = os.path.basename(filename)
+    if safe_name != filename or safe_name.startswith("."):
+        abort(404)
+
+    ext = safe_name.rsplit(".", 1)[-1].lower() if "." in safe_name else ""
+    if ext not in ALLOWED_EXTENSIONS:
+        abort(404)
+
+    wallpapers_dir = os.path.abspath(
+        os.path.join(os.path.dirname(__file__), "..", "assets", "wallpapers")
+    )
+    src_path = os.path.join(wallpapers_dir, safe_name)
+    if not os.path.isfile(src_path):
+        abort(404)
+
+    cache_dir = os.path.join(WALLPAPER_DIR, "slideshow_cache")
+    os.makedirs(cache_dir, exist_ok=True)
+    name_hash = hashlib.md5(safe_name.encode("utf-8")).hexdigest()[:12]
+    cache_name = f"{name_hash}.jpg"
+    cache_path = os.path.join(cache_dir, cache_name)
+
+    src_mtime = os.path.getmtime(src_path)
+    if not os.path.isfile(cache_path) or os.path.getmtime(cache_path) < src_mtime:
+        try:
+            with Image.open(src_path) as img:
+                img = ImageOps.exif_transpose(img)
+                if img.mode in ("RGBA", "P", "LA"):
+                    img = img.convert("RGB")
+                elif img.mode != "RGB":
+                    img = img.convert("RGB")
+                img.thumbnail((1024, 600), Image.Resampling.LANCZOS)
+                img.save(cache_path, "JPEG", quality=82, optimize=True)
+        except Exception:
+            resp = make_response(send_from_directory(wallpapers_dir, safe_name))
+            resp.headers["Cache-Control"] = "public, max-age=31536000, immutable"
+            return resp
+
+    resp = make_response(send_from_directory(cache_dir, cache_name))
+    resp.headers["Cache-Control"] = "public, max-age=31536000, immutable"
+    return resp
 
 
 # ── GET /api/wallpaper/status ─────────────────────────────────────────────────

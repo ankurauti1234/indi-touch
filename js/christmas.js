@@ -6,8 +6,12 @@
  * - Detailed multi-layered inline SVG decorations & festive typography
  */
 
-const FLAKE_COUNT = 28;
+const FLAKE_COUNT = 16;
 const SLIDESHOW_INTERVAL_MS = 10000;
+
+function svgToDataUri(svg) {
+    return `url("data:image/svg+xml,${encodeURIComponent(svg.replace(/\s+/g, ' ').trim())}")`;
+}
 
 function createSnowLayer() {
     const layer = document.createElement('div');
@@ -24,8 +28,8 @@ function createSnowLayer() {
         const clampedLeft = Math.max(1, Math.min(99, leftPct));
 
         const tier = i % 3;
-        const sizePx = tier === 0 ? 4.5 : tier === 1 ? 6.5 : 8.5;
-        const opacity = tier === 0 ? 0.35 : tier === 1 ? 0.52 : 0.7;
+        const sizePx = tier === 0 ? 5 : tier === 1 ? 7 : 9;
+        const opacity = tier === 0 ? 0.36 : tier === 1 ? 0.54 : 0.72;
         const durationSec = tier === 0 ? 15 + (i % 4) : tier === 1 ? 11 + (i % 3) : 8.5 + (i % 3);
         const delaySec = -((i * 1.37) % durationSec);
         const driftPx = ((i % 2 === 0 ? 1 : -1) * (8 + (i % 5) * 4));
@@ -116,7 +120,13 @@ function initScreensaverSlideshow(screensaver) {
             return;
         }
 
-        incoming.onload = reveal;
+        incoming.onload = () => {
+            if (typeof incoming.decode === 'function') {
+                incoming.decode().then(reveal).catch(reveal);
+            } else {
+                reveal();
+            }
+        };
         incoming.onerror = () => {};
         incoming.src = url;
     }
@@ -340,13 +350,13 @@ function decorateAppChrome() {
     // Clean up any overlapping/awkwardly placed decorations
     document.querySelectorAll('.xmas-nav-accent, .xmas-header-ornament, .xmas-stage-corner, .xmas-header-baubles, .xmas-title-emblem').forEach((el) => el.remove());
 
-    // 1. Slim 22px evergreen pine & warm fairy-light trim along the very top bezel of .main-stage
+    // 1. Slim 18px top-edge gold hairline & star trim cached as single CSS background texture
     const mainStage = document.querySelector('.main-stage');
     if (mainStage && !mainStage.querySelector('.xmas-stage-top-trim')) {
         const trim = document.createElement('div');
         trim.className = 'xmas-stage-top-trim';
         trim.setAttribute('aria-hidden', 'true');
-        trim.innerHTML = createStageTopTrimSvg();
+        trim.style.backgroundImage = svgToDataUri(createStageTopTrimSvg());
         mainStage.appendChild(trim);
     }
 
@@ -446,15 +456,8 @@ function createCardLightsSvg() {
 
 function createSaverSantaHatSvg() {
     return `<svg viewBox="0 0 120 82" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-            <linearGradient id="xmasSaverHatRed" x1="0.15" y1="0" x2="0.85" y2="1">
-                <stop offset="0%" stop-color="#E03843"/>
-                <stop offset="55%" stop-color="#C22732"/>
-                <stop offset="100%" stop-color="#8C1820"/>
-            </linearGradient>
-        </defs>
-        <path d="M24 56 C28 24, 52 8, 78 12 C94 14, 102 26, 98 40 C92 31, 84 28, 76 31 C78 40, 82 48, 86 56 Z" fill="url(#xmasSaverHatRed)" stroke="#751219" stroke-width="1.4" stroke-linejoin="round"/>
-        <path d="M36 52 C40 30, 56 17, 75 18" stroke="#FF7A82" stroke-width="2" stroke-linecap="round" opacity="0.45"/>
+        <path d="M24 56 C28 24, 52 8, 78 12 C94 14, 102 26, 98 40 C92 31, 84 28, 76 31 C78 40, 82 48, 86 56 Z" fill="#C22732" stroke="#751219" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M36 52 C40 30, 56 17, 75 18" stroke="#E04852" stroke-width="2.2" stroke-linecap="round" opacity="0.55"/>
         <circle cx="99" cy="40" r="10.5" fill="#FFFDF8" stroke="#DFD8CA" stroke-width="1.2"/>
         <circle cx="96" cy="37" r="3.5" fill="#FFFFFF" opacity="0.8"/>
         <path d="M16 56 C12 56, 10 62, 13 67 C16 71, 23 71, 28 70 C34 72, 41 72, 47 70 C54 72, 62 72, 68 70 C75 72, 83 71, 88 68 C93 64, 92 56, 86 55 C74 52, 34 52, 16 56 Z" fill="#FFFDF8" stroke="#DFD8CA" stroke-width="1.3" stroke-linejoin="round"/>
@@ -539,16 +542,24 @@ function initChristmasTheme() {
     // 3. Main UI & Modal decorations
     decorateAppChrome();
 
-    // 4. State-driven Christmas string lights on member cards
+    // 4. State-driven Christmas string lights on member cards (guarded observer)
     decorateMemberCards();
     const gridContainer = document.getElementById('grid-container');
     if (gridContainer && !gridContainer._xmasLightsObserved) {
-        const gridObserver = new MutationObserver(() => decorateMemberCards());
+        const gridObserver = new MutationObserver(() => {
+            const rows = parseInt(gridContainer.style.getPropertyValue('--rows') || '1', 10);
+            const isCompact = rows >= 2 || gridContainer.children.length > 3;
+            gridContainer.classList.toggle('xmas-grid-compact', isCompact);
+            if (Array.from(gridContainer.children).every((c) => c.querySelector('.xmas-card-lights'))) {
+                return;
+            }
+            decorateMemberCards();
+        });
         gridObserver.observe(gridContainer, { childList: true });
         gridContainer._xmasLightsObserved = true;
     }
 
-    // 5. Screensaver: Top pine & fairy-light garland, North Star cluster, Holly greeting & slideshow
+    // 5. Screensaver: Top pine & fairy-light garland (cached CSS texture), North Star cluster, greeting & slideshow
     const screensaver = document.getElementById('screensaver');
     if (screensaver) {
         initScreensaverSlideshow(screensaver);
@@ -558,7 +569,7 @@ function initChristmasTheme() {
             const garland = document.createElement('div');
             garland.className = 'xmas-saver-top-garland';
             garland.setAttribute('aria-hidden', 'true');
-            garland.innerHTML = createSaverTopGarlandSvg();
+            garland.style.backgroundImage = svgToDataUri(createSaverTopGarlandSvg());
             screensaver.appendChild(garland);
         }
 

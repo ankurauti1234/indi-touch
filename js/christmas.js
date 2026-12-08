@@ -444,6 +444,50 @@ function createCardLightsSvg() {
     </svg>`;
 }
 
+function createSaverSantaHatSvg() {
+    return `<svg viewBox="0 0 120 82" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <linearGradient id="xmasSaverHatRed" x1="0.15" y1="0" x2="0.85" y2="1">
+                <stop offset="0%" stop-color="#E03843"/>
+                <stop offset="55%" stop-color="#C22732"/>
+                <stop offset="100%" stop-color="#8C1820"/>
+            </linearGradient>
+        </defs>
+        <path d="M24 56 C28 24, 52 8, 78 12 C94 14, 102 26, 98 40 C92 31, 84 28, 76 31 C78 40, 82 48, 86 56 Z" fill="url(#xmasSaverHatRed)" stroke="#751219" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M36 52 C40 30, 56 17, 75 18" stroke="#FF7A82" stroke-width="2" stroke-linecap="round" opacity="0.45"/>
+        <circle cx="99" cy="40" r="10.5" fill="#FFFDF8" stroke="#DFD8CA" stroke-width="1.2"/>
+        <circle cx="96" cy="37" r="3.5" fill="#FFFFFF" opacity="0.8"/>
+        <path d="M16 56 C12 56, 10 62, 13 67 C16 71, 23 71, 28 70 C34 72, 41 72, 47 70 C54 72, 62 72, 68 70 C75 72, 83 71, 88 68 C93 64, 92 56, 86 55 C74 52, 34 52, 16 56 Z" fill="#FFFDF8" stroke="#DFD8CA" stroke-width="1.3" stroke-linejoin="round"/>
+        <path d="M22 61 C40 59, 66 59, 82 61" stroke="#EAE4D7" stroke-width="1.4" stroke-linecap="round" opacity="0.7"/>
+    </svg>`;
+}
+
+function decorateSaverMembers() {
+    const container = document.getElementById('saver-active-members');
+    if (!container) return;
+
+    container.querySelectorAll('.saver-member-item').forEach((item) => {
+        const avatar = item.querySelector('img.saver-member-avatar');
+        if (!avatar) return;
+
+        let wrap = item.querySelector('.xmas-saver-avatar-wrap');
+        if (!wrap) {
+            wrap = document.createElement('div');
+            wrap.className = 'xmas-saver-avatar-wrap';
+            avatar.parentNode.insertBefore(wrap, avatar);
+            wrap.appendChild(avatar);
+        }
+
+        if (!wrap.querySelector('.xmas-saver-santa-hat')) {
+            const hat = document.createElement('div');
+            hat.className = 'xmas-saver-santa-hat';
+            hat.setAttribute('aria-hidden', 'true');
+            hat.innerHTML = createSaverSantaHatSvg();
+            wrap.appendChild(hat);
+        }
+    });
+}
+
 function decorateMemberCards() {
     const grid = document.getElementById('grid-container');
     const cards = document.querySelectorAll('#grid-container .member-card');
@@ -538,6 +582,14 @@ function initChristmasTheme() {
             topHeader.appendChild(northStar);
             topHeader.appendChild(badge);
             screensaver.appendChild(topHeader);
+        }
+
+        decorateSaverMembers();
+        const saverMembers = document.getElementById('saver-active-members');
+        if (saverMembers && !saverMembers._xmasHatsObserved) {
+            const saverMembersObserver = new MutationObserver(() => decorateSaverMembers());
+            saverMembersObserver.observe(saverMembers, { childList: true });
+            saverMembers._xmasHatsObserved = true;
         }
     }
 }

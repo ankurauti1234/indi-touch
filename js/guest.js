@@ -1,6 +1,6 @@
 import { t } from './i18n.js';
 import { showModal } from './ui.js';
-import { guests, loadGuests, getAvatarUrl, tvState } from './data.js';
+import { guests, loadGuests, getAvatarUrl, tvState, DISABLE_WIFI_TV_OVERLAY } from './data.js';
 
 let currentDuration = "24 Hour";
 let currentGender = "Male";
@@ -25,7 +25,7 @@ export function selectChip(el, type) {
 
 export async function addGuest() {
     // ── TV Status Check ──
-    if (!tvState.on) {
+    if (!tvState.on && !DISABLE_WIFI_TV_OVERLAY) {
         console.warn("Add guest ignored: TV is OFF");
         showModal(
             t('tv_is_off'),

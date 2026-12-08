@@ -70,7 +70,7 @@ export function syncTvOverlay(tvOn) {
     }
 
     // Priority 2: TV Off Mode
-    if (!_lastTvOnState) {
+    if (!_lastTvOnState && !window.DISABLE_WIFI_TV_OVERLAY) {
         if (iconEl) iconEl.innerText = 'tv_off';
         if (titleEl) {
             titleEl.innerText = t('tv_is_off');

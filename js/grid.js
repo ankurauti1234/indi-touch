@@ -1,4 +1,4 @@
-import { config, memberData, tvState, save as legacySave, loadMembers, getAvatarUrl } from './data.js';
+import { config, memberData, tvState, DISABLE_WIFI_TV_OVERLAY, save as legacySave, loadMembers, getAvatarUrl } from './data.js';
 
 // --- Focus State ---
 let focusedIndex = 0;
@@ -99,13 +99,13 @@ window.updateTvUI = function(tvOn) {
         }
     }
     // If TV is off, clear focus to prevent accidental toggles
-    if (!tvOn) clearGridFocus();
+    if (!tvOn && !DISABLE_WIFI_TV_OVERLAY) clearGridFocus();
 };
 
 export function applyFocus() {
     const cards = document.querySelectorAll('#grid-container .member-card');
     cards.forEach(c => c.classList.remove('focused'));
-    if (!isRemoteMode() || !tvState.on) return; // Don't focus if TV is off
+    if (!isRemoteMode() || (!tvState.on && !DISABLE_WIFI_TV_OVERLAY)) return; // Don't focus if TV is off
     if (cards[focusedIndex]) {
         cards[focusedIndex].classList.add('focused');
     }
@@ -158,14 +158,14 @@ export function moveFocus(direction) {
 }
 
 export function toggleFocused() {
-    if (!tvState.on) return;
+    if (!tvState.on && !DISABLE_WIFI_TV_OVERLAY) return;
     toggleMember(focusedIndex);
 }
 
 import { timers } from './utils.js';
 let toggleDebounceTimer = null;
 export async function toggleMember(index) {
-    if (!tvState.on) {
+    if (!tvState.on && !DISABLE_WIFI_TV_OVERLAY) {
         console.warn("Toggle member ignored: TV is OFF");
         return;
     }

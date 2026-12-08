@@ -997,36 +997,25 @@ body.light-mode #view-home .member-card.inactive .xmas-bulb {
 }
 
 
-/* ── 11. AVATAR FRAMING, PROPORTIONAL SCALING & SANTA HAT ON LOCAL AVATARS ── */
-#view-home .member-card:not(.local-avatar) .member-img {
-    object-fit: cover;
-    object-position: center 15%;
-}
-
+/* ── 11. AVATAR SCALING (SCALE 0.78) & SANTA HAT ON LOCAL AVATARS ───────── */
 #view-home .member-card.local-avatar {
-    container-type: size;
-    display: flex;
-    align-items: center;
-    justify-content: center;
     overflow: hidden;
 }
 
 #view-home .member-card.local-avatar .xmas-avatar-wrap {
     position: relative;
-    width: min(82cqw, 64cqh);
-    height: min(82cqw, 64cqh);
-    flex-shrink: 0;
+    width: 100%;
+    height: 100%;
     overflow: visible;
-    transform: translateY(-4%);
+    transform: scale(0.78);
+    transform-origin: center bottom;
 }
 
 #view-home .member-card.local-avatar .member-img {
     width: 100%;
     height: 100%;
-    object-fit: contain;
-    object-position: center center;
+    object-fit: cover;
     background: transparent !important;
-    border-radius: 0;
 }
 
 #view-home .member-card.local-avatar .member-overlay {
@@ -1057,9 +1046,9 @@ body.light-mode #view-home .member-card.inactive .xmas-bulb {
 #view-home .xmas-santa-hat {
     display: none;
     position: absolute;
-    top: -8%;
+    top: -4%;
     left: 50%;
-    width: 56%;
+    width: 44%;
     height: auto;
     aspect-ratio: 120 / 82;
     transform: translateX(-48%) rotate(-10deg);

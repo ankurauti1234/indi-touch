@@ -1041,25 +1041,28 @@ body.light-mode #view-home .member-card.inactive .xmas-bulb {
 
 #screensaver .xmas-saver-santa-hat {
     position: absolute;
-    top: -16px;
-    right: -6px;
-    width: 64px;
+    top: -18px;
+    left: 50%;
+    right: auto;
+    width: 68px;
     height: auto;
     aspect-ratio: 120 / 82;
-    transform: rotate(16deg);
+    transform: translateX(-50%);
     pointer-events: none !important;
     user-select: none;
     z-index: 4;
 }
 
 #screensaver.compact-view .xmas-saver-santa-hat {
-    top: -13px;
-    right: -5px;
-    width: 54px;
+    top: -15px;
+    left: 50%;
+    right: auto;
+    width: 58px;
 }
 
 #screensaver .xmas-saver-santa-hat svg {
     display: block;
     width: 100%;
     height: 100%;
+    transform: rotate(-8deg);
 }

@@ -1019,12 +1019,12 @@ body.light-mode #view-home .member-card.inactive .xmas-bulb {
 #view-home .xmas-santa-hat {
     display: none;
     position: absolute;
-    top: -2%;
+    top: -4%;
     left: 50%;
-    width: 56%;
-    max-width: 240px;
-    min-width: 88px;
-    transform: translateX(-46%) rotate(-8deg);
+    width: 44%;
+    max-width: 112px;
+    min-width: 64px;
+    transform: translateX(-48%) rotate(-10deg);
     pointer-events: none !important;
     user-select: none;
     z-index: 4;

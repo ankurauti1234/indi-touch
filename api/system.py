@@ -72,6 +72,7 @@ def get_mac_address():
 def system_status():
     """Unified status of all /run file indicators + network info."""
     import json as _json
+    import sqlite3
 
     # Robust WiFi check: check if wlan0 is actually connected via nmcli
     wifi_ok = False
@@ -95,7 +96,17 @@ def system_status():
         or os.path.exists(SYSTEM_FILES.get("tv_status", "/run/tv-status-on"))
     )
 
-    # 2. Wi-Fi TV state check from /var/lib/tv_monitor_state.json
+    # 2. Check if any Wi-Fi TV is actually calibrated in meter.db
+    wifi_tv_calibrated = False
+    try:
+        with sqlite3.connect("/var/lib/meter.db", timeout=2) as conn:
+            cur = conn.cursor()
+            cur.execute("SELECT COUNT(*) FROM tv_devices WHERE label IS NOT NULL AND label != ''")
+            wifi_tv_calibrated = (cur.fetchone()[0] > 0)
+    except Exception:
+        wifi_tv_calibrated = False
+
+    # 3. Wi-Fi TV state check from /var/lib/tv_monitor_state.json
     wifi_tv_on = False
     state_file = "/var/lib/tv_monitor_state.json"
     if os.path.exists(state_file):
@@ -107,8 +118,12 @@ def system_status():
         except Exception:
             pass
 
-    # TV is active if either BLE Smartplug or Wi-Fi TV is ON
-    tv_on = ble_tv_on or wifi_tv_on
+    # Only enforce TV-OFF overlay if a BLE smartplug or calibrated Wi-Fi TV exists
+    ble_plug_configured = os.path.exists("/var/lib/ble_smartplug.json") or ble_tv_on
+    if not ble_plug_configured and not wifi_tv_calibrated:
+        tv_on = True
+    else:
+        tv_on = ble_tv_on or wifi_tv_on
 
     # Bluetooth availability
     ble_available = os.path.exists(SYSTEM_FILES.get("bluetooth_available", "/run/bluetooth_available"))
@@ -149,7 +164,6 @@ def system_status():
         "internet": os.path.exists(SYSTEM_FILES.get("internet_ok", "/run/internet_ok")),
         "sw_versions": sw_versions,
     })
-
 
 # ── POST /api/system/brightness ───────────────────────────────────────────────
 @system_bp.route("/brightness", methods=["POST"])

@@ -4,7 +4,7 @@ import { syncTvOverlay } from './connection.js';
 // Live state objects that components can reference
 export let memberData = [];
 export let guests = [];
-export const tvState = { on: false };
+export const tvState = { on: true };
 export const DISABLE_WIFI_TV_OVERLAY = false;
 window.DISABLE_WIFI_TV_OVERLAY = DISABLE_WIFI_TV_OVERLAY;
 export let config = {

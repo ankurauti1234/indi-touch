@@ -627,6 +627,24 @@ function isSystemOverlayBlocking() {
     return false;
 }
 
+function createCompletionCrestSvg() {
+    return `<svg width="160" height="40" viewBox="0 0 160 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="8" y1="22" x2="54" y2="22" stroke="#E5C158" stroke-width="1.4" stroke-linecap="round" opacity="0.75"/>
+        <line x1="106" y1="22" x2="152" y2="22" stroke="#E5C158" stroke-width="1.4" stroke-linecap="round" opacity="0.75"/>
+        <!-- Left Holly -->
+        <path d="M72 22 C65 13, 56 14, 54 19 C58 20, 59 24, 56 27 C63 28, 68 25, 72 22 Z" fill="#1F6E43" stroke="#103821" stroke-width="1"/>
+        <!-- Right Holly -->
+        <path d="M88 22 C95 13, 104 14, 106 19 C102 20, 101 24, 104 27 C97 28, 92 25, 88 22 Z" fill="#288753" stroke="#103821" stroke-width="1"/>
+        <!-- Center 8-Point Gold Star -->
+        <path d="M80 4 L82.6 15.4 L94 18 L82.6 20.6 L80 32 L77.4 20.6 L66 18 L77.4 15.4 Z" fill="#FFD700" stroke="#9A7422" stroke-width="0.8"/>
+        <!-- Berries -->
+        <circle cx="75.5" cy="24" r="2.8" fill="#E03843"/>
+        <circle cx="84.5" cy="24" r="2.8" fill="#E03843"/>
+        <circle cx="80" cy="26.5" r="3" fill="#C92A35"/>
+        <circle cx="79" cy="25.5" r="0.8" fill="#FFFFFF"/>
+    </svg>`;
+}
+
 function startFrostWipeGame() {
     if (_activeFrostCleanup || isSystemOverlayBlocking()) return;
 
@@ -856,20 +874,23 @@ function startFrostWipeGame() {
         if (celebrate) {
             const completeBadge = document.createElement('div');
             completeBadge.className = 'xmas-frost-complete';
-            completeBadge.textContent = 'Merry Christmas!';
+            completeBadge.innerHTML = `
+                <div class="xmas-frost-complete-crest">${createCompletionCrestSvg()}</div>
+                <div class="xmas-frost-complete-title">Merry Christmas!</div>
+            `;
             overlay.appendChild(completeBadge);
             requestAnimationFrame(() => completeBadge.classList.add('is-shown'));
 
             fadeTimer = setTimeout(() => {
                 completeBadge.classList.add('is-fading');
-            }, 2100);
+            }, 2200);
 
             finishTimer = setTimeout(() => {
                 window.isFrostGameActive = false;
                 document.body.classList.remove('frost-game-active');
                 overlay.remove();
                 if (typeof window.resetIdle === 'function') window.resetIdle();
-            }, 2520);
+            }, 2620);
         } else {
             finishTimer = setTimeout(() => {
                 window.isFrostGameActive = false;

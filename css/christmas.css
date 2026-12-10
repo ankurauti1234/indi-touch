@@ -135,7 +135,7 @@ body.light-mode.screensaver-active #screensaver.has-wallpaper ~ .xmas-global-sno
 /* ── 2b. FLYING SANTA & SLEIGH (PURE CSS GPU-ACCELERATED FLY-BY) ──────────── */
 @keyframes xmasSantaFly {
     0% {
-        transform: translate3d(-260px, 28px, 0) rotate(-3deg);
+        transform: translate3d(-400px, 28px, 0) rotate(-3deg);
         opacity: 0;
     }
     4% {
@@ -145,11 +145,11 @@ body.light-mode.screensaver-active #screensaver.has-wallpaper ~ .xmas-global-sno
         opacity: 0.88;
     }
     40% {
-        transform: translate3d(calc(100vw + 260px), -26px, 0) rotate(-6deg);
+        transform: translate3d(calc(100vw + 400px), -26px, 0) rotate(-6deg);
         opacity: 0;
     }
     100% {
-        transform: translate3d(calc(100vw + 260px), -26px, 0) rotate(-6deg);
+        transform: translate3d(calc(100vw + 400px), -26px, 0) rotate(-6deg);
         opacity: 0;
     }
 }
@@ -158,8 +158,8 @@ body.light-mode.screensaver-active #screensaver.has-wallpaper ~ .xmas-global-sno
     position: absolute;
     top: 9%;
     left: 0;
-    width: 200px;
-    height: 62px;
+    width: 340px;
+    height: 64px;
     pointer-events: none !important;
     user-select: none;
     animation: xmasSantaFly 26s linear 2s infinite;

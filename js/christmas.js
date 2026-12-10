@@ -608,6 +608,9 @@ function initChristmasTheme() {
             saverMembers._xmasHatsObserved = true;
         }
     }
+
+    // 6. Once-per-session spotlight coachmark for the bottom-left Christmas tree
+    scheduleTreeCoachmark();
 }
 
 /* ── 10. FROST & FOG WIPE MINI-GAME (LAZY-CREATED, ZERO IDLE OVERHEAD) ────── */
@@ -917,6 +920,172 @@ function startFrostWipeGame() {
 
     _activeFrostCleanup = () => cleanup(true);
     resetInactivityTimer();
+}
+
+/* ── 11. SPOTLIGHT COACHMARK FOR CHRISTMAS TREE (ONCE PER SESSION) ─────────── */
+function isCoachmarkBlocked() {
+    if (window.isFrostGameActive || isSystemOverlayBlocking()) return true;
+
+    const homeView = document.getElementById('view-home');
+    if (!homeView || !homeView.classList.contains('active')) return true;
+
+    const modal = document.getElementById('modal-overlay');
+    if (modal && modal.classList.contains('active')) return true;
+
+    const critical = document.getElementById('critical-popover');
+    if (critical && critical.classList.contains('active')) return true;
+
+    const stillWatching = document.getElementById('still-watching-popover');
+    if (stillWatching && stillWatching.classList.contains('visible')) return true;
+
+    const loader = document.getElementById('app-loading');
+    if (loader && !loader.classList.contains('fade-out') && getComputedStyle(loader).display !== 'none') return true;
+
+    return false;
+}
+
+function showTreeCoachmark() {
+    if (sessionStorage.getItem('christmasTreeHintShown') === '1') return;
+    if (document.getElementById('xmas-tree-coachmark') || isCoachmarkBlocked()) return;
+
+    const treeBtn = document.querySelector('.nav-rail .xmas-rail-footer');
+    if (!treeBtn) return;
+
+    const rect = treeBtn.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+
+    sessionStorage.setItem('christmasTreeHintShown', '1');
+    if (typeof window.resetIdle === 'function') window.resetIdle();
+
+    const pad = 10;
+    const size = Math.max(rect.width, rect.height) + pad * 2;
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+
+    const root = document.createElement('div');
+    root.id = 'xmas-tree-coachmark';
+
+    const backdrop = document.createElement('div');
+    backdrop.className = 'xmas-coach-backdrop';
+
+    const cutout = document.createElement('div');
+    cutout.className = 'xmas-coach-cutout';
+    cutout.style.width = `${size}px`;
+    cutout.style.height = `${size}px`;
+    cutout.style.left = `${cx - size / 2}px`;
+    cutout.style.top = `${cy - size / 2}px`;
+
+    const pulse = document.createElement('div');
+    pulse.className = 'xmas-coach-pulse';
+    pulse.style.width = `${size}px`;
+    pulse.style.height = `${size}px`;
+    pulse.style.left = `${cx - size / 2}px`;
+    pulse.style.top = `${cy - size / 2}px`;
+
+    const callout = document.createElement('div');
+    callout.className = 'xmas-coach-callout';
+    callout.style.left = `${cx + size / 2 + 14}px`;
+    callout.style.top = `${cy}px`;
+    callout.innerHTML = `
+        <svg width="24" height="16" viewBox="0 0 24 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M22 8 H4 M9 3 L3 8 L9 13" stroke="#E5C158" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Tap the tree for a surprise!</span>
+    `;
+
+    root.appendChild(backdrop);
+    root.appendChild(cutout);
+    root.appendChild(pulse);
+    root.appendChild(callout);
+    document.body.appendChild(root);
+
+    requestAnimationFrame(() => root.classList.add('is-visible'));
+
+    let dismissed = false;
+    let autoTimer = null;
+    let removeTimer = null;
+
+    const safetyObserver = new MutationObserver(() => {
+        if (isCoachmarkBlocked()) {
+            destroy(true);
+        }
+    });
+    ['tv-off-overlay', 'screensaver', 'onboarding-layer', 'modal-overlay', 'view-home'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) safetyObserver.observe(el, { attributes: true, attributeFilter: ['class', 'style'] });
+    });
+
+    function destroy(immediate = false) {
+        if (dismissed) return;
+        dismissed = true;
+        if (autoTimer !== null) {
+            clearTimeout(autoTimer);
+            autoTimer = null;
+        }
+        if (removeTimer !== null) {
+            clearTimeout(removeTimer);
+            removeTimer = null;
+        }
+        safetyObserver.disconnect();
+        backdrop.removeEventListener('click', onBackdropClick);
+        cutout.removeEventListener('click', onTreeCutoutClick);
+        if (typeof window.resetIdle === 'function') window.resetIdle();
+
+        if (immediate) {
+            root.remove();
+        } else {
+            root.classList.add('is-fading');
+            removeTimer = setTimeout(() => root.remove(), 310);
+        }
+    }
+
+    function onBackdropClick(e) {
+        e.stopPropagation();
+        destroy(false);
+    }
+
+    function onTreeCutoutClick(e) {
+        e.stopPropagation();
+        destroy(true);
+        startFrostWipeGame();
+    }
+
+    backdrop.addEventListener('click', onBackdropClick);
+    cutout.addEventListener('click', onTreeCutoutClick);
+    autoTimer = setTimeout(() => destroy(false), 7000);
+}
+
+function scheduleTreeCoachmark() {
+    if (sessionStorage.getItem('christmasTreeHintShown') === '1') return;
+
+    let timer = null;
+    let checkObserver = null;
+
+    const trySchedule = () => {
+        if (sessionStorage.getItem('christmasTreeHintShown') === '1') {
+            if (checkObserver) checkObserver.disconnect();
+            return;
+        }
+        if (!isCoachmarkBlocked()) {
+            if (checkObserver) checkObserver.disconnect();
+            if (timer === null) {
+                timer = setTimeout(() => {
+                    timer = null;
+                    showTreeCoachmark();
+                }, 2500);
+            }
+        }
+    };
+
+    trySchedule();
+
+    if (timer === null) {
+        checkObserver = new MutationObserver(trySchedule);
+        ['app-loading', 'onboarding-layer', 'view-home'].forEach((id) => {
+            const el = document.getElementById(id);
+            if (el) checkObserver.observe(el, { attributes: true, attributeFilter: ['class', 'style'] });
+        });
+    }
 }
 
 if (document.readyState === 'loading') {

@@ -1249,3 +1249,80 @@ body.frost-game-active #toast-container {
     display: none !important;
     pointer-events: none !important;
 }
+
+
+/* ── 12. SPOTLIGHT COACHMARK FOR CHRISTMAS TREE (PI 4B GPU-SAFE) ─────────── */
+#xmas-tree-coachmark {
+    position: fixed;
+    inset: 0;
+    z-index: 2400;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    user-select: none;
+}
+
+#xmas-tree-coachmark.is-visible {
+    opacity: 1;
+}
+
+#xmas-tree-coachmark.is-fading {
+    opacity: 0;
+    pointer-events: none !important;
+}
+
+#xmas-tree-coachmark .xmas-coach-backdrop {
+    position: fixed;
+    inset: 0;
+    background: transparent;
+    pointer-events: auto;
+}
+
+#xmas-tree-coachmark .xmas-coach-cutout {
+    position: fixed;
+    border-radius: 50%;
+    box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.78);
+    border: 2px solid #E5C158;
+    background: transparent;
+    cursor: pointer;
+    pointer-events: auto;
+    z-index: 2;
+}
+
+@keyframes xmasCoachPulse {
+    0% {
+        transform: scale(1);
+        opacity: 0.9;
+    }
+    100% {
+        transform: scale(1.28);
+        opacity: 0;
+    }
+}
+
+#xmas-tree-coachmark .xmas-coach-pulse {
+    position: fixed;
+    border-radius: 50%;
+    border: 2px solid #E5C158;
+    pointer-events: none;
+    z-index: 1;
+    animation: xmasCoachPulse 1.6s ease-out infinite;
+}
+
+#xmas-tree-coachmark .xmas-coach-callout {
+    position: fixed;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border-radius: 999px;
+    background: #142620;
+    border: 1.5px solid #E5C158;
+    color: #FFF8EB;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 3;
+}

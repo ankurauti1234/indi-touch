@@ -876,7 +876,11 @@ function startFrostWipeGame() {
             completeBadge.className = 'xmas-frost-complete';
             completeBadge.innerHTML = `
                 <div class="xmas-frost-complete-crest">${createCompletionCrestSvg()}</div>
-                <div class="xmas-frost-complete-title">Merry Christmas!</div>
+                <div class="xmas-frost-complete-row">
+                    <span class="xmas-frost-complete-sparkle">${createCrystalSnowflakeSvg(28)}</span>
+                    <div class="xmas-frost-complete-title">Merry Christmas!</div>
+                    <span class="xmas-frost-complete-sparkle">${createCrystalSnowflakeSvg(28)}</span>
+                </div>
             `;
             overlay.appendChild(completeBadge);
             requestAnimationFrame(() => completeBadge.classList.add('is-shown'));

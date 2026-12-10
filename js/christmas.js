@@ -634,9 +634,10 @@ function startFrostWipeGame() {
     const height = window.innerHeight;
     if (!width || !height) return;
 
-    // Mark active & hide any currently open non-critical popups
+    // Mark active, pause screensaver timer, and hide any currently open non-critical popups
     window.isFrostGameActive = true;
     document.body.classList.add('frost-game-active');
+    if (typeof window.resetIdle === 'function') window.resetIdle();
     const criticalPopover = document.getElementById('critical-popover');
     if (criticalPopover) criticalPopover.classList.remove('active');
     const stillWatching = document.getElementById('still-watching-popover');
@@ -795,6 +796,7 @@ function startFrostWipeGame() {
         const now = performance.now();
         if (now - lastMoveTs < 16) return;
         lastMoveTs = now;
+        if (typeof window.resetIdle === 'function') window.resetIdle();
         stampBrush(e.clientX, e.clientY);
     }
 
@@ -815,39 +817,67 @@ function startFrostWipeGame() {
         if (el) priorityObserver.observe(el, { attributes: true, attributeFilter: ['class', 'style'] });
     });
 
+    let finishTimer = null;
+    let fadeTimer = null;
+
     function cleanup(immediate = false) {
         if (inactivityTimer !== null) {
             clearTimeout(inactivityTimer);
             inactivityTimer = null;
+        }
+        if (finishTimer !== null) {
+            clearTimeout(finishTimer);
+            finishTimer = null;
+        }
+        if (fadeTimer !== null) {
+            clearTimeout(fadeTimer);
+            fadeTimer = null;
         }
         priorityObserver.disconnect();
         canvas.removeEventListener('pointerdown', onPointerDown);
         canvas.removeEventListener('pointermove', onPointerMove);
         window.removeEventListener('pointerup', onPointerUp);
         window.removeEventListener('pointercancel', onPointerUp);
-        window.isFrostGameActive = false;
-        document.body.classList.remove('frost-game-active');
         _activeFrostCleanup = null;
         if (immediate) {
+            window.isFrostGameActive = false;
+            document.body.classList.remove('frost-game-active');
             overlay.remove();
+            if (typeof window.resetIdle === 'function') window.resetIdle();
         }
     }
 
     function meltAndClose(celebrate = false) {
         if (melting) return;
         melting = true;
+        cleanup(false);
+        overlay.classList.add('is-melting');
+
         if (celebrate) {
             const completeBadge = document.createElement('div');
             completeBadge.className = 'xmas-frost-complete';
-            completeBadge.textContent = '✦ Cleared! Merry Christmas! ✦';
+            completeBadge.textContent = 'Merry Christmas!';
             overlay.appendChild(completeBadge);
             requestAnimationFrame(() => completeBadge.classList.add('is-shown'));
+
+            fadeTimer = setTimeout(() => {
+                completeBadge.classList.add('is-fading');
+            }, 2100);
+
+            finishTimer = setTimeout(() => {
+                window.isFrostGameActive = false;
+                document.body.classList.remove('frost-game-active');
+                overlay.remove();
+                if (typeof window.resetIdle === 'function') window.resetIdle();
+            }, 2520);
+        } else {
+            finishTimer = setTimeout(() => {
+                window.isFrostGameActive = false;
+                document.body.classList.remove('frost-game-active');
+                overlay.remove();
+                if (typeof window.resetIdle === 'function') window.resetIdle();
+            }, 520);
         }
-        overlay.classList.add('is-melting');
-        cleanup(false);
-        setTimeout(() => {
-            overlay.remove();
-        }, 520);
     }
 
     closeBtn.addEventListener('click', (e) => {

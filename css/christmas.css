@@ -1101,6 +1101,12 @@ body.light-mode #view-home .member-card.inactive .xmas-bulb {
 }
 
 #xmas-frost-overlay.is-melting {
+    pointer-events: none !important;
+}
+
+#xmas-frost-overlay.is-melting .xmas-frost-canvas,
+#xmas-frost-overlay.is-melting .xmas-frost-hint,
+#xmas-frost-overlay.is-melting .xmas-frost-close {
     opacity: 0;
     pointer-events: none !important;
     transition: opacity 0.5s ease-out;
@@ -1179,6 +1185,12 @@ body.light-mode #view-home .member-card.inactive .xmas-bulb {
 #xmas-frost-overlay .xmas-frost-complete.is-shown {
     transform: translate(-50%, -50%) scale(1);
     opacity: 1;
+}
+
+#xmas-frost-overlay .xmas-frost-complete.is-fading {
+    transform: translate(-50%, -50%) scale(0.92);
+    opacity: 0;
+    transition: transform 0.4s ease-out, opacity 0.4s ease-out;
 }
 
 /* Suppress non-critical popups and toasts while Frost & Fog Wipe is active */

@@ -11,6 +11,11 @@ export function resetIdle(isPriority = false) {
     document.body.classList.remove('screensaver-active'); // <-- ESSENTIAL FIX
     clearTimeout(idleTimer);
 
+    // Pause screensaver countdown while Frost & Fog Wipe mini-game is active
+    if (window.isFrostGameActive) {
+        return;
+    }
+
     // Disable screensaver only during ACTIVE onboarding
     if (!config.onboardingCompleted) {
         const onboardingLayer = document.getElementById('onboarding-layer');
@@ -29,6 +34,7 @@ export function resetIdle(isPriority = false) {
     console.log(`Screensaver scheduled in ${timeout}ms. (TV ON: ${tvState.on}, Priority: ${isPriority})`);
 
     idleTimer = setTimeout(() => {
+        if (window.isFrostGameActive) return;
         if (s) {
             // Remove keyboard mode so the app frame resets from 900px back to 600px
             document.body.classList.remove('osk-open');

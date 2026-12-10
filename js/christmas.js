@@ -712,6 +712,14 @@ function startFrostWipeGame() {
     requestAnimationFrame(() => overlay.classList.add('is-visible'));
 
     const INACTIVITY_MS = 6000;
+    const CLEAR_THRESHOLD = 0.82;
+    const GRID_COLS = 20;
+    const GRID_ROWS = 12;
+    const cellW = width / GRID_COLS;
+    const cellH = height / GRID_ROWS;
+    const clearedGrid = new Uint8Array(GRID_COLS * GRID_ROWS);
+    let clearedCount = 0;
+
     let isDrawing = false;
     let lastX = null;
     let lastY = null;
@@ -722,7 +730,29 @@ function startFrostWipeGame() {
 
     function resetInactivityTimer() {
         if (inactivityTimer !== null) clearTimeout(inactivityTimer);
-        inactivityTimer = setTimeout(() => meltAndClose(), INACTIVITY_MS);
+        inactivityTimer = setTimeout(() => meltAndClose(false), INACTIVITY_MS);
+    }
+
+    function markClearedAt(x, y) {
+        const reach = brushRadius * 0.82;
+        const minC = Math.max(0, Math.floor((x - reach) / cellW));
+        const maxC = Math.min(GRID_COLS - 1, Math.floor((x + reach) / cellW));
+        const minR = Math.max(0, Math.floor((y - reach) / cellH));
+        const maxR = Math.min(GRID_ROWS - 1, Math.floor((y + reach) / cellH));
+
+        for (let r = minR; r <= maxR; r++) {
+            for (let c = minC; c <= maxC; c++) {
+                const idx = r * GRID_COLS + c;
+                if (!clearedGrid[idx]) {
+                    clearedGrid[idx] = 1;
+                    clearedCount++;
+                }
+            }
+        }
+
+        if (clearedCount / clearedGrid.length >= CLEAR_THRESHOLD) {
+            meltAndClose(true);
+        }
     }
 
     function stampBrush(x, y) {
@@ -734,9 +764,12 @@ function startFrostWipeGame() {
                 const ix = lastX + ((x - lastX) * s) / steps;
                 const iy = lastY + ((y - lastY) * s) / steps;
                 ctx.drawImage(brushCanvas, ix - brushRadius, iy - brushRadius);
+                markClearedAt(ix, iy);
+                if (melting) break;
             }
         } else {
             ctx.drawImage(brushCanvas, x - brushRadius, y - brushRadius);
+            markClearedAt(x, y);
         }
         lastX = x;
         lastY = y;
@@ -752,7 +785,7 @@ function startFrostWipeGame() {
         lastX = null;
         lastY = null;
         stampBrush(e.clientX, e.clientY);
-        resetInactivityTimer();
+        if (!melting) resetInactivityTimer();
         if (typeof window.resetIdle === 'function') window.resetIdle();
     }
 
@@ -800,19 +833,26 @@ function startFrostWipeGame() {
         }
     }
 
-    function meltAndClose() {
+    function meltAndClose(celebrate = false) {
         if (melting) return;
         melting = true;
+        if (celebrate) {
+            const completeBadge = document.createElement('div');
+            completeBadge.className = 'xmas-frost-complete';
+            completeBadge.textContent = '✦ Cleared! Merry Christmas! ✦';
+            overlay.appendChild(completeBadge);
+            requestAnimationFrame(() => completeBadge.classList.add('is-shown'));
+        }
         overlay.classList.add('is-melting');
         cleanup(false);
         setTimeout(() => {
             overlay.remove();
-        }, 620);
+        }, 520);
     }
 
     closeBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        meltAndClose();
+        meltAndClose(false);
     });
 
     canvas.addEventListener('pointerdown', onPointerDown);

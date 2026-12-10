@@ -1116,63 +1116,6 @@ body.light-mode #view-home .member-card.inactive .xmas-bulb {
     touch-action: none;
 }
 
-#xmas-frost-overlay .xmas-frost-surprises {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 1;
-}
-
-#xmas-frost-overlay .xmas-frost-surprise {
-    position: absolute;
-    width: 44px;
-    height: 44px;
-    transform: translate(-50%, -50%) scale(0.92);
-    border-radius: 50%;
-    background: rgba(14, 34, 26, 0.85);
-    border: 1.5px solid rgba(229, 193, 88, 0.65);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0.92;
-    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
-}
-
-#xmas-frost-overlay .xmas-frost-surprise.is-found {
-    transform: translate(-50%, -50%) scale(1.22);
-    opacity: 1;
-}
-
-#xmas-frost-overlay .xmas-sparkle-ring {
-    position: absolute;
-    inset: -6px;
-    border-radius: 50%;
-    border: 2px solid #E5C158;
-    opacity: 0;
-    transform: scale(0.6);
-    pointer-events: none;
-}
-
-#xmas-frost-overlay .xmas-frost-surprise.is-found .xmas-sparkle-ring {
-    animation: xmasSparklePop 0.45s ease-out forwards;
-}
-
-@keyframes xmasSparklePop {
-    0% {
-        opacity: 0.9;
-        transform: scale(0.7);
-    }
-    100% {
-        opacity: 0;
-        transform: scale(1.45);
-    }
-}
-
-#xmas-frost-overlay.is-celebrating .xmas-frost-surprise {
-    transform: translate(-50%, -50%) scale(1.28);
-}
-
-#xmas-frost-overlay .xmas-frost-counter,
 #xmas-frost-overlay .xmas-frost-hint,
 #xmas-frost-overlay .xmas-frost-close {
     position: absolute;
@@ -1181,16 +1124,6 @@ body.light-mode #view-home .member-card.inactive .xmas-bulb {
     font-weight: 600;
     letter-spacing: 0.04em;
     border-radius: 999px;
-}
-
-#xmas-frost-overlay .xmas-frost-counter {
-    top: 16px;
-    left: 18px;
-    padding: 7px 14px;
-    background: rgba(14, 34, 26, 0.88);
-    border: 1px solid rgba(229, 193, 88, 0.55);
-    color: #FFF8EB;
-    pointer-events: none;
 }
 
 #xmas-frost-overlay .xmas-frost-hint {

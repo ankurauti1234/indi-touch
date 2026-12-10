@@ -626,21 +626,6 @@ function isSystemOverlayBlocking() {
     return false;
 }
 
-function createSurpriseSvg(type) {
-    switch (type) {
-        case 'snowflake':
-            return `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#E0F2FE" stroke-width="1.8" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="22"/><line x1="3.3" y1="7" x2="20.7" y2="17"/><line x1="20.7" y1="7" x2="3.3" y2="17"/><path d="M9.5 4.5 L12 7 L14.5 4.5 M9.5 19.5 L12 17 L14.5 19.5"/></svg>`;
-        case 'gift':
-            return `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="10" width="16" height="10" rx="2" fill="#C22732" stroke="#E5C158" stroke-width="1.3"/><rect x="3" y="7" width="18" height="4" rx="1" fill="#D9323D" stroke="#E5C158" stroke-width="1.2"/><line x1="12" y1="7" x2="12" y2="20" stroke="#E5C158" stroke-width="2"/><path d="M12 7 C9 3, 6 6, 10 7 M12 7 C15 3, 18 6, 14 7" stroke="#E5C158" stroke-width="1.5" stroke-linecap="round"/></svg>`;
-        case 'candy':
-            return `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 20 V9 C9 5, 16 5, 16 9" stroke="#FFFDF8" stroke-width="3.6" stroke-linecap="round"/><path d="M9 20 V9 C9 5, 16 5, 16 9" stroke="#C92A35" stroke-width="3.6" stroke-dasharray="3 3" stroke-linecap="round"/></svg>`;
-        case 'bell':
-            return `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 4 C8 4, 6.5 8, 5.5 15 H18.5 C17.5 8, 16 4, 12 4 Z" fill="#E5C158" stroke="#9A7422" stroke-width="1.3"/><circle cx="12" cy="17.5" r="2" fill="#B68D40"/><path d="M10 4 C10 2.8, 14 2.8, 14 4" stroke="#9A7422" stroke-width="1.3"/></svg>`;
-        default:
-            return `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2 L14.5 9.2 L22 9.5 L16 14 L18 21.5 L12 17.2 L6 21.5 L8 14 L2 9.5 L9.5 9.2 Z" fill="#E5C158" stroke="#FFF7D6" stroke-width="1"/></svg>`;
-    }
-}
-
 function playFrostChime() {
     try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -677,41 +662,6 @@ function startFrostWipeGame() {
     const overlay = document.createElement('div');
     overlay.id = 'xmas-frost-overlay';
 
-    // Hidden festive surprises underneath the frost canvas
-    const surprisesLayer = document.createElement('div');
-    surprisesLayer.className = 'xmas-frost-surprises';
-
-    const types = ['snowflake', 'gift', 'candy', 'bell', 'star'];
-    const placed = [];
-    for (let i = 0; i < types.length; i++) {
-        let px = 50;
-        let py = 50;
-        for (let attempt = 0; attempt < 30; attempt++) {
-            const candX = 14 + Math.random() * 72;
-            const candY = 20 + Math.random() * 60;
-            const tooClose = placed.some((p) => Math.hypot(p.x - candX, p.y - candY) < 18);
-            if (!tooClose) {
-                px = candX;
-                py = candY;
-                break;
-            }
-        }
-        const el = document.createElement('div');
-        el.className = 'xmas-frost-surprise';
-        el.style.left = `${px.toFixed(1)}%`;
-        el.style.top = `${py.toFixed(1)}%`;
-        el.innerHTML = `${createSurpriseSvg(types[i])}<span class="xmas-sparkle-ring"></span>`;
-        surprisesLayer.appendChild(el);
-        placed.push({
-            x: px,
-            y: py,
-            pxX: (px / 100) * width,
-            pxY: (py / 100) * height,
-            el,
-            found: false
-        });
-    }
-
     // Single 2D HTML5 Canvas (DPR 1 for fast Raspberry Pi 4B rendering)
     const canvas = document.createElement('canvas');
     canvas.className = 'xmas-frost-canvas';
@@ -719,26 +669,26 @@ function startFrostWipeGame() {
     canvas.height = height;
     const ctx = canvas.getContext('2d');
 
-    // Paint realistic icy window-frost texture once
-    ctx.fillStyle = 'rgba(218, 236, 250, 0.88)';
+    // Light translucent misty condensation layer (member cards remain dimly visible underneath)
+    ctx.fillStyle = 'rgba(225, 240, 255, 0.48)';
     ctx.fillRect(0, 0, width, height);
 
     const edgeGrad = ctx.createRadialGradient(
         width * 0.5, height * 0.5, Math.min(width, height) * 0.25,
         width * 0.5, height * 0.5, Math.max(width, height) * 0.72
     );
-    edgeGrad.addColorStop(0, 'rgba(240, 248, 255, 0.06)');
-    edgeGrad.addColorStop(1, 'rgba(155, 202, 235, 0.44)');
+    edgeGrad.addColorStop(0, 'rgba(240, 248, 255, 0.02)');
+    edgeGrad.addColorStop(1, 'rgba(185, 218, 242, 0.34)');
     ctx.fillStyle = edgeGrad;
     ctx.fillRect(0, 0, width, height);
 
-    // Subtle crystalline frost flecks & edge ice needles
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.38)';
-    ctx.lineWidth = 1.2;
-    for (let i = 0; i < 160; i++) {
+    // Subtle crystalline frost flecks
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.26)';
+    ctx.lineWidth = 1.1;
+    for (let i = 0; i < 120; i++) {
         const fx = Math.random() * width;
         const fy = Math.random() * height;
-        const r = 3 + Math.random() * 8;
+        const r = 2.5 + Math.random() * 6.5;
         ctx.beginPath();
         ctx.moveTo(fx - r, fy);
         ctx.lineTo(fx + r, fy);
@@ -761,11 +711,7 @@ function startFrostWipeGame() {
     bCtx.fillStyle = bGrad;
     bCtx.fillRect(0, 0, brushSize, brushSize);
 
-    // Minimal HUD: Counter, Hint, Close/Melt button
-    const counter = document.createElement('div');
-    counter.className = 'xmas-frost-counter';
-    counter.textContent = `0 / ${placed.length} found`;
-
+    // Minimal HUD: Hint & Close/Melt button
     const hint = document.createElement('div');
     hint.className = 'xmas-frost-hint';
     hint.textContent = 'Wipe the frost to clear!';
@@ -775,9 +721,7 @@ function startFrostWipeGame() {
     closeBtn.className = 'xmas-frost-close';
     closeBtn.textContent = 'Close / Melt';
 
-    overlay.appendChild(surprisesLayer);
     overlay.appendChild(canvas);
-    overlay.appendChild(counter);
     overlay.appendChild(hint);
     overlay.appendChild(closeBtn);
     document.body.appendChild(overlay);
@@ -791,7 +735,6 @@ function startFrostWipeGame() {
     const cellH = height / GRID_ROWS;
     const clearedGrid = new Uint8Array(GRID_COLS * GRID_ROWS);
     let clearedCount = 0;
-    let foundCount = 0;
     let isDrawing = false;
     let lastX = null;
     let lastY = null;
@@ -821,17 +764,7 @@ function startFrostWipeGame() {
             }
         }
 
-        for (let i = 0; i < placed.length; i++) {
-            const item = placed[i];
-            if (!item.found && Math.hypot(item.pxX - x, item.pxY - y) <= 44) {
-                item.found = true;
-                item.el.classList.add('is-found');
-                foundCount++;
-                counter.textContent = `${foundCount} / ${placed.length} found`;
-            }
-        }
-
-        if (clearedCount / clearedGrid.length >= 0.55 || foundCount === placed.length) {
+        if (clearedCount / clearedGrid.length >= 0.50) {
             meltAndClose(true);
         }
     }

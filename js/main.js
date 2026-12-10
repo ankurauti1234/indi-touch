@@ -427,7 +427,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         const popover = document.getElementById('critical-popover');
         if (!popover) return;
 
-        if (window.isFrostGameActive) {
+        if (window.isFrostGameActive || window.isChristmasCoachmarkActive) {
             popover.classList.remove('active');
             timers.clearTimeout(activeMemberReminderDismissTimer);
             timers.clearTimeout(activeMemberReminderRepeatTimer);
@@ -488,6 +488,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         }, 10 * 1000);
     }
 
+    window.checkActiveMemberReminder = showActiveMemberReminder;
+
     // Check the current TV/member state regularly.
     timers.setInterval(() => {
         let isTvOn = tvState.on;
@@ -496,8 +498,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             isTvOn = true;
         }
 
-        // TV is off, onboarding is not complete, or frost mini-game is active.
-        if (!isTvOn || !config.onboardingCompleted || window.isFrostGameActive) {
+        // TV is off, onboarding is not complete, or frost/coachmark overlay is active.
+        if (!isTvOn || !config.onboardingCompleted || window.isFrostGameActive || window.isChristmasCoachmarkActive) {
             const popover = document.getElementById('critical-popover');
 
             if (popover) {

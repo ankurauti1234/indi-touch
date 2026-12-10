@@ -1245,7 +1245,10 @@ body.light-mode #view-home .member-card.inactive .xmas-bulb {
 /* Suppress non-critical popups and toasts while Frost & Fog Wipe is active */
 body.frost-game-active #critical-popover,
 body.frost-game-active #still-watching-popover,
-body.frost-game-active #toast-container {
+body.frost-game-active #toast-container,
+body.xmas-coachmark-active #critical-popover,
+body.xmas-coachmark-active #still-watching-popover,
+body.xmas-coachmark-active #toast-container {
     display: none !important;
     pointer-events: none !important;
 }

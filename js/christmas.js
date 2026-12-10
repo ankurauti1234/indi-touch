@@ -897,6 +897,7 @@ function startFrostWipeGame() {
                 document.body.classList.remove('frost-game-active');
                 overlay.remove();
                 if (typeof window.resetIdle === 'function') window.resetIdle();
+                if (typeof window.checkActiveMemberReminder === 'function') window.checkActiveMemberReminder();
             }, 2620);
         } else {
             finishTimer = setTimeout(() => {
@@ -904,6 +905,7 @@ function startFrostWipeGame() {
                 document.body.classList.remove('frost-game-active');
                 overlay.remove();
                 if (typeof window.resetIdle === 'function') window.resetIdle();
+                if (typeof window.checkActiveMemberReminder === 'function') window.checkActiveMemberReminder();
             }, 520);
         }
     }
@@ -922,7 +924,9 @@ function startFrostWipeGame() {
     resetInactivityTimer();
 }
 
-/* ── 11. SPOTLIGHT COACHMARK FOR CHRISTMAS TREE (ONCE PER SESSION) ─────────── */
+/* ── 11. SPOTLIGHT COACHMARK FOR CHRISTMAS TREE (TESTING MODE) ─────────────── */
+window.isChristmasCoachmarkActive = false;
+
 function isCoachmarkBlocked() {
     if (window.isFrostGameActive || isSystemOverlayBlocking()) return true;
 
@@ -933,7 +937,7 @@ function isCoachmarkBlocked() {
     if (modal && modal.classList.contains('active')) return true;
 
     const critical = document.getElementById('critical-popover');
-    if (critical && critical.classList.contains('active')) return true;
+    if (critical && critical.classList.contains('active') && !window.isChristmasCoachmarkActive) return true;
 
     const stillWatching = document.getElementById('still-watching-popover');
     if (stillWatching && stillWatching.classList.contains('visible')) return true;
@@ -945,16 +949,28 @@ function isCoachmarkBlocked() {
 }
 
 function showTreeCoachmark() {
-    if (sessionStorage.getItem('christmasTreeHintShown') === '1') return;
-    if (document.getElementById('xmas-tree-coachmark') || isCoachmarkBlocked()) return;
+    if (document.getElementById('xmas-tree-coachmark') || isCoachmarkBlocked()) {
+        window.isChristmasCoachmarkActive = false;
+        document.body.classList.remove('xmas-coachmark-active');
+        return;
+    }
 
     const treeBtn = document.querySelector('.nav-rail .xmas-rail-footer');
-    if (!treeBtn) return;
+    if (!treeBtn) {
+        window.isChristmasCoachmarkActive = false;
+        document.body.classList.remove('xmas-coachmark-active');
+        return;
+    }
 
     const rect = treeBtn.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
+    if (!rect.width || !rect.height) {
+        window.isChristmasCoachmarkActive = false;
+        document.body.classList.remove('xmas-coachmark-active');
+        return;
+    }
 
-    sessionStorage.setItem('christmasTreeHintShown', '1');
+    window.isChristmasCoachmarkActive = true;
+    document.body.classList.add('xmas-coachmark-active');
     if (typeof window.resetIdle === 'function') window.resetIdle();
 
     const pad = 10;
@@ -1007,7 +1023,7 @@ function showTreeCoachmark() {
 
     const safetyObserver = new MutationObserver(() => {
         if (isCoachmarkBlocked()) {
-            destroy(true);
+            destroy(true, false);
         }
     });
     ['tv-off-overlay', 'screensaver', 'onboarding-layer', 'modal-overlay', 'view-home'].forEach((id) => {
@@ -1015,7 +1031,7 @@ function showTreeCoachmark() {
         if (el) safetyObserver.observe(el, { attributes: true, attributeFilter: ['class', 'style'] });
     });
 
-    function destroy(immediate = false) {
+    function destroy(immediate = false, triggerDeferred = true) {
         if (dismissed) return;
         dismissed = true;
         if (autoTimer !== null) {
@@ -1029,46 +1045,57 @@ function showTreeCoachmark() {
         safetyObserver.disconnect();
         backdrop.removeEventListener('click', onBackdropClick);
         cutout.removeEventListener('click', onTreeCutoutClick);
+
+        window.isChristmasCoachmarkActive = false;
+        document.body.classList.remove('xmas-coachmark-active');
         if (typeof window.resetIdle === 'function') window.resetIdle();
 
         if (immediate) {
             root.remove();
+            if (triggerDeferred && typeof window.checkActiveMemberReminder === 'function') {
+                window.checkActiveMemberReminder();
+            }
         } else {
             root.classList.add('is-fading');
-            removeTimer = setTimeout(() => root.remove(), 310);
+            removeTimer = setTimeout(() => {
+                root.remove();
+                if (triggerDeferred && typeof window.checkActiveMemberReminder === 'function') {
+                    window.checkActiveMemberReminder();
+                }
+            }, 310);
         }
     }
 
     function onBackdropClick(e) {
         e.stopPropagation();
-        destroy(false);
+        destroy(false, true);
     }
 
     function onTreeCutoutClick(e) {
         e.stopPropagation();
-        destroy(true);
+        // Set frost flag before clearing coachmark flag so deferred popups stay held
+        window.isFrostGameActive = true;
+        document.body.classList.add('frost-game-active');
+        destroy(true, false);
+        window.isFrostGameActive = false; // startFrostWipeGame sets it cleanly
         startFrostWipeGame();
     }
 
     backdrop.addEventListener('click', onBackdropClick);
     cutout.addEventListener('click', onTreeCutoutClick);
-    autoTimer = setTimeout(() => destroy(false), 7000);
+    autoTimer = setTimeout(() => destroy(false, true), 7000);
 }
 
 function scheduleTreeCoachmark() {
-    if (sessionStorage.getItem('christmasTreeHintShown') === '1') return;
-
     let timer = null;
     let checkObserver = null;
 
     const trySchedule = () => {
-        if (sessionStorage.getItem('christmasTreeHintShown') === '1') {
-            if (checkObserver) checkObserver.disconnect();
-            return;
-        }
         if (!isCoachmarkBlocked()) {
             if (checkObserver) checkObserver.disconnect();
             if (timer === null) {
+                window.isChristmasCoachmarkActive = true;
+                document.body.classList.add('xmas-coachmark-active');
                 timer = setTimeout(() => {
                     timer = null;
                     showTreeCoachmark();

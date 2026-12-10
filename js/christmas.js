@@ -360,13 +360,18 @@ function decorateAppChrome() {
         mainStage.appendChild(trim);
     }
 
-    // 2. Subtle snow-dusted pine & star motif in open empty space at bottom of .nav-rail
+    // 2. Interactive snow-dusted pine & star trigger in open empty space at bottom of .nav-rail
     const navRail = document.querySelector('.nav-rail');
     if (navRail && !navRail.querySelector('.xmas-rail-footer')) {
-        const footer = document.createElement('div');
+        const footer = document.createElement('button');
+        footer.type = 'button';
         footer.className = 'xmas-rail-footer';
-        footer.setAttribute('aria-hidden', 'true');
+        footer.setAttribute('aria-label', 'Play Frost & Fog Wipe');
         footer.innerHTML = createRailPineStarSvg();
+        footer.addEventListener('click', (e) => {
+            e.stopPropagation();
+            startFrostWipeGame();
+        });
         navRail.appendChild(footer);
     }
 
@@ -603,6 +608,334 @@ function initChristmasTheme() {
             saverMembers._xmasHatsObserved = true;
         }
     }
+}
+
+/* ── 10. FROST & FOG WIPE MINI-GAME (LAZY-CREATED, ZERO IDLE OVERHEAD) ────── */
+let _activeFrostCleanup = null;
+
+function isSystemOverlayBlocking() {
+    const tvOff = document.getElementById('tv-off-overlay');
+    if (tvOff && tvOff.style.display !== 'none' && getComputedStyle(tvOff).display !== 'none') return true;
+
+    const saver = document.getElementById('screensaver');
+    if (saver && saver.classList.contains('active')) return true;
+
+    const onboard = document.getElementById('onboarding-layer');
+    if (onboard && !onboard.classList.contains('hidden') && onboard.style.display !== 'none' && getComputedStyle(onboard).display !== 'none') return true;
+
+    return false;
+}
+
+function createSurpriseSvg(type) {
+    switch (type) {
+        case 'snowflake':
+            return `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#E0F2FE" stroke-width="1.8" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="22"/><line x1="3.3" y1="7" x2="20.7" y2="17"/><line x1="20.7" y1="7" x2="3.3" y2="17"/><path d="M9.5 4.5 L12 7 L14.5 4.5 M9.5 19.5 L12 17 L14.5 19.5"/></svg>`;
+        case 'gift':
+            return `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="10" width="16" height="10" rx="2" fill="#C22732" stroke="#E5C158" stroke-width="1.3"/><rect x="3" y="7" width="18" height="4" rx="1" fill="#D9323D" stroke="#E5C158" stroke-width="1.2"/><line x1="12" y1="7" x2="12" y2="20" stroke="#E5C158" stroke-width="2"/><path d="M12 7 C9 3, 6 6, 10 7 M12 7 C15 3, 18 6, 14 7" stroke="#E5C158" stroke-width="1.5" stroke-linecap="round"/></svg>`;
+        case 'candy':
+            return `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 20 V9 C9 5, 16 5, 16 9" stroke="#FFFDF8" stroke-width="3.6" stroke-linecap="round"/><path d="M9 20 V9 C9 5, 16 5, 16 9" stroke="#C92A35" stroke-width="3.6" stroke-dasharray="3 3" stroke-linecap="round"/></svg>`;
+        case 'bell':
+            return `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 4 C8 4, 6.5 8, 5.5 15 H18.5 C17.5 8, 16 4, 12 4 Z" fill="#E5C158" stroke="#9A7422" stroke-width="1.3"/><circle cx="12" cy="17.5" r="2" fill="#B68D40"/><path d="M10 4 C10 2.8, 14 2.8, 14 4" stroke="#9A7422" stroke-width="1.3"/></svg>`;
+        default:
+            return `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2 L14.5 9.2 L22 9.5 L16 14 L18 21.5 L12 17.2 L6 21.5 L8 14 L2 9.5 L9.5 9.2 Z" fill="#E5C158" stroke="#FFF7D6" stroke-width="1"/></svg>`;
+    }
+}
+
+function playFrostChime() {
+    try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = freq;
+            const start = ctx.currentTime + idx * 0.07;
+            gain.gain.setValueAtTime(0.001, start);
+            gain.gain.exponentialRampToValueAtTime(0.06, start + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.35);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(start);
+            osc.stop(start + 0.36);
+        });
+        setTimeout(() => ctx.close().catch(() => {}), 800);
+    } catch {
+        // Ignore audio errors on restricted WebViews
+    }
+}
+
+function startFrostWipeGame() {
+    if (_activeFrostCleanup || isSystemOverlayBlocking()) return;
+
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+    if (!width || !height) return;
+
+    const overlay = document.createElement('div');
+    overlay.id = 'xmas-frost-overlay';
+
+    // Hidden festive surprises underneath the frost canvas
+    const surprisesLayer = document.createElement('div');
+    surprisesLayer.className = 'xmas-frost-surprises';
+
+    const types = ['snowflake', 'gift', 'candy', 'bell', 'star'];
+    const placed = [];
+    for (let i = 0; i < types.length; i++) {
+        let px = 50;
+        let py = 50;
+        for (let attempt = 0; attempt < 30; attempt++) {
+            const candX = 14 + Math.random() * 72;
+            const candY = 20 + Math.random() * 60;
+            const tooClose = placed.some((p) => Math.hypot(p.x - candX, p.y - candY) < 18);
+            if (!tooClose) {
+                px = candX;
+                py = candY;
+                break;
+            }
+        }
+        const el = document.createElement('div');
+        el.className = 'xmas-frost-surprise';
+        el.style.left = `${px.toFixed(1)}%`;
+        el.style.top = `${py.toFixed(1)}%`;
+        el.innerHTML = `${createSurpriseSvg(types[i])}<span class="xmas-sparkle-ring"></span>`;
+        surprisesLayer.appendChild(el);
+        placed.push({
+            x: px,
+            y: py,
+            pxX: (px / 100) * width,
+            pxY: (py / 100) * height,
+            el,
+            found: false
+        });
+    }
+
+    // Single 2D HTML5 Canvas (DPR 1 for fast Raspberry Pi 4B rendering)
+    const canvas = document.createElement('canvas');
+    canvas.className = 'xmas-frost-canvas';
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext('2d');
+
+    // Paint realistic icy window-frost texture once
+    ctx.fillStyle = 'rgba(218, 236, 250, 0.88)';
+    ctx.fillRect(0, 0, width, height);
+
+    const edgeGrad = ctx.createRadialGradient(
+        width * 0.5, height * 0.5, Math.min(width, height) * 0.25,
+        width * 0.5, height * 0.5, Math.max(width, height) * 0.72
+    );
+    edgeGrad.addColorStop(0, 'rgba(240, 248, 255, 0.06)');
+    edgeGrad.addColorStop(1, 'rgba(155, 202, 235, 0.44)');
+    ctx.fillStyle = edgeGrad;
+    ctx.fillRect(0, 0, width, height);
+
+    // Subtle crystalline frost flecks & edge ice needles
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.38)';
+    ctx.lineWidth = 1.2;
+    for (let i = 0; i < 160; i++) {
+        const fx = Math.random() * width;
+        const fy = Math.random() * height;
+        const r = 3 + Math.random() * 8;
+        ctx.beginPath();
+        ctx.moveTo(fx - r, fy);
+        ctx.lineTo(fx + r, fy);
+        ctx.moveTo(fx, fy - r);
+        ctx.lineTo(fx, fy + r);
+        ctx.stroke();
+    }
+
+    // Pre-build soft radial-gradient erase brush sprite for fast destination-out stamps
+    const brushRadius = 46;
+    const brushSize = brushRadius * 2;
+    const brushCanvas = document.createElement('canvas');
+    brushCanvas.width = brushSize;
+    brushCanvas.height = brushSize;
+    const bCtx = brushCanvas.getContext('2d');
+    const bGrad = bCtx.createRadialGradient(brushRadius, brushRadius, 6, brushRadius, brushRadius, brushRadius);
+    bGrad.addColorStop(0, 'rgba(0, 0, 0, 1)');
+    bGrad.addColorStop(0.55, 'rgba(0, 0, 0, 0.75)');
+    bGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    bCtx.fillStyle = bGrad;
+    bCtx.fillRect(0, 0, brushSize, brushSize);
+
+    // Minimal HUD: Counter, Hint, Close/Melt button
+    const counter = document.createElement('div');
+    counter.className = 'xmas-frost-counter';
+    counter.textContent = `0 / ${placed.length} found`;
+
+    const hint = document.createElement('div');
+    hint.className = 'xmas-frost-hint';
+    hint.textContent = 'Wipe the frost to clear!';
+
+    const closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'xmas-frost-close';
+    closeBtn.textContent = 'Close / Melt';
+
+    overlay.appendChild(surprisesLayer);
+    overlay.appendChild(canvas);
+    overlay.appendChild(counter);
+    overlay.appendChild(hint);
+    overlay.appendChild(closeBtn);
+    document.body.appendChild(overlay);
+
+    requestAnimationFrame(() => overlay.classList.add('is-visible'));
+
+    // Coarse grid sampling (20x12 = 240 cells, zero getImageData)
+    const GRID_COLS = 20;
+    const GRID_ROWS = 12;
+    const cellW = width / GRID_COLS;
+    const cellH = height / GRID_ROWS;
+    const clearedGrid = new Uint8Array(GRID_COLS * GRID_ROWS);
+    let clearedCount = 0;
+    let foundCount = 0;
+    let isDrawing = false;
+    let lastX = null;
+    let lastY = null;
+    let lastMoveTs = 0;
+    let hintHidden = false;
+    let melting = false;
+    let inactivityTimer = null;
+
+    function resetInactivityTimer() {
+        if (inactivityTimer !== null) clearTimeout(inactivityTimer);
+        inactivityTimer = setTimeout(() => meltAndClose(false), 10000);
+    }
+
+    function markClearedAt(x, y) {
+        const minC = Math.max(0, Math.floor((x - brushRadius * 0.75) / cellW));
+        const maxC = Math.min(GRID_COLS - 1, Math.floor((x + brushRadius * 0.75) / cellW));
+        const minR = Math.max(0, Math.floor((y - brushRadius * 0.75) / cellH));
+        const maxR = Math.min(GRID_ROWS - 1, Math.floor((y + brushRadius * 0.75) / cellH));
+
+        for (let r = minR; r <= maxR; r++) {
+            for (let c = minC; c <= maxC; c++) {
+                const idx = r * GRID_COLS + c;
+                if (!clearedGrid[idx]) {
+                    clearedGrid[idx] = 1;
+                    clearedCount++;
+                }
+            }
+        }
+
+        for (let i = 0; i < placed.length; i++) {
+            const item = placed[i];
+            if (!item.found && Math.hypot(item.pxX - x, item.pxY - y) <= 44) {
+                item.found = true;
+                item.el.classList.add('is-found');
+                foundCount++;
+                counter.textContent = `${foundCount} / ${placed.length} found`;
+            }
+        }
+
+        if (clearedCount / clearedGrid.length >= 0.55 || foundCount === placed.length) {
+            meltAndClose(true);
+        }
+    }
+
+    function stampBrush(x, y) {
+        ctx.globalCompositeOperation = 'destination-out';
+        if (lastX !== null && lastY !== null) {
+            const dist = Math.hypot(x - lastX, y - lastY);
+            const steps = Math.min(12, Math.max(1, Math.floor(dist / 16)));
+            for (let s = 1; s <= steps; s++) {
+                const ix = lastX + ((x - lastX) * s) / steps;
+                const iy = lastY + ((y - lastY) * s) / steps;
+                ctx.drawImage(brushCanvas, ix - brushRadius, iy - brushRadius);
+            }
+        } else {
+            ctx.drawImage(brushCanvas, x - brushRadius, y - brushRadius);
+        }
+        lastX = x;
+        lastY = y;
+        markClearedAt(x, y);
+    }
+
+    function onPointerDown(e) {
+        if (melting || e.target === closeBtn) return;
+        isDrawing = true;
+        if (!hintHidden) {
+            hintHidden = true;
+            hint.classList.add('is-hidden');
+        }
+        lastX = null;
+        lastY = null;
+        stampBrush(e.clientX, e.clientY);
+        resetInactivityTimer();
+        if (typeof window.resetIdle === 'function') window.resetIdle();
+    }
+
+    function onPointerMove(e) {
+        if (!isDrawing || melting) return;
+        const now = performance.now();
+        if (now - lastMoveTs < 16) return;
+        lastMoveTs = now;
+        stampBrush(e.clientX, e.clientY);
+        resetInactivityTimer();
+    }
+
+    function onPointerUp() {
+        isDrawing = false;
+        lastX = null;
+        lastY = null;
+    }
+
+    // Watch system priority overlays (TV-OFF, Screensaver, Onboarding) for immediate cancel
+    const priorityObserver = new MutationObserver(() => {
+        if (isSystemOverlayBlocking()) {
+            cleanup(true);
+        }
+    });
+    ['tv-off-overlay', 'screensaver', 'onboarding-layer'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) priorityObserver.observe(el, { attributes: true, attributeFilter: ['class', 'style'] });
+    });
+
+    function cleanup(immediate = false) {
+        if (inactivityTimer !== null) {
+            clearTimeout(inactivityTimer);
+            inactivityTimer = null;
+        }
+        priorityObserver.disconnect();
+        canvas.removeEventListener('pointerdown', onPointerDown);
+        canvas.removeEventListener('pointermove', onPointerMove);
+        window.removeEventListener('pointerup', onPointerUp);
+        window.removeEventListener('pointercancel', onPointerUp);
+        _activeFrostCleanup = null;
+        if (immediate) {
+            overlay.remove();
+        }
+    }
+
+    function meltAndClose(celebrate = false) {
+        if (melting) return;
+        melting = true;
+        if (celebrate) {
+            overlay.classList.add('is-celebrating');
+            playFrostChime();
+        }
+        overlay.classList.add('is-melting');
+        cleanup(false);
+        setTimeout(() => {
+            overlay.remove();
+        }, 620);
+    }
+
+    closeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        meltAndClose(false);
+    });
+
+    canvas.addEventListener('pointerdown', onPointerDown);
+    canvas.addEventListener('pointermove', onPointerMove);
+    window.addEventListener('pointerup', onPointerUp);
+    window.addEventListener('pointercancel', onPointerUp);
+
+    _activeFrostCleanup = () => cleanup(true);
+    resetInactivityTimer();
 }
 
 if (document.readyState === 'loading') {

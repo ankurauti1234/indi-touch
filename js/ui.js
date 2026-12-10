@@ -46,6 +46,7 @@ export function closeModal() {
 }
 
 export function showToast(message, duration = 3000) {
+    if (window.isFrostGameActive) return;
     let container = document.getElementById('toast-container');
     if (!container) {
         container = document.createElement('div');

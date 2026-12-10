@@ -427,6 +427,14 @@ document.addEventListener('DOMContentLoaded', async () => {
         const popover = document.getElementById('critical-popover');
         if (!popover) return;
 
+        if (window.isFrostGameActive) {
+            popover.classList.remove('active');
+            timers.clearTimeout(activeMemberReminderDismissTimer);
+            timers.clearTimeout(activeMemberReminderRepeatTimer);
+            activeMemberReminderCycleStarted = false;
+            return;
+        }
+
         // Don't show if the TV is off or onboarding isn't complete.
         let isTvOn = tvState.on;
 
@@ -488,8 +496,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             isTvOn = true;
         }
 
-        // TV is off or onboarding is not complete.
-        if (!isTvOn || !config.onboardingCompleted) {
+        // TV is off, onboarding is not complete, or frost mini-game is active.
+        if (!isTvOn || !config.onboardingCompleted || window.isFrostGameActive) {
             const popover = document.getElementById('critical-popover');
 
             if (popover) {

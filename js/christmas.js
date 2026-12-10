@@ -612,6 +612,7 @@ function initChristmasTheme() {
 
 /* ── 10. FROST & FOG WIPE MINI-GAME (LAZY-CREATED, ZERO IDLE OVERHEAD) ────── */
 let _activeFrostCleanup = null;
+window.isFrostGameActive = false;
 
 function isSystemOverlayBlocking() {
     const tvOff = document.getElementById('tv-off-overlay');
@@ -626,38 +627,20 @@ function isSystemOverlayBlocking() {
     return false;
 }
 
-function playFrostChime() {
-    try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = new AudioCtx();
-        const notes = [523.25, 659.25, 783.99, 1046.5];
-        notes.forEach((freq, idx) => {
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            osc.type = 'sine';
-            osc.frequency.value = freq;
-            const start = ctx.currentTime + idx * 0.07;
-            gain.gain.setValueAtTime(0.001, start);
-            gain.gain.exponentialRampToValueAtTime(0.06, start + 0.02);
-            gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.35);
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start(start);
-            osc.stop(start + 0.36);
-        });
-        setTimeout(() => ctx.close().catch(() => {}), 800);
-    } catch {
-        // Ignore audio errors on restricted WebViews
-    }
-}
-
 function startFrostWipeGame() {
     if (_activeFrostCleanup || isSystemOverlayBlocking()) return;
 
     const width = window.innerWidth;
     const height = window.innerHeight;
     if (!width || !height) return;
+
+    // Mark active & hide any currently open non-critical popups
+    window.isFrostGameActive = true;
+    document.body.classList.add('frost-game-active');
+    const criticalPopover = document.getElementById('critical-popover');
+    if (criticalPopover) criticalPopover.classList.remove('active');
+    const stillWatching = document.getElementById('still-watching-popover');
+    if (stillWatching) stillWatching.classList.remove('visible');
 
     const overlay = document.createElement('div');
     overlay.id = 'xmas-frost-overlay';
@@ -728,13 +711,7 @@ function startFrostWipeGame() {
 
     requestAnimationFrame(() => overlay.classList.add('is-visible'));
 
-    // Coarse grid sampling (20x12 = 240 cells, zero getImageData)
-    const GRID_COLS = 20;
-    const GRID_ROWS = 12;
-    const cellW = width / GRID_COLS;
-    const cellH = height / GRID_ROWS;
-    const clearedGrid = new Uint8Array(GRID_COLS * GRID_ROWS);
-    let clearedCount = 0;
+    const INACTIVITY_MS = 6000;
     let isDrawing = false;
     let lastX = null;
     let lastY = null;
@@ -745,28 +722,7 @@ function startFrostWipeGame() {
 
     function resetInactivityTimer() {
         if (inactivityTimer !== null) clearTimeout(inactivityTimer);
-        inactivityTimer = setTimeout(() => meltAndClose(false), 10000);
-    }
-
-    function markClearedAt(x, y) {
-        const minC = Math.max(0, Math.floor((x - brushRadius * 0.75) / cellW));
-        const maxC = Math.min(GRID_COLS - 1, Math.floor((x + brushRadius * 0.75) / cellW));
-        const minR = Math.max(0, Math.floor((y - brushRadius * 0.75) / cellH));
-        const maxR = Math.min(GRID_ROWS - 1, Math.floor((y + brushRadius * 0.75) / cellH));
-
-        for (let r = minR; r <= maxR; r++) {
-            for (let c = minC; c <= maxC; c++) {
-                const idx = r * GRID_COLS + c;
-                if (!clearedGrid[idx]) {
-                    clearedGrid[idx] = 1;
-                    clearedCount++;
-                }
-            }
-        }
-
-        if (clearedCount / clearedGrid.length >= 0.50) {
-            meltAndClose(true);
-        }
+        inactivityTimer = setTimeout(() => meltAndClose(), INACTIVITY_MS);
     }
 
     function stampBrush(x, y) {
@@ -784,7 +740,6 @@ function startFrostWipeGame() {
         }
         lastX = x;
         lastY = y;
-        markClearedAt(x, y);
     }
 
     function onPointerDown(e) {
@@ -803,11 +758,11 @@ function startFrostWipeGame() {
 
     function onPointerMove(e) {
         if (!isDrawing || melting) return;
+        resetInactivityTimer();
         const now = performance.now();
         if (now - lastMoveTs < 16) return;
         lastMoveTs = now;
         stampBrush(e.clientX, e.clientY);
-        resetInactivityTimer();
     }
 
     function onPointerUp() {
@@ -837,19 +792,17 @@ function startFrostWipeGame() {
         canvas.removeEventListener('pointermove', onPointerMove);
         window.removeEventListener('pointerup', onPointerUp);
         window.removeEventListener('pointercancel', onPointerUp);
+        window.isFrostGameActive = false;
+        document.body.classList.remove('frost-game-active');
         _activeFrostCleanup = null;
         if (immediate) {
             overlay.remove();
         }
     }
 
-    function meltAndClose(celebrate = false) {
+    function meltAndClose() {
         if (melting) return;
         melting = true;
-        if (celebrate) {
-            overlay.classList.add('is-celebrating');
-            playFrostChime();
-        }
         overlay.classList.add('is-melting');
         cleanup(false);
         setTimeout(() => {
@@ -859,7 +812,7 @@ function startFrostWipeGame() {
 
     closeBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        meltAndClose(false);
+        meltAndClose();
     });
 
     canvas.addEventListener('pointerdown', onPointerDown);

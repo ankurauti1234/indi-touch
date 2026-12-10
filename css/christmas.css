@@ -1155,3 +1155,11 @@ body.light-mode #view-home .member-card.inactive .xmas-bulb {
 #xmas-frost-overlay .xmas-frost-close:active {
     transform: scale(0.95);
 }
+
+/* Suppress non-critical popups and toasts while Frost & Fog Wipe is active */
+body.frost-game-active #critical-popover,
+body.frost-game-active #still-watching-popover,
+body.frost-game-active #toast-container {
+    display: none !important;
+    pointer-events: none !important;
+}

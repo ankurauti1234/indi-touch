@@ -178,8 +178,6 @@ body.light-mode.screensaver-active #screensaver.has-wallpaper ~ .xmas-global-sno
     user-select: none;
     overflow: hidden;
     z-index: 1;
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, transparent 8%, black 18%, black 82%, transparent 92%, transparent 100%);
-    mask-image: linear-gradient(to right, transparent 0%, transparent 8%, black 18%, black 82%, transparent 92%, transparent 100%);
 }
 
 .xmas-snow-bank svg {

@@ -54,8 +54,8 @@ function createSnowBank() {
     bank.setAttribute('aria-hidden', 'true');
     bank.innerHTML = `
         <svg viewBox="0 0 1200 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-            <path class="xmas-snow-ridge-back" d="M0,22 C95,8 175,38 295,28 C410,18 485,4 615,24 C735,42 825,14 955,20 C1060,25 1130,6 1200,18 L1200,60 L0,60 Z"/>
-            <path class="xmas-snow-ridge-front" d="M0,36 C125,24 215,46 355,34 C465,24 560,44 695,30 C815,18 910,44 1045,33 C1115,27 1160,38 1200,30 L1200,60 L0,60 Z"/>
+            <path class="xmas-snow-ridge-back" d="M0,60 L115,60 C190,60 250,24 360,30 C470,36 550,12 670,26 C790,40 890,18 985,34 C1040,44 1065,60 1085,60 L1200,60 Z"/>
+            <path class="xmas-snow-ridge-front" d="M0,60 L130,60 C210,60 280,34 405,38 C515,42 605,22 725,34 C840,46 925,28 1015,44 C1050,51 1068,60 1080,60 L1200,60 Z"/>
         </svg>
     `;
     return bank;
@@ -706,11 +706,11 @@ function startFrostWipeGame() {
     ctx.fillRect(0, 0, width, height);
 
     const edgeGrad = ctx.createRadialGradient(
-        width * 0.5, height * 0.5, Math.min(width, height) * 0.25,
-        width * 0.5, height * 0.5, Math.max(width, height) * 0.72
+        width * 0.5, height * 0.5, Math.min(width, height) * 0.3,
+        width * 0.5, height * 0.5, Math.max(width, height) * 0.78
     );
-    edgeGrad.addColorStop(0, 'rgba(240, 248, 255, 0.02)');
-    edgeGrad.addColorStop(1, 'rgba(185, 218, 242, 0.34)');
+    edgeGrad.addColorStop(0, 'rgba(240, 248, 255, 0.0)');
+    edgeGrad.addColorStop(1, 'rgba(210, 234, 252, 0.12)');
     ctx.fillStyle = edgeGrad;
     ctx.fillRect(0, 0, width, height);
 

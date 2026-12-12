@@ -661,12 +661,26 @@ function createCompletionCrestSvg() {
     </svg>`;
 }
 
+function hasPlayedFrostGame() {
+    try {
+        return localStorage.getItem('christmasTreeGamePlayed') === '1';
+    } catch {
+        return false;
+    }
+}
+
 function startFrostWipeGame() {
     if (_activeFrostCleanup || isSystemOverlayBlocking()) return;
 
     const width = window.innerWidth;
     const height = window.innerHeight;
     if (!width || !height) return;
+
+    try {
+        localStorage.setItem('christmasTreeGamePlayed', '1');
+    } catch {
+        // Ignore storage restrictions
+    }
 
     // Mark active, pause screensaver timer, and hide any currently open non-critical popups
     window.isFrostGameActive = true;
@@ -962,7 +976,7 @@ function isCoachmarkBlocked() {
 }
 
 function showTreeCoachmark() {
-    if (document.getElementById('xmas-tree-coachmark') || isCoachmarkBlocked()) {
+    if (hasPlayedFrostGame() || document.getElementById('xmas-tree-coachmark') || isCoachmarkBlocked()) {
         window.isChristmasCoachmarkActive = false;
         document.body.classList.remove('xmas-coachmark-active');
         return;
@@ -1100,10 +1114,16 @@ function showTreeCoachmark() {
 }
 
 function scheduleTreeCoachmark() {
+    if (hasPlayedFrostGame()) return;
+
     let timer = null;
     let checkObserver = null;
 
     const trySchedule = () => {
+        if (hasPlayedFrostGame()) {
+            if (checkObserver) checkObserver.disconnect();
+            return;
+        }
         if (!isCoachmarkBlocked()) {
             if (checkObserver) checkObserver.disconnect();
             if (timer === null) {

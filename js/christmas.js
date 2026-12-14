@@ -7,7 +7,7 @@
  */
 
 const FLAKE_COUNT = 16;
-const SLIDESHOW_INTERVAL_MS = 10000;
+const SLIDESHOW_INTERVAL_MS = 30000;
 
 function svgToDataUri(svg) {
     return `url("data:image/svg+xml,${encodeURIComponent(svg.replace(/\s+/g, ' ').trim())}")`;

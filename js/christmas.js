@@ -360,7 +360,7 @@ function decorateAppChrome() {
         mainStage.appendChild(trim);
     }
 
-    // 2. Interactive snow-dusted pine & star trigger in open empty space at bottom of .nav-rail
+    // 2. Interactive snow-dusted pine & star trigger positioned cleanly above Away Mode button in .bottom-rail
     const navRail = document.querySelector('.nav-rail');
     if (navRail && !navRail.querySelector('.xmas-rail-footer')) {
         const footer = document.createElement('button');
@@ -372,7 +372,12 @@ function decorateAppChrome() {
             e.stopPropagation();
             startFrostWipeGame();
         });
-        navRail.appendChild(footer);
+        const bottomRail = navRail.querySelector('.bottom-rail');
+        if (bottomRail) {
+            bottomRail.insertBefore(footer, bottomRail.firstChild);
+        } else {
+            navRail.appendChild(footer);
+        }
     }
 
     // 3. Minimal corner snowflake accents tucked into outer corners of modals & featured cards

@@ -183,14 +183,14 @@ export function getAvatarUrl(m) {
 
     if (style === 'local') {
         const gender = (m.gender || 'Male').toLowerCase();
-        const age = parseInt(m.age) || 30;
+        const parsedAge = Number(m.age);
+        const age = (m.age !== '' && m.age !== null && m.age !== undefined && Number.isFinite(parsedAge)) ? parsedAge : 30;
         let category = 'middle';
         
-        if (age < 13) category = 'kid';
-        else if (age < 20) category = 'teen';
-        else if (age < 55) category = 'middle';
-        else if (age < 65) category = 'aged';
-        else category = 'elder';
+        if (age <= 14) category = 'kid';
+        else if (age <= 30) category = 'teen';
+        else if (age <= 55) category = 'middle';
+        else category = 'aged';
         
         return `assets/images/avatar/${gender}-${category}.png`;
     }

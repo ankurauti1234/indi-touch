@@ -173,7 +173,7 @@ export function getAvatarUrl(m) {
         
         if (age < 13) category = 'kid';
         else if (age < 20) category = 'teen';
-        else if (age < 45) category = 'middle';
+        else if (age < 55) category = 'middle';
         else if (age < 65) category = 'aged';
         else category = 'elder';
         

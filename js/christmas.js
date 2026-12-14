@@ -627,10 +627,10 @@ function initChristmasTheme() {
         }
     }
 
-    // 6. Pause background snowfall/Santa animations while #tv-off-overlay or #away-lock-overlay is visible
+    // 6. Pause background snowfall/Santa animations only when #tv-off-overlay or Away overlay is visible (and screensaver is not active)
     syncOverlayAnimationPause();
     const lockObserver = new MutationObserver(syncOverlayAnimationPause);
-    ['tv-off-overlay', 'away-lock-overlay'].forEach((id) => {
+    ['tv-off-overlay', 'away-lock-overlay', 'away-mode-overlay', 'screensaver'].forEach((id) => {
         const el = document.getElementById(id);
         if (el) lockObserver.observe(el, { attributes: true, attributeFilter: ['style', 'class'] });
     });
@@ -1127,11 +1127,21 @@ function showTreeCoachmark() {
 }
 
 function syncOverlayAnimationPause() {
+    const saver = document.getElementById('screensaver');
+    if (saver && saver.classList.contains('active')) {
+        document.body.classList.remove('xmas-lock-paused');
+        return;
+    }
+
     const tvOff = document.getElementById('tv-off-overlay');
     const awayLock = document.getElementById('away-lock-overlay');
+    const awayModal = document.getElementById('away-mode-overlay');
+
     const isTvOffVisible = !!(tvOff && tvOff.style.display !== 'none' && getComputedStyle(tvOff).display !== 'none');
-    const isAwayVisible = !!(awayLock && awayLock.style.display !== 'none' && getComputedStyle(awayLock).display !== 'none');
-    document.body.classList.toggle('xmas-lock-paused', isTvOffVisible || isAwayVisible);
+    const isAwayLockVisible = !!(awayLock && awayLock.style.display !== 'none' && getComputedStyle(awayLock).display !== 'none');
+    const isAwayModalActive = !!(awayModal && awayModal.classList.contains('active'));
+
+    document.body.classList.toggle('xmas-lock-paused', isTvOffVisible || isAwayLockVisible || isAwayModalActive);
 }
 
 function scheduleTreeCoachmark() {

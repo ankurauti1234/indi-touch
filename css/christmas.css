@@ -1347,7 +1347,7 @@ body.light-mode #away-lock-overlay {
     opacity: 1;
 }
 
-body.xmas-lock-paused .xmas-global-snow-layer .xmas-flake,
-body.xmas-lock-paused .xmas-santa-sleigh {
+body.xmas-lock-paused:not(.screensaver-active) .xmas-global-snow-layer .xmas-flake,
+body.xmas-lock-paused:not(.screensaver-active) .xmas-santa-sleigh {
     animation-play-state: paused !important;
 }

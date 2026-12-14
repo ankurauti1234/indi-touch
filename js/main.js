@@ -520,8 +520,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         const tvOverlay = document.getElementById('tv-off-overlay');
         const isOverlayVisible = tvOverlay && tvOverlay.style.display !== 'none';
 
-        // Abort if TV is off, onboarding incomplete, overlay visible, Away Mode active, or calibrating
-        if (!tvState.on || !config.onboardingCompleted || isOverlayVisible || isAwayModeActive || isCalibratingOrOnboarding()) {
+        // Abort if TV is off, onboarding incomplete, overlay visible, Away Mode active, calibrating, or Christmas frost/coachmark active
+        if (!tvState.on || !config.onboardingCompleted || isOverlayVisible || isAwayModeActive || isCalibratingOrOnboarding() || window.isFrostGameActive || window.isChristmasCoachmarkActive) {
             popover.classList.remove('active');
             timers.clearTimeout(activeMemberReminderDismissTimer);
             timers.clearTimeout(activeMemberReminderRepeatTimer);
@@ -562,6 +562,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         }, 10 * 1000);
     }
 
+    window.checkActiveMemberReminder = showActiveMemberReminder;
+
     // Check the current TV/member state regularly.
     timers.setInterval(() => {
         const tvOverlay = document.getElementById('tv-off-overlay');
@@ -569,8 +571,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         const popover = document.getElementById('critical-popover');
         const activeCount = memberData.filter(m => m.active).length;
 
-        // 1. If TV is off, onboarding incomplete, overlay visible, Away Mode active, calibrating, or someone active: clear immediately
-        if (!tvState.on || !config.onboardingCompleted || isOverlayVisible || activeCount > 0 || isAwayModeActive || isCalibratingOrOnboarding()) {
+        // 1. If TV is off, onboarding incomplete, overlay visible, Away Mode active, calibrating, Christmas overlay active, or someone active: clear immediately
+        if (!tvState.on || !config.onboardingCompleted || isOverlayVisible || activeCount > 0 || isAwayModeActive || isCalibratingOrOnboarding() || window.isFrostGameActive || window.isChristmasCoachmarkActive) {
             if (popover) {
                 popover.classList.remove('active');
             }

@@ -1,0 +1,1331 @@
+/* ==========================================================================
+   Unified App-Wide Christmas Theme
+   - Dark Theme: Midnight Pine (#091410-#0E1D18), Spruce Slate (#142620),
+     Champagne Gold (#D4AF37/#E5C158), Velvet Cranberry (#9E2A2B/#B53338)
+   - Light Theme: Frosted Ivory (#F8F6F1), Snow White (#FFFFFF),
+     Forest Pine (#1B4332), Holly Berry (#9B2226), Antique Gold (#B68D40)
+   ========================================================================== */
+
+/* ── 1. APP-WIDE HOLIDAY DESIGN TOKENS ────────────────────────────────────── */
+:root {
+    --bg-app: #091410;
+    --bg-surface: #0C1A15;
+    --bg-surface-container-low: #10201A;
+    --bg-surface-container: #142620;
+    --bg-surface-container-high: #1A3129;
+    --bg-card: #142620;
+    --bg-card-hover: #1A3129;
+
+    --text-main: #F7F3E9;
+    --text-sub: #B7C8C0;
+
+    --primary: #E5C158;
+    --on-primary: #181205;
+    --primary-container: #9E2A2B;
+    --on-primary-container: #FFF6EA;
+
+    --secondary-container: #1C362D;
+    --on-secondary-container: #F7F3E9;
+
+    --surface-variant: #213D33;
+    --on-surface-variant: #C8D6CF;
+    --outline: #8FA69C;
+    --outline-variant: rgba(212, 175, 55, 0.22);
+    --error: #E57373;
+    --on-error: #FFFFFF;
+
+    --green-shadow: 0 4px 16px rgba(212, 175, 55, 0.22);
+    --green-border: #D4AF37;
+
+    --xmas-gold: #D4AF37;
+    --xmas-gold-soft: #E5C158;
+    --xmas-gold-border: rgba(212, 175, 55, 0.18);
+    --xmas-gold-border-strong: rgba(229, 193, 88, 0.65);
+    --xmas-crimson: #9E2A2B;
+    --xmas-crimson-bright: #B53338;
+    --xmas-flake-rgb: 255, 250, 240;
+}
+
+body.light-mode {
+    --bg-app: #F6EFE2;
+    --bg-surface: #EFE5D3;
+    --bg-surface-container-low: #FAF4E8;
+    --bg-surface-container: #FFFDF8;
+    --bg-surface-container-high: #F2E8D5;
+    --bg-card: #FFFDF8;
+    --bg-card-hover: #F2E8D5;
+
+    --text-main: #182920;
+    --text-sub: #47584E;
+
+    --primary: #1B4332;
+    --on-primary: #FFFDF8;
+    --primary-container: #9E2A2B;
+    --on-primary-container: #FFFDF8;
+
+    --secondary-container: #E8DEC9;
+    --on-secondary-container: #1B4332;
+
+    --surface-variant: #E5DAC2;
+    --on-surface-variant: #32463B;
+    --outline: #7D6E52;
+    --outline-variant: rgba(182, 141, 64, 0.34);
+    --error: #9E2A2B;
+    --on-error: #FFFDF8;
+
+    --green-shadow: 0 4px 16px rgba(182, 141, 64, 0.24);
+    --green-border: #B68D40;
+
+    --xmas-gold: #B68D40;
+    --xmas-gold-soft: #C9A45A;
+    --xmas-gold-border: rgba(182, 141, 64, 0.32);
+    --xmas-gold-border-strong: rgba(182, 141, 64, 0.78);
+    --xmas-crimson: #9E2A2B;
+    --xmas-crimson-bright: #B53338;
+    --xmas-flake-rgb: 154, 146, 130;
+}
+
+body {
+    background-color: var(--bg-app);
+}
+
+
+/* ── 2. UNIFIED GLOBAL GPU-ACCELERATED SNOWFALL LAYER ─────────────────────── */
+@keyframes xmasSnowFall {
+    0% {
+        transform: translate3d(0, -16px, 0);
+    }
+    100% {
+        transform: translate3d(var(--dx, 14px), 106vh, 0);
+    }
+}
+
+.xmas-global-snow-layer {
+    position: fixed !important;
+    inset: 0;
+    overflow: hidden;
+    contain: layout style;
+    pointer-events: none !important;
+    user-select: none;
+    z-index: 2147483647 !important;
+}
+
+.xmas-global-snow-layer .xmas-flake {
+    position: absolute;
+    top: -12px;
+    left: var(--x, 50%);
+    width: var(--s, 6px);
+    height: var(--s, 6px);
+    border-radius: 50%;
+    background: rgba(var(--xmas-flake-rgb), var(--o, 0.55));
+    pointer-events: none;
+    animation: xmasSnowFall var(--dur, 12s) linear var(--delay, 0s) infinite;
+}
+
+/* Keep snowflakes bright ivory over dark screensaver photos even in Light Mode */
+body.light-mode.xmas-saver-photo .xmas-global-snow-layer .xmas-flake,
+body.light-mode.screensaver-active #screensaver.has-wallpaper ~ .xmas-global-snow-layer .xmas-flake {
+    background: rgba(255, 250, 240, var(--o, 0.6));
+}
+
+.reduce-animations .xmas-global-snow-layer {
+    display: none !important;
+}
+
+/* ── 2b. FLYING SANTA & SLEIGH (PURE CSS GPU-ACCELERATED FLY-BY) ──────────── */
+@keyframes xmasSantaFly {
+    0% {
+        transform: translate3d(-400px, 28px, 0) rotate(-3deg);
+        opacity: 0;
+    }
+    4% {
+        opacity: 0.88;
+    }
+    34% {
+        opacity: 0.88;
+    }
+    40% {
+        transform: translate3d(calc(100vw + 400px), -26px, 0) rotate(-6deg);
+        opacity: 0;
+    }
+    100% {
+        transform: translate3d(calc(100vw + 400px), -26px, 0) rotate(-6deg);
+        opacity: 0;
+    }
+}
+
+.xmas-santa-sleigh {
+    position: absolute;
+    top: 9%;
+    left: 0;
+    width: 340px;
+    height: 64px;
+    pointer-events: none !important;
+    user-select: none;
+    animation: xmasSantaFly 26s linear 2s infinite;
+}
+
+
+/* ── 3. UNIFIED ORGANIC LAYERED BOTTOM SNOWDRIFT (INSIDE ROOT OVERLAY) ─────── */
+.xmas-global-snow-layer .xmas-snow-bank {
+    position: fixed !important;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 30px;
+    contain: layout paint;
+    pointer-events: none !important;
+    user-select: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.xmas-snow-bank svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.xmas-snow-ridge-back {
+    fill: rgba(226, 238, 240, 0.22);
+}
+
+.xmas-snow-ridge-front {
+    fill: rgba(246, 251, 253, 0.48);
+    stroke: rgba(255, 255, 255, 0.4);
+    stroke-width: 1.25px;
+    vector-effect: non-scaling-stroke;
+}
+
+body.light-mode .xmas-snow-ridge-back {
+    fill: rgba(226, 214, 192, 0.72);
+}
+
+body.light-mode .xmas-snow-ridge-front {
+    fill: rgba(255, 253, 248, 0.96);
+    stroke: rgba(255, 255, 255, 0.98);
+}
+
+body.light-mode.xmas-saver-photo .xmas-snow-ridge-back,
+body.light-mode.screensaver-active .xmas-snow-ridge-back {
+    fill: rgba(226, 238, 240, 0.24);
+}
+
+body.light-mode.xmas-saver-photo .xmas-snow-ridge-front,
+body.light-mode.screensaver-active .xmas-snow-ridge-front {
+    fill: rgba(246, 251, 253, 0.52);
+    stroke: rgba(255, 255, 255, 0.42);
+}
+
+
+/* ── 4. APP-WIDE SHELL, NAV RAIL, CARDS, MODALS & CONTROLS ────────────────── */
+#app-frame,
+.main-stage {
+    background:
+        radial-gradient(circle at 14% 12%, rgba(158, 42, 43, 0.1) 0%, transparent 45%),
+        radial-gradient(circle at 86% 88%, rgba(25, 49, 41, 0.45) 0%, transparent 52%),
+        linear-gradient(165deg, #091410 0%, #0E1D18 100%);
+}
+
+body.light-mode #app-frame,
+body.light-mode .main-stage {
+    background:
+        radial-gradient(circle at 14% 12%, rgba(158, 42, 43, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 86% 88%, rgba(27, 67, 50, 0.08) 0%, transparent 52%),
+        linear-gradient(165deg, #FAF4E8 0%, #EFE4D0 100%);
+}
+
+.nav-rail {
+    position: relative;
+    background-color: var(--bg-surface);
+    border-right: 1px solid var(--xmas-gold-border);
+}
+
+.nav-btn.active {
+    color: var(--xmas-gold-soft);
+}
+
+.nav-btn.active::before {
+    background: rgba(212, 175, 55, 0.16);
+    border: 1px solid rgba(212, 175, 55, 0.42);
+}
+
+body.light-mode .nav-btn.active {
+    color: #1B4332;
+}
+
+body.light-mode .nav-btn.active::before {
+    background: #F2E8D5;
+    border: 1px solid rgba(182, 141, 64, 0.55);
+}
+
+.nav-btn.guest-btn.active {
+    color: #FFF8EB;
+}
+
+.nav-btn.guest-btn.active::before {
+    background-color: var(--xmas-crimson);
+    border: 1px solid rgba(229, 193, 88, 0.45);
+}
+
+.badge {
+    background-color: var(--xmas-crimson-bright);
+    color: #FFF8EB;
+}
+
+.wp-qr-card,
+.survey-card {
+    position: relative;
+    overflow: hidden;
+}
+.list-item,
+.info-card,
+.wp-preview-card,
+.wp-qr-card,
+.survey-card {
+    background: var(--bg-card);
+    border: 1px solid var(--xmas-gold-border);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+}
+
+body.light-mode .list-item,
+body.light-mode .info-card,
+body.light-mode .wp-preview-card,
+body.light-mode .wp-qr-card,
+body.light-mode .survey-card {
+    background: #FFFDF8;
+    border: 1px solid rgba(182, 141, 64, 0.32);
+    box-shadow: 0 5px 16px rgba(92, 68, 32, 0.08);
+}
+
+body.light-mode .page-title {
+    color: #1B4332;
+}
+
+.modal-card,
+.conn-card,
+.critical-card {
+    position: relative;
+    overflow: hidden;
+    background: var(--bg-surface-container);
+    border: 1px solid var(--xmas-gold-border);
+    border-top: 2px solid var(--xmas-gold-border-strong);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.45);
+}
+
+body.light-mode .modal-card,
+body.light-mode .conn-card,
+body.light-mode .critical-card {
+    background: #FFFDF8;
+    border: 1px solid rgba(182, 141, 64, 0.35);
+    border-top: 2px solid #B68D40;
+    box-shadow: 0 10px 20px rgba(68, 48, 22, 0.14);
+}
+
+/* Disable heavy backdrop-filter blur passes on Raspberry Pi WebViews */
+#critical-popover,
+.hub-notif-card,
+#modal-overlay,
+.wp-badge {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+#critical-popover,
+#modal-overlay {
+    background: rgba(9, 20, 16, 0.86);
+}
+
+.back-btn {
+    background: var(--bg-card);
+    border: 1px solid var(--xmas-gold-border);
+    color: var(--text-main);
+}
+
+.icon-box {
+    background: var(--secondary-container);
+    color: var(--xmas-gold-soft);
+    border: 1px solid var(--xmas-gold-border);
+}
+
+body.light-mode .icon-box {
+    background: #E8F0EB;
+    color: #1B4332;
+    border-color: rgba(27, 67, 50, 0.2);
+}
+
+/* Switches, Chips, Action Buttons & Form Inputs */
+.switch {
+    background: #243A32;
+    border: 1px solid var(--xmas-gold-border);
+}
+
+body.light-mode .switch {
+    background: #DDD3C0;
+    border-color: rgba(182, 141, 64, 0.35);
+}
+
+.switch.on {
+    background: var(--primary);
+    border-color: transparent;
+}
+
+body.light-mode .switch.on {
+    background: #1B4332;
+}
+
+body.light-mode .switch.on::after {
+    background: #FFFDF8;
+}
+
+.chip {
+    border-color: var(--outline-variant);
+    color: var(--text-main);
+}
+
+.chip.selected {
+    background: var(--xmas-crimson);
+    color: #FFF8EB;
+    border-color: var(--xmas-gold-soft);
+}
+
+body.light-mode .chip.selected {
+    background: #9E2A2B;
+    color: #FFFDF8;
+    border-color: #B68D40;
+}
+
+.action-btn,
+.modal-btn.primary,
+.conn-btn-primary,
+.critical-btn {
+    background: linear-gradient(145deg, var(--xmas-crimson-bright), var(--xmas-crimson));
+    color: #FFF8EB;
+    border: 1px solid rgba(229, 193, 88, 0.4);
+}
+
+body.light-mode .action-btn,
+body.light-mode .modal-btn.primary,
+body.light-mode .conn-btn-primary,
+body.light-mode .critical-btn {
+    background: linear-gradient(145deg, #B53338, #9E2A2B);
+    color: #FFFDF8;
+    border: 1px solid rgba(182, 141, 64, 0.55);
+}
+
+body.light-mode .input-box {
+    background: #F2E8D5;
+    color: #182920;
+}
+
+body.light-mode .input-box:focus,
+body.light-mode .input-box:focus-visible,
+body.light-mode .input-box.remoteFocused {
+    background: #FFFDF8 !important;
+    border-bottom-color: #1B4332 !important;
+    color: #182920 !important;
+}
+
+.input-box {
+    border-bottom-color: var(--outline-variant);
+}
+
+.input-box:focus,
+.input-box:focus-visible,
+.input-box.remoteFocused {
+    border-bottom-color: var(--primary) !important;
+}
+
+#toast {
+    background: var(--bg-surface-container-high);
+    color: var(--text-main);
+    border: 1px solid var(--xmas-gold-border-strong);
+}
+
+
+/* ── 5. MAIN PAGE (#view-home) MEMBER CARDS ──────────────────────────────── */
+#view-home .member-card {
+    contain: layout paint;
+    background-color: var(--bg-card);
+    border: 1px solid var(--xmas-gold-border);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+body.light-mode #view-home .member-card {
+    box-shadow: 0 4px 12px rgba(27, 67, 50, 0.08);
+}
+
+#view-home .member-card.inactive {
+    border: 1px solid rgba(212, 175, 55, 0.16);
+}
+
+body.light-mode #view-home .member-card.inactive {
+    border: 1px solid rgba(182, 141, 64, 0.24);
+}
+
+#view-home .member-card.local-avatar.inactive {
+    background: #142620 !important;
+}
+
+body.light-mode #view-home .member-card.local-avatar.inactive {
+    background: #E8DEC9 !important;
+}
+
+#view-home .member-card:not(.inactive) {
+    border: 2px solid var(--xmas-gold-border-strong);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+    background: linear-gradient(155deg, #193129 0%, #142620 100%);
+}
+
+body.light-mode #view-home .member-card:not(.inactive) {
+    background: linear-gradient(155deg, #FFFDF8 0%, #F2E8D5 100%);
+    box-shadow: 0 6px 14px rgba(27, 67, 50, 0.14);
+}
+
+#view-home .member-card:not(.inactive)::after {
+    content: '★';
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, var(--xmas-crimson-bright), var(--xmas-crimson));
+    border: 1.5px solid var(--xmas-gold-soft);
+    color: #FFF8EB;
+    font-size: 12px;
+    line-height: 21px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    pointer-events: none;
+    z-index: 3;
+}
+
+#view-home .member-card.local-avatar:not(.inactive) {
+    background: linear-gradient(155deg, #1C3A30 0%, #132820 100%) !important;
+    border: 2px solid var(--xmas-gold-border-strong) !important;
+}
+
+body.light-mode #view-home .member-card.local-avatar:not(.inactive) {
+    background: linear-gradient(155deg, #1B4332 0%, #143326 100%) !important;
+    border: 2px solid var(--xmas-gold-border-strong) !important;
+}
+
+#view-home .member-card .member-overlay {
+    background: linear-gradient(to top, rgba(9, 20, 16, 0.92) 0%, rgba(9, 20, 16, 0.48) 62%, transparent 100%);
+}
+
+#view-home .member-card:not(.inactive) .m-name {
+    color: #FFF8E7;
+}
+
+#view-home .member-card.focused {
+    outline: 3px solid #FFF4D2;
+    box-shadow: 0 0 0 6px rgba(212, 175, 55, 0.38), 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+
+body.light-mode #view-home .member-card.focused {
+    outline: 3px solid #1B4332;
+    box-shadow: 0 0 0 6px rgba(182, 141, 64, 0.38), 0 10px 26px rgba(27, 67, 50, 0.16);
+}
+
+
+/* ── 6. SCREENSAVER (#screensaver) & WALLPAPER SLIDESHOW ──────────────────── */
+#screensaver:not(.has-wallpaper) {
+    background:
+        radial-gradient(circle at 50% 34%, rgba(212, 175, 55, 0.13) 0%, transparent 52%),
+        radial-gradient(circle at 18% 18%, rgba(158, 42, 43, 0.15) 0%, transparent 45%),
+        radial-gradient(circle at 82% 82%, rgba(25, 49, 41, 0.55) 0%, transparent 52%),
+        linear-gradient(170deg, #091410 0%, #0E1D18 100%) !important;
+}
+
+body.light-mode #screensaver:not(.has-wallpaper):not(.xmas-has-slideshow) {
+    background:
+        radial-gradient(circle at 50% 34%, rgba(182, 141, 64, 0.16) 0%, transparent 52%),
+        radial-gradient(circle at 18% 18%, rgba(158, 42, 43, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 82% 82%, rgba(27, 67, 50, 0.09) 0%, transparent 52%),
+        linear-gradient(170deg, #FAF4E8 0%, #EFE4D0 100%) !important;
+    color: var(--text-main);
+}
+
+#screensaver.has-wallpaper::before {
+    background: rgba(9, 20, 16, 0.52);
+}
+
+#screensaver .xmas-saver-top-header {
+    position: absolute !important;
+    top: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    pointer-events: none !important;
+    user-select: none;
+    z-index: 3;
+    white-space: nowrap;
+}
+
+#screensaver .saver-clock {
+    padding-top: 94px;
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+#screensaver.center-clock .saver-clock {
+    padding-top: 68px;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+#screensaver .xmas-saver-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 18px;
+    margin: 0 0 6px;
+    border-radius: 999px;
+    background: rgba(158, 42, 43, 0.45);
+    border: 1px solid rgba(229, 193, 88, 0.45);
+}
+
+#screensaver .xmas-saver-greeting {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: #FFF7E4;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.78);
+}
+
+#screensaver .xmas-north-star {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    pointer-events: none;
+}
+
+body.light-mode #screensaver:not(.has-wallpaper):not(.xmas-has-slideshow) .xmas-saver-badge {
+    background: #9E2A2B;
+    border: 1px solid #B68D40;
+    box-shadow: 0 4px 12px rgba(158, 42, 43, 0.18);
+}
+
+body.light-mode #screensaver:not(.has-wallpaper):not(.xmas-has-slideshow) .xmas-saver-greeting {
+    color: #FFFDF8;
+    text-shadow: none;
+}
+
+#screensaver #clock-time {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 244px !important;
+    line-height: 0.85;
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -2px;
+    color: #FFFDF7;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
+}
+
+#screensaver #clock-time.massive {
+    font-size: 304px !important;
+    line-height: 0.85;
+}
+
+#screensaver #clock-time .clock-secs,
+#screensaver #clock-time #clock-time-secs {
+    color: #E5C158;
+}
+
+body.light-mode #screensaver:not(.has-wallpaper):not(.xmas-has-slideshow) #clock-time {
+    color: #1B4332;
+    text-shadow: 0 2px 6px rgba(27, 67, 50, 0.2);
+}
+
+#screensaver .saver-info-row {
+    width: fit-content;
+    max-width: 92%;
+    margin: 10px auto 0;
+    background: rgba(20, 38, 32, 0.78);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 40px;
+    padding: 10px 28px;
+    gap: 20px;
+    opacity: 0.96;
+}
+
+#screensaver.center-clock .saver-info-row {
+    width: fit-content;
+    margin: 12px auto 0;
+    padding: 12px 32px;
+    gap: 22px;
+}
+
+body.light-mode #screensaver:not(.has-wallpaper):not(.xmas-has-slideshow) .saver-info-row {
+    background: rgba(255, 253, 248, 0.92);
+    border: 1px solid rgba(182, 141, 64, 0.42);
+    box-shadow: 0 8px 24px rgba(68, 48, 22, 0.09);
+}
+
+#screensaver #clock-date {
+    color: #FFFDF7;
+}
+
+#screensaver .weather-temp,
+#screensaver #saver-weather .material-symbols-rounded {
+    color: #E5C158;
+}
+
+body.light-mode #screensaver:not(.has-wallpaper):not(.xmas-has-slideshow) #clock-date {
+    color: #1B4332;
+}
+
+body.light-mode #screensaver:not(.has-wallpaper):not(.xmas-has-slideshow) .weather-temp,
+body.light-mode #screensaver:not(.has-wallpaper):not(.xmas-has-slideshow) #saver-weather .material-symbols-rounded {
+    color: #9E2A2B;
+}
+
+#screensaver .saver-dot {
+    background: #E5C158;
+    opacity: 0.75;
+}
+
+#screensaver .saver-tv-tag {
+    background: rgba(30, 86, 62, 0.58);
+    color: #D8F3DC;
+    border: 1px solid rgba(229, 193, 88, 0.3);
+}
+
+#screensaver .saver-tv-tag.offline {
+    background: rgba(158, 42, 43, 0.42);
+    color: #F5D0D0;
+    border: 1px solid rgba(254, 202, 202, 0.22);
+}
+
+body.light-mode #screensaver:not(.has-wallpaper):not(.xmas-has-slideshow) .saver-tv-tag {
+    background: #1B4332;
+    color: #FFFFFF;
+    border: 1px solid rgba(182, 141, 64, 0.45);
+}
+
+body.light-mode #screensaver:not(.has-wallpaper):not(.xmas-has-slideshow) .saver-tv-tag.offline {
+    background: rgba(155, 34, 38, 0.12);
+    color: #9B2226;
+    border: 1px solid rgba(155, 34, 38, 0.28);
+}
+
+#screensaver .saver-members-title {
+    display: none !important;
+}
+
+#screensaver .saver-member-avatar {
+    border: 4px solid rgba(229, 193, 88, 0.65);
+    background: rgba(20, 38, 32, 0.55);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+}
+
+body.light-mode #screensaver:not(.has-wallpaper):not(.xmas-has-slideshow) .saver-member-avatar {
+    border: 4px solid #B68D40;
+    background: #FFFFFF;
+    box-shadow: 0 8px 22px rgba(27, 67, 50, 0.12);
+}
+
+#screensaver .saver-member-name {
+    color: #FFFDF7;
+}
+
+body.light-mode #screensaver:not(.has-wallpaper):not(.xmas-has-slideshow) .saver-member-name {
+    color: #1B4332;
+}
+
+/* Vibrant Full-Brightness Wallpaper Slideshow */
+#screensaver .xmas-wallpaper-slideshow {
+    position: absolute !important;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0 !important;
+    overflow: hidden;
+    pointer-events: none !important;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+#screensaver.xmas-has-slideshow .xmas-wallpaper-slideshow {
+    opacity: 1;
+}
+
+#screensaver .xmas-wp-slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+    pointer-events: none;
+}
+
+#screensaver .xmas-wp-slide.is-visible {
+    opacity: 1;
+}
+
+#screensaver.xmas-has-slideshow::before {
+    display: none !important;
+}
+
+#screensaver .xmas-wallpaper-scrim {
+    display: none;
+}
+
+#screensaver .saver-clock,
+#screensaver .saver-active-area {
+    position: relative;
+    z-index: 3;
+}
+
+#screensaver.xmas-has-slideshow .saver-clock::before {
+    content: '';
+    position: absolute;
+    inset: -24px -48px;
+    background: radial-gradient(
+        ellipse at center,
+        rgba(0, 0, 0, 0.32) 0%,
+        rgba(0, 0, 0, 0.12) 54%,
+        transparent 76%
+    );
+    z-index: -1;
+    pointer-events: none;
+}
+
+#screensaver.xmas-has-slideshow #clock-time {
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.78);
+}
+
+#screensaver.xmas-has-slideshow .xmas-saver-badge {
+    background: rgba(139, 30, 36, 0.78);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+}
+
+#screensaver.xmas-has-slideshow .saver-info-row {
+    background: rgba(14, 34, 26, 0.82);
+}
+
+#screensaver.xmas-has-slideshow .saver-member-name {
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85), 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+
+
+/* ── 7. DETAILED CHRISTMAS SVGS, DIVIDERS & FESTIVE TYPOGRAPHY ──────────── */
+.page-header {
+    position: relative;
+}
+
+.page-header .page-title {
+    color: #E5C158;
+    letter-spacing: 0.02em;
+    font-weight: 500;
+}
+
+body.light-mode .page-header .page-title {
+    color: #9E2A2B;
+}
+
+.xmas-stage-top-trim {
+    position: absolute !important;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 18px;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    pointer-events: none !important;
+    user-select: none;
+    z-index: 11;
+}
+
+.xmas-rail-footer {
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 6px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    pointer-events: auto !important;
+    user-select: none;
+    opacity: 0.84;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.xmas-rail-footer:active {
+    transform: translateX(-50%) scale(0.92);
+    opacity: 1;
+}
+
+.xmas-card-corner-tr {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    color: var(--xmas-gold-soft);
+    opacity: 0.34;
+    pointer-events: none !important;
+    user-select: none;
+    z-index: 2;
+}
+
+body.light-mode .xmas-card-corner-tr {
+    color: var(--xmas-gold);
+}
+
+.xmas-star-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    margin: 6px 0 14px;
+    color: var(--xmas-gold-soft);
+    font-size: 11px;
+    line-height: 1;
+    pointer-events: none !important;
+    user-select: none;
+}
+
+.xmas-star-divider::before,
+.xmas-star-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.55), transparent);
+}
+
+.xmas-star-divider--rail {
+    margin: 10px 0 6px;
+    padding: 0 12px;
+    gap: 4px;
+}
+
+body.light-mode .xmas-star-divider {
+    color: var(--xmas-gold);
+}
+
+.badge,
+.status-pill,
+#screensaver .saver-tv-tag {
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+#screensaver .xmas-saver-top-garland {
+    position: absolute !important;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 96px;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    pointer-events: none !important;
+    user-select: none;
+    z-index: 3;
+}
+
+#screensaver .xmas-saver-badge .xmas-badge-holly {
+    display: inline-flex;
+    align-items: center;
+    pointer-events: none;
+}
+
+
+/* ── 9. STATE-DRIVEN CHRISTMAS STRING LIGHTS ON MEMBER CARDS ─────────────── */
+#view-home .xmas-card-lights {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 28px;
+    contain: layout paint;
+    pointer-events: none !important;
+    user-select: none;
+    z-index: 2;
+    overflow: hidden;
+}
+
+#view-home .xmas-card-lights svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+#view-home .xmas-lights-wire {
+    stroke: #1B3B2B;
+    opacity: 0.9;
+}
+
+body.light-mode #view-home .xmas-lights-wire {
+    stroke: #2B4538;
+    opacity: 0.78;
+}
+
+#view-home .xmas-bulb-cap {
+    fill: #2B4036;
+}
+
+/* Deactivated / Unlit State: dim glass bulbs, no glow */
+#view-home .member-card.inactive .xmas-bulb {
+    fill: rgba(168, 178, 174, 0.36);
+    stroke: rgba(255, 255, 255, 0.24);
+    stroke-width: 0.6;
+}
+
+body.light-mode #view-home .member-card.inactive .xmas-bulb {
+    fill: rgba(120, 128, 124, 0.32);
+    stroke: rgba(27, 67, 50, 0.22);
+}
+
+#view-home .member-card.inactive .xmas-bulb-halo {
+    opacity: 0;
+}
+
+/* Activated / Lit State: warm festive bulbs + lightweight soft halo */
+#view-home .member-card:not(.inactive) .xmas-bulb--gold {
+    fill: #FFD966;
+}
+
+#view-home .member-card:not(.inactive) .xmas-bulb--red {
+    fill: #FF525A;
+}
+
+#view-home .member-card:not(.inactive) .xmas-bulb--green {
+    fill: #34D399;
+}
+
+#view-home .member-card:not(.inactive) .xmas-bulb--warm {
+    fill: #FFF7D6;
+}
+
+#view-home .member-card:not(.inactive) .xmas-bulb-halo {
+    opacity: 0.32;
+}
+
+#view-home .member-card:not(.inactive) .xmas-bulb-halo.xmas-bulb--gold {
+    fill: #FFD966;
+}
+
+#view-home .member-card:not(.inactive) .xmas-bulb-halo.xmas-bulb--red {
+    fill: #FF525A;
+}
+
+#view-home .member-card:not(.inactive) .xmas-bulb-halo.xmas-bulb--green {
+    fill: #34D399;
+}
+
+#view-home .member-card:not(.inactive) .xmas-bulb-halo.xmas-bulb--warm {
+    fill: #FFF7D6;
+}
+
+
+/* Compact 2x2 / 3x3 Grid Adaptations (4+ Members) */
+#view-home #grid-container.xmas-grid-compact .xmas-card-lights {
+    height: 20px;
+}
+
+#view-home #grid-container.xmas-grid-compact .member-card:not(.inactive)::after {
+    top: 8px;
+    right: 8px;
+    width: 20px;
+    height: 20px;
+    font-size: 10px;
+    line-height: 17px;
+}
+
+/* Santa Hat on Active Member Bubbles (Screensaver only) */
+#screensaver .saver-member-item {
+    overflow: visible;
+}
+
+#screensaver .xmas-saver-avatar-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+}
+
+#screensaver .xmas-saver-santa-hat {
+    position: absolute;
+    top: -11px;
+    left: 57%;
+    right: auto;
+    width: 68px;
+    height: auto;
+    aspect-ratio: 120 / 82;
+    transform: translateX(-50%) rotate(12deg);
+    pointer-events: none !important;
+    user-select: none;
+    z-index: 4;
+}
+
+#screensaver.compact-view .xmas-saver-santa-hat {
+    top: -9px;
+    left: 57%;
+    right: auto;
+    width: 58px;
+}
+
+#screensaver .xmas-saver-santa-hat svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+
+/* ── 11. FROST & FOG WIPE MINI-GAME (ZERO BLUR, 60FPS CANVAS OVERLAY) ────── */
+#xmas-frost-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2500;
+    touch-action: none;
+    user-select: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+#xmas-frost-overlay.is-visible {
+    opacity: 1;
+}
+
+#xmas-frost-overlay.is-melting {
+    pointer-events: none !important;
+}
+
+#xmas-frost-overlay.is-melting .xmas-frost-canvas,
+#xmas-frost-overlay.is-melting .xmas-frost-hint,
+#xmas-frost-overlay.is-melting .xmas-frost-close {
+    opacity: 0;
+    pointer-events: none !important;
+    transition: opacity 0.5s ease-out;
+}
+
+#xmas-frost-overlay .xmas-frost-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    z-index: 2;
+    touch-action: none;
+}
+
+#xmas-frost-overlay .xmas-frost-hint,
+#xmas-frost-overlay .xmas-frost-close {
+    position: absolute;
+    z-index: 3;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    border-radius: 999px;
+}
+
+#xmas-frost-overlay .xmas-frost-hint {
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 7px 18px;
+    background: rgba(14, 34, 26, 0.84);
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    color: #E5C158;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+}
+
+#xmas-frost-overlay .xmas-frost-hint.is-hidden {
+    opacity: 0;
+}
+
+#xmas-frost-overlay .xmas-frost-close {
+    top: 16px;
+    right: 18px;
+    padding: 8px 16px;
+    background: #9E2A2B;
+    border: 1px solid #E5C158;
+    color: #FFF8EB;
+    cursor: pointer;
+}
+
+#xmas-frost-overlay .xmas-frost-close:active {
+    transform: scale(0.95);
+}
+
+@keyframes xmasCompletePopIn {
+    0% {
+        transform: translate(-50%, -50%) scale(0.75);
+        opacity: 0;
+    }
+    70% {
+        transform: translate(-50%, -50%) scale(1.03);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+}
+
+#xmas-frost-overlay .xmas-frost-complete {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(76vw, 760px);
+    transform: translate(-50%, -50%) scale(0.75);
+    z-index: 4;
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 6px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+#xmas-frost-overlay .xmas-frost-complete-crest {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#xmas-frost-overlay .xmas-frost-complete-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+}
+
+#xmas-frost-overlay .xmas-frost-complete-sparkle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFE680;
+    flex-shrink: 0;
+}
+
+#xmas-frost-overlay .xmas-frost-complete-title {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-weight: 700;
+    font-size: clamp(3.2rem, 7.5vw, 6rem);
+    line-height: 1.08;
+    letter-spacing: 0.03em;
+    color: #FFE680;
+    -webkit-text-stroke: 1.5px #5C1016;
+    text-shadow: 0 3px 0 #7A1219, 0 5px 12px rgba(9, 20, 16, 0.85), 0 0 18px rgba(212, 175, 55, 0.4);
+}
+
+#xmas-frost-overlay .xmas-frost-complete.is-shown {
+    animation: xmasCompletePopIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+#xmas-frost-overlay .xmas-frost-complete.is-fading {
+    animation: none;
+    transform: translate(-50%, -50%) scale(0.92);
+    opacity: 0;
+    transition: transform 0.4s ease-out, opacity 0.4s ease-out;
+}
+
+/* Suppress non-critical popups and toasts while Frost & Fog Wipe is active */
+body.frost-game-active #critical-popover,
+body.frost-game-active #still-watching-popover,
+body.frost-game-active #toast-container,
+body.xmas-coachmark-active #critical-popover,
+body.xmas-coachmark-active #still-watching-popover,
+body.xmas-coachmark-active #toast-container {
+    display: none !important;
+    pointer-events: none !important;
+}
+
+
+/* ── 12. SPOTLIGHT COACHMARK FOR CHRISTMAS TREE (PI 4B GPU-SAFE) ─────────── */
+#xmas-tree-coachmark {
+    position: fixed;
+    inset: 0;
+    z-index: 2400;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    user-select: none;
+}
+
+#xmas-tree-coachmark.is-visible {
+    opacity: 1;
+}
+
+#xmas-tree-coachmark.is-fading {
+    opacity: 0;
+    pointer-events: none !important;
+}
+
+#xmas-tree-coachmark .xmas-coach-backdrop {
+    position: fixed;
+    inset: 0;
+    background: transparent;
+    pointer-events: auto;
+}
+
+#xmas-tree-coachmark .xmas-coach-cutout {
+    position: fixed;
+    border-radius: 50%;
+    box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.78);
+    border: 2px solid #E5C158;
+    background: transparent;
+    cursor: pointer;
+    pointer-events: auto;
+    z-index: 2;
+}
+
+@keyframes xmasCoachPulse {
+    0% {
+        transform: scale(1);
+        opacity: 0.9;
+    }
+    100% {
+        transform: scale(1.28);
+        opacity: 0;
+    }
+}
+
+#xmas-tree-coachmark .xmas-coach-pulse {
+    position: fixed;
+    border-radius: 50%;
+    border: 2px solid #E5C158;
+    pointer-events: none;
+    z-index: 1;
+    animation: xmasCoachPulse 1.6s ease-out infinite;
+}
+
+#xmas-tree-coachmark .xmas-coach-callout {
+    position: fixed;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border-radius: 999px;
+    background: #142620;
+    border: 1.5px solid #E5C158;
+    color: #FFF8EB;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 3;
+}

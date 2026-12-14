@@ -1332,101 +1332,15 @@ body.xmas-coachmark-active #toast-container {
 }
 
 
-/* ── 13. FESTIVE TV-OFF / AWAY LOCK OVERLAY (#tv-off-overlay, ZERO BLUR) ── */
-#tv-off-overlay.grid-lock-overlay {
+/* ── 13. TV-OFF & AWAY OVERLAY BACKGROUND TINT (MINIMAL, ZERO BLUR) ───────── */
+#tv-off-overlay.grid-lock-overlay,
+#away-lock-overlay {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
-    background:
-        radial-gradient(circle at 50% 28%, rgba(212, 175, 55, 0.14) 0%, transparent 50%),
-        radial-gradient(circle at 20% 82%, rgba(158, 42, 43, 0.14) 0%, transparent 48%),
-        linear-gradient(170deg, rgba(9, 20, 16, 0.96) 0%, rgba(13, 29, 24, 0.98) 100%);
+    background: rgba(11, 26, 20, 0.93);
 }
 
-#tv-off-overlay .lock-content {
-    position: relative;
-    background: rgba(20, 38, 32, 0.86);
-    border: 1px solid rgba(212, 175, 55, 0.34);
-    border-top: 2px solid rgba(229, 193, 88, 0.65);
-    border-radius: 28px;
-    padding: 32px 40px;
-}
-
-#tv-off-overlay .lock-content::before,
-#tv-off-overlay .lock-content::after {
-    content: '✦';
-    position: absolute;
-    top: 14px;
-    font-size: 12px;
-    color: #E5C158;
-    opacity: 0.6;
-    pointer-events: none;
-}
-
-#tv-off-overlay .lock-content::before {
-    left: 18px;
-}
-
-#tv-off-overlay .lock-content::after {
-    right: 18px;
-}
-
-#tv-off-overlay .lock-icon {
-    color: #E5C158;
-    opacity: 0.95;
-}
-
-#tv-off-overlay .lock-title {
-    font-family: Georgia, 'Times New Roman', serif;
-    color: #FFF8EB;
-    letter-spacing: 0.02em;
-}
-
-#tv-off-overlay .lock-msg {
-    color: #C8D6CF;
-}
-
-#tv-off-overlay .stage-lock-btn {
-    background: linear-gradient(145deg, #B53338, #9E2A2B);
-    color: #FFF8EB;
-    border: 1px solid rgba(229, 193, 88, 0.5);
-}
-
-#tv-off-overlay .stage-lock-btn:active {
-    background: #8B1E24;
-}
-
-body.light-mode #tv-off-overlay.grid-lock-overlay {
-    background:
-        radial-gradient(circle at 50% 28%, rgba(182, 141, 64, 0.14) 0%, transparent 50%),
-        radial-gradient(circle at 20% 82%, rgba(158, 42, 43, 0.07) 0%, transparent 48%),
-        linear-gradient(170deg, rgba(250, 244, 232, 0.96) 0%, rgba(239, 228, 208, 0.98) 100%);
-}
-
-body.light-mode #tv-off-overlay .lock-content {
-    background: #FFFDF8;
-    border: 1px solid rgba(182, 141, 64, 0.38);
-    border-top: 2px solid #B68D40;
-}
-
-body.light-mode #tv-off-overlay .lock-content::before,
-body.light-mode #tv-off-overlay .lock-content::after {
-    color: #B68D40;
-}
-
-body.light-mode #tv-off-overlay .lock-icon {
-    color: #1B4332;
-}
-
-body.light-mode #tv-off-overlay .lock-title {
-    color: #9E2A2B;
-}
-
-body.light-mode #tv-off-overlay .lock-msg {
-    color: #47584E;
-}
-
-body.light-mode #tv-off-overlay .stage-lock-btn {
-    background: linear-gradient(145deg, #1B4332, #143326);
-    color: #FFFDF8;
-    border: 1px solid rgba(182, 141, 64, 0.5);
+body.light-mode #tv-off-overlay.grid-lock-overlay,
+body.light-mode #away-lock-overlay {
+    background: rgba(246, 239, 226, 0.94);
 }

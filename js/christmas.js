@@ -627,7 +627,15 @@ function initChristmasTheme() {
         }
     }
 
-    // 6. Once-per-session spotlight coachmark for the bottom-left Christmas tree
+    // 6. Pause background snowfall/Santa animations while #tv-off-overlay or #away-lock-overlay is visible
+    syncOverlayAnimationPause();
+    const lockObserver = new MutationObserver(syncOverlayAnimationPause);
+    ['tv-off-overlay', 'away-lock-overlay'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) lockObserver.observe(el, { attributes: true, attributeFilter: ['style', 'class'] });
+    });
+
+    // 7. One-time spotlight coachmark for the bottom-left Christmas tree
     scheduleTreeCoachmark();
 }
 
@@ -1116,6 +1124,14 @@ function showTreeCoachmark() {
     backdrop.addEventListener('click', onBackdropClick);
     cutout.addEventListener('click', onTreeCutoutClick);
     autoTimer = setTimeout(() => destroy(false, true), 7000);
+}
+
+function syncOverlayAnimationPause() {
+    const tvOff = document.getElementById('tv-off-overlay');
+    const awayLock = document.getElementById('away-lock-overlay');
+    const isTvOffVisible = !!(tvOff && tvOff.style.display !== 'none' && getComputedStyle(tvOff).display !== 'none');
+    const isAwayVisible = !!(awayLock && awayLock.style.display !== 'none' && getComputedStyle(awayLock).display !== 'none');
+    document.body.classList.toggle('xmas-lock-paused', isTvOffVisible || isAwayVisible);
 }
 
 function scheduleTreeCoachmark() {

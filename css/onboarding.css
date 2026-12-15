@@ -832,7 +832,8 @@
 }
 
 /* Device List Wrapper: Strictly bounded so it terminates well above .wiz-footer */
-#step-5-wifi-view .net-list-wrapper {
+#step-5-wifi-view .net-list-wrapper,
+#step-5-ble-view .net-list-wrapper {
     flex: 1 1 auto;
     min-height: 0;
     max-height: calc(100vh - 410px) !important;
@@ -843,10 +844,13 @@
     padding-bottom: 8px;
 }
 
-#step-5-wifi-view .net-list {
+#step-5-wifi-view .net-list,
+#step-5-ble-view .net-list {
     display: flex;
     flex-direction: column;
     gap: 8px;
+    height: auto;
+    overflow: visible;
 }
 
 /* Compact TV List Item: Single-Line Parallel Row with Boosted Font */

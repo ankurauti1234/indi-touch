@@ -337,6 +337,7 @@ def ble_scan():
 
     return jsonify({"success": True, "devices": devices, "paired_mac": paired_mac})
 
+
 @onboarding_bp.route("/ble/pair", methods=["POST"])
 def ble_pair():
     """Saves chosen MAC to /var/lib/apm/meter_config.json and restarts the monitor process."""

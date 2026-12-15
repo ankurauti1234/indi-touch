@@ -466,42 +466,51 @@ export async function nextStep() {
     }
 
     if (currentStep === 5) {
-        if (!selectedPlugMac) return;
-        const btn = document.getElementById('btn-next-5');
-        if (btn) {
-            btn.disabled = true;
-            btn.classList.add('loading');
-            btn.innerText = 'Pairing...';
+        if (detectionMethod === 'wifi' || detectionMethod === 'skipped') {
+            animateStep(5, 7);
+            currentStep = 7;
+            handleStepLogic(currentStep);
+            return;
         }
-        try {
-            const res = await fetch('/api/onboarding/ble/pair', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ mac: selectedPlugMac })
-            });
-            const data = await res.json();
-            if (!res.ok || data.success === false) {
-                throw new Error(data.error || 'Pairing failed');
+
+        if (detectionMethod === 'ble') {
+            if (!selectedPlugMac) return;
+            const btn = document.getElementById('btn-next-5');
+            if (btn) {
+                btn.disabled = true;
+                btn.classList.add('loading');
+                btn.innerText = 'Pairing...';
             }
-            // Mark the selected row with the Paired badge after API confirmation
-            document.querySelectorAll('#onboard-ble-list .net-item.selected .net-signal').forEach(sig => {
-                if (!sig.querySelector('.onboard-wifi-badge')) {
-                    sig.insertAdjacentHTML('beforeend', '<span class="onboard-wifi-badge">Paired</span>');
+            try {
+                const res = await fetch('/api/onboarding/ble/pair', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ mac: selectedPlugMac })
+                });
+                const data = await res.json();
+                if (!res.ok || data.success === false) {
+                    throw new Error(data.error || 'Pairing failed');
                 }
-            });
-        } catch (err) {
-            console.error('BLE pair error:', err);
+                // Mark the selected row with the Paired badge after API confirmation
+                document.querySelectorAll('#onboard-ble-list .net-item.selected .net-signal').forEach(sig => {
+                    if (!sig.querySelector('.onboard-wifi-badge')) {
+                        sig.insertAdjacentHTML('beforeend', '<span class="onboard-wifi-badge">Paired</span>');
+                    }
+                });
+            } catch (err) {
+                console.error('BLE pair error:', err);
+                if (btn) {
+                    btn.disabled = false;
+                    btn.classList.remove('loading');
+                    btn.innerText = 'Pair & Continue';
+                }
+                return;
+            }
             if (btn) {
                 btn.disabled = false;
                 btn.classList.remove('loading');
                 btn.innerText = 'Pair & Continue';
             }
-            return;
-        }
-        if (btn) {
-            btn.disabled = false;
-            btn.classList.remove('loading');
-            btn.innerText = 'Pair & Continue';
         }
     }
 

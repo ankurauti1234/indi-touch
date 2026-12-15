@@ -288,7 +288,7 @@ def finalize():
 
 @onboarding_bp.route("/ble/scan", methods=["GET"])
 def ble_scan():
-    """Scans for nearby Smart Plugs matching target prefixes."""
+    """Scans for all nearby Bluetooth devices without prefix filtering."""
     paired_mac = None
     if os.path.exists(METER_CONFIG_FILE):
         try:
@@ -301,6 +301,7 @@ def ble_scan():
             pass
 
     devices = []
+    seen_macs = set()
     try:
         subprocess.run(["bluetoothctl", "--timeout", "3", "scan", "on"], capture_output=True, text=True)
         out = subprocess.run(["bluetoothctl", "devices"], capture_output=True, text=True).stdout
@@ -308,13 +309,21 @@ def ble_scan():
             parts = line.split(" ", 2)
             if len(parts) >= 3 and parts[0] == "Device":
                 mac = parts[1].upper().strip()
+                if mac in seen_macs:
+                    continue
+                seen_macs.add(mac)
                 name = parts[2].strip()
-                if any(p in name.upper() for p in TARGET_PREFIXES) or (paired_mac and mac == paired_mac):
-                    devices.append({
-                        "name": name,
-                        "mac": mac,
-                        "is_paired": bool(paired_mac and mac == paired_mac)
-                    })
+                is_named = name.replace("-", ":").upper() != mac
+                devices.append({
+                    "name": name if is_named else f"Bluetooth Device ({mac})",
+                    "mac": mac,
+                    "is_paired": bool(paired_mac and mac == paired_mac),
+                    "_is_named": is_named
+                })
+
+        devices.sort(key=lambda d: (not d["is_paired"], not d["_is_named"], d["name"].lower()))
+        for d in devices:
+            d.pop("_is_named", None)
     except Exception as e:
         print(f"[BLE-SCAN] Error: {e}")
 
@@ -327,7 +336,6 @@ def ble_scan():
         })
 
     return jsonify({"success": True, "devices": devices, "paired_mac": paired_mac})
-
 
 @onboarding_bp.route("/ble/pair", methods=["POST"])
 def ble_pair():

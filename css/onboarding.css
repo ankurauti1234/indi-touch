@@ -831,9 +831,8 @@
     color: var(--on-primary, #1c1b1f);
 }
 
-/* Device List Wrapper: Strictly bounded so it terminates well above .wiz-footer */
-#step-5-wifi-view .net-list-wrapper,
-#step-5-ble-view .net-list-wrapper {
+/* Device List Wrapper: Strictly bounded for Step 5A (which has the manual IP probe bar) */
+#step-5-wifi-view .net-list-wrapper {
     flex: 1 1 auto;
     min-height: 0;
     max-height: calc(100vh - 410px) !important;
@@ -844,13 +843,38 @@
     padding-bottom: 8px;
 }
 
-#step-5-wifi-view .net-list,
-#step-5-ble-view .net-list {
+#step-5-wifi-view .net-list {
     display: flex;
     flex-direction: column;
     gap: 8px;
-    height: auto;
-    overflow: visible;
+}
+
+/* Step 5B (BLE Smart Plug Setup): Match Step 2 (Network Setup) full-height flex layout */
+#step-5-ble-view {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+}
+
+#step-5-ble-view .net-list-wrapper {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+    margin-bottom: 100px;
+}
+
+#step-5-ble-view .net-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 700px;
+    height: 100%;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+    padding: 4px 12px 20px 4px;
 }
 
 /* Compact TV List Item: Single-Line Parallel Row with Boosted Font */

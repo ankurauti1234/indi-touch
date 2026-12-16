@@ -472,6 +472,46 @@ export async function nextStep() {
             handleStepLogic(currentStep);
             return;
         }
+
+        if (detectionMethod === 'ble') {
+            if (!selectedPlugMac) return;
+            const btn = document.getElementById('btn-next-5');
+            if (btn) {
+                btn.disabled = true;
+                btn.classList.add('loading');
+                btn.innerText = 'Pairing...';
+            }
+            try {
+                const res = await fetch('/api/onboarding/ble/pair', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ mac: selectedPlugMac })
+                });
+                const data = await res.json();
+                if (!res.ok || data.success === false) {
+                    throw new Error(data.error || 'Pairing failed');
+                }
+                // Mark the selected row with the Paired badge after API confirmation
+                document.querySelectorAll('#onboard-ble-list .net-item.selected .net-signal').forEach(sig => {
+                    if (!sig.querySelector('.onboard-wifi-badge')) {
+                        sig.insertAdjacentHTML('beforeend', '<span class="onboard-wifi-badge">Paired</span>');
+                    }
+                });
+            } catch (err) {
+                console.error('BLE pair error:', err);
+                if (btn) {
+                    btn.disabled = false;
+                    btn.classList.remove('loading');
+                    btn.innerText = 'Pair & Continue';
+                }
+                return;
+            }
+            if (btn) {
+                btn.disabled = false;
+                btn.classList.remove('loading');
+                btn.innerText = 'Pair & Continue';
+            }
+        }
     }
 
     animateStep(currentStep, currentStep + 1);
@@ -916,7 +956,7 @@ export async function refreshBlePlugs() {
     }
 }
 
-export async function selectPlug(el, mac) {
+export function selectPlug(el, mac) {
     document.querySelectorAll('#onboard-ble-list .net-item').forEach(i => {
         i.classList.remove('selected');
         const icon = i.querySelector('.material-symbols-rounded:last-child');
@@ -930,21 +970,7 @@ export async function selectPlug(el, mac) {
     selectedPlugMac = mac;
     const btn = document.getElementById('btn-next-5');
     if (btn) {
-        btn.disabled = true;
-        btn.classList.add('loading');
-    }
-
-    try {
-        await fetch('/api/onboarding/ble/pair', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ mac })
-        });
-        if (btn) btn.disabled = false;
-    } catch (_) {
-        if (btn) btn.disabled = false;
-    } finally {
-        if (btn) btn.classList.remove('loading');
+        btn.disabled = false;
     }
 }
 

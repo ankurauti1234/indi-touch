@@ -90,6 +90,9 @@ def init_db():
 
         conn.commit()
 
+        from .tv import init_tv_table
+        init_tv_table()
+
     print("[DB] Database initialized")
 
 

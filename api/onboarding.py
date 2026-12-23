@@ -288,7 +288,10 @@ def finalize():
 
 @onboarding_bp.route("/ble/scan", methods=["GET"])
 def ble_scan():
-    """Scans for all nearby Bluetooth devices without prefix filtering."""
+    """Scans for live nearby Bluetooth devices actively broadcasting."""
+    import asyncio
+    from bleak import BleakScanner
+
     paired_mac = None
     if os.path.exists(METER_CONFIG_FILE):
         try:
@@ -301,33 +304,35 @@ def ble_scan():
             pass
 
     devices = []
-    seen_macs = set()
     try:
-        subprocess.run(["bluetoothctl", "--timeout", "3", "scan", "on"], capture_output=True, text=True)
-        out = subprocess.run(["bluetoothctl", "devices"], capture_output=True, text=True).stdout
-        for line in out.strip().split("\n"):
-            parts = line.split(" ", 2)
-            if len(parts) >= 3 and parts[0] == "Device":
-                mac = parts[1].upper().strip()
-                if mac in seen_macs:
-                    continue
-                seen_macs.add(mac)
-                name = parts[2].strip()
-                is_named = name.replace("-", ":").upper() != mac
-                devices.append({
-                    "name": name if is_named else f"Bluetooth Device ({mac})",
-                    "mac": mac,
-                    "is_paired": bool(paired_mac and mac == paired_mac),
-                    "_is_named": is_named
-                })
+        async def _scan():
+            return await BleakScanner.discover(timeout=3.0, return_adv=True)
 
-        devices.sort(key=lambda d: (not d["is_paired"], not d["_is_named"], d["name"].lower()))
+        loop = asyncio.new_event_loop()
+        try:
+            found = loop.run_until_complete(_scan())
+        finally:
+            loop.close()
+
+        for mac_raw, (dev, adv) in found.items():
+            mac = mac_raw.upper().strip()
+            raw_name = (adv.local_name or dev.name or "").strip()
+            is_named = bool(raw_name) and raw_name.replace("-", ":").upper() != mac
+            rssi = adv.rssi if adv.rssi is not None else -100
+            devices.append({
+                "name": raw_name if is_named else f"Bluetooth Device ({mac})",
+                "mac": mac,
+                "rssi": rssi,
+                "is_paired": bool(paired_mac and mac == paired_mac),
+                "_is_named": is_named
+            })
+
+        devices.sort(key=lambda d: (not d["is_paired"], not d["_is_named"], -d["rssi"], d["name"].lower()))
         for d in devices:
             d.pop("_is_named", None)
     except Exception as e:
         print(f"[BLE-SCAN] Error: {e}")
 
-    # Fallback to database or paired config if not seen in immediate 3s scan
     if paired_mac and not any(d["mac"] == paired_mac for d in devices):
         devices.insert(0, {
             "name": "Paired SmartPlug",
@@ -336,7 +341,6 @@ def ble_scan():
         })
 
     return jsonify({"success": True, "devices": devices, "paired_mac": paired_mac})
-
 
 @onboarding_bp.route("/ble/pair", methods=["POST"])
 def ble_pair():
@@ -370,13 +374,31 @@ def ble_pair():
 
 @onboarding_bp.route("/ble/live-watt", methods=["GET"])
 def ble_live_watt():
-    """Returns real-time wattage directly from the running ble_plug_sec.py instance."""
-    ensure_sec_monitor_running()
-
+    """Returns real-time wattage from ble-plug-monitor.service or legacy ble_plug_sec.py."""
     now = time.time()
+
+    # Primary check: ble-plug-monitor.service status.json (avoids spawning conflicting ble_plug_sec.py)
+    plug_status_path = "/var/lib/smartplug/status.json"
+    if os.path.exists(plug_status_path):
+        try:
+            with open(plug_status_path, "r", encoding="utf-8") as f:
+                st = json.load(f)
+            updated_at = float(st.get("updated_at") or 0)
+            if st.get("connected") and (now - updated_at) < 30:
+                w = float(st.get("watts") or 0.0)
+                return jsonify({
+                    "connected": True,
+                    "watt": w,
+                    "state": "ON" if w >= 10.0 else "OFF",
+                    "mac": st.get("mac")
+                })
+        except Exception:
+            pass
+
+    ensure_sec_monitor_running()
     is_live = (now - _last_reading["last_seen"]) < 4.0 if _last_reading["last_seen"] else False
 
-    # Primary check: reading from running ble_plug_sec.py process
+    # Secondary check: reading from running ble_plug_sec.py process
     if is_live:
         return jsonify({
             "connected": True,
@@ -385,7 +407,7 @@ def ble_live_watt():
             "mac": _last_reading["mac"]
         })
 
-    # Secondary check: SQLite database fallback
+    # Tertiary check: SQLite database fallback
     if os.path.exists(TV_MONITOR_DB):
         try:
             conn = sqlite3.connect(TV_MONITOR_DB)

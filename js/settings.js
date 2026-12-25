@@ -582,6 +582,62 @@ async function saveMemberName(index, newName) {
 }
 
 // ── SYSTEM INFO (real device data) ───────────────────────────────────────────
+function plugSettingsHtml(p) {
+    const btn = (label, action, id = '') => `<button type="button" class="btn-back" ${id ? `id="${id}"` : ''} style="flex:1; min-height:44px; font-family:inherit" onclick="${action}">${label}</button>`;
+    let badge = 'Not Paired', color = 'inherit', detail = 'No Smart Plug on this meter';
+    if (p.paired && p.connected) {
+        badge = 'Connected';
+        color = '#4ade80';
+        const tv = p.tv_on === true ? ' • TV ON' : (p.tv_on === false ? ' • TV OFF' : '');
+        detail = `${p.serial || p.mac} • ${Number(p.watt).toFixed(0)} W • v${p.fw_ver}${tv}${p.calibrated ? '' : ' • Needs calibration'}`;
+    } else if (p.paired) {
+        badge = 'Not Connected';
+        color = '#f87171';
+        detail = ((window.PLUG_REASONS || {})[p.reason] || ['Smart Plug not found.'])[0];
+    }
+    return `
+        <div class="info-row" style="padding:12px 14px; display:flex; align-items:center; justify-content:space-between">
+            <div style="display:flex; align-items:center; gap:12px">
+                <span class="material-symbols-rounded" style="font-size:22px; color:var(--primary)">power</span>
+                <div>
+                    <div style="font-weight:500; font-size:14px">Bluetooth Smart Plug</div>
+                    <div id="sys-plug-detail" style="font-size:12px; opacity:0.6; margin-top:2px">${detail}</div>
+                </div>
+            </div>
+            <span id="sys-plug-badge" style="font-size:13px; font-weight:600; color:${color}">${badge}</span>
+        </div>
+        <div style="display:flex; gap:10px; padding:4px 14px 14px">
+            ${btn(p.paired ? 'Replace' : 'Pair Smart Plug', 'openPlugFromSettings(5)')}
+            ${p.paired ? btn('Calibrate', 'openPlugFromSettings(6)') + btn('Remove', 'removeSmartPlug(this)', 'btn-plug-remove') : ''}
+        </div>`;
+}
+
+// First tap asks, second tap within 5 seconds removes
+window.removeSmartPlug = async function(btn) {
+    if (btn.dataset.armed !== '1') {
+        btn.dataset.armed = '1';
+        btn.innerText = 'Tap again to remove';
+        setTimeout(() => {
+            if (btn.isConnected && !btn.disabled) {
+                btn.dataset.armed = '';
+                btn.innerText = 'Remove';
+            }
+        }, 5000);
+        return;
+    }
+    btn.disabled = true;
+    btn.innerText = 'Removing...';
+    try {
+        const r = await fetch('/api/onboarding/ble/unpair', { method: 'POST' });
+        const d = await r.json();
+        if (!r.ok || !d.success) throw new Error(d.error || 'Could not remove the Smart Plug');
+        if (window.showToast) window.showToast('Smart Plug removed');
+    } catch (e) {
+        if (window.showToast) window.showToast(e.message);
+    }
+    loadSystemInfo();
+};
+
 export async function loadSystemInfo() {
     try {
         const r = await fetch('/api/system/status');
@@ -615,6 +671,12 @@ export async function loadSystemInfo() {
                 tvDetail = `${tvLabel}${tvType} (${activeTv.ip || 'No IP'})${liveState}`;
                 tvBadgeClass = 'hw-ok';
             }
+        } catch (_) {}
+
+        let plug = { paired: false };
+        try {
+            const pr = await fetch('/api/onboarding/ble/status');
+            if (pr.ok) plug = await pr.json();
         } catch (_) {}
 
         el.innerHTML = `
@@ -695,6 +757,7 @@ export async function loadSystemInfo() {
                         <span class="material-symbols-rounded chevron" style="opacity:0.5">chevron_right</span>
                     </div>
                 </div>
+                ${plugSettingsHtml(plug)}
             </div>
         `;
     } catch(e) {

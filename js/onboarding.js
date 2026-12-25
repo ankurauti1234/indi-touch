@@ -16,6 +16,7 @@ let tvScanPollInterval = null;
 // ── BLE Smart Plug & Calibration State ──────────────────────────────────────
 let selectedPlugMac = '';
 let calibStage = 'INIT'; // 'INIT' -> 'SWITCH_PROMPT' -> 'DONE'
+let calibratedPlugMac = null;
 let firstCapturedType = null; // 'ON' or 'OFF'
 let offBaselineWatt = null;
 let onBaselineWatt = null;
@@ -428,9 +429,65 @@ export function closeTvCalibrationSettings() {
 
 
 
+// ── Smart Plug management from the technician page ───────────────────────────
+let _plugSettingsMode = false;
+
+function showPlugStep(step) {
+    document.querySelectorAll('#onboarding-layer .step').forEach(s => {
+        s.classList.remove('active', 'prev');
+        s.style.display = 'none';
+    });
+    const el = document.getElementById(`step-${step}`);
+    if (el) {
+        el.style.display = 'flex';
+        el.classList.add('active');
+    }
+    currentStep = step;
+    if (step === 6) {
+        const nextBtn = document.getElementById('btn-next-6');
+        if (nextBtn) nextBtn.innerText = 'Finish';
+        handleStepLogic(6);
+    }
+}
+
+// step 5 = choose/replace the plug, step 6 = calibrate the paired plug
+export function openPlugFromSettings(step) {
+    _plugSettingsMode = true;
+    detectionMethod = 'ble';
+    calibStage = 'ON_READY';
+    selectedPlugMac = '';
+    const layer = document.getElementById('onboarding-layer');
+    if (layer) {
+        layer.style.display = 'flex';
+        layer.classList.remove('hidden');
+    }
+    if (step === 5) {
+        const pairBtn = document.getElementById('btn-next-5');
+        if (pairBtn) pairBtn.disabled = true;
+        selectDetectionMethod('ble');
+    }
+    showPlugStep(step);
+}
+
+function closePlugSettings() {
+    _plugSettingsMode = false;
+    stopCalibrationMonitor();
+    detectionMethod = null;
+    const nextBtn = document.getElementById('btn-next-6');
+    if (nextBtn) nextBtn.innerText = 'Continue to Step 7';
+    document.querySelectorAll('#onboarding-layer .step').forEach(s => { s.style.display = ''; });
+    const bleView = document.getElementById('step-5-ble-view');
+    if (bleView) bleView.style.display = 'none';
+    closeTvCalibrationSettings();
+}
+
 // ── Step Navigation Engine ──────────────────────────────────────────────────
 
 export async function nextStep() {
+    if (_plugSettingsMode && currentStep === 6) {
+        closePlugSettings();
+        return;
+    }
     if (!validateStep(currentStep)) return;
 
     if (currentStep === 2) {
@@ -491,6 +548,11 @@ export async function nextStep() {
                 if (!res.ok || data.success === false) {
                     throw new Error(data.error || 'Pairing failed');
                 }
+                // A different plug needs its own calibration
+                if (calibratedPlugMac !== selectedPlugMac) {
+                    calibratedPlugMac = selectedPlugMac;
+                    calibStage = 'ON_READY';
+                }
                 // Mark the selected row with the Paired badge after API confirmation
                 document.querySelectorAll('#onboard-ble-list .net-item.selected .net-signal').forEach(sig => {
                     if (!sig.querySelector('.onboard-wifi-badge')) {
@@ -499,6 +561,7 @@ export async function nextStep() {
                 });
             } catch (err) {
                 console.error('BLE pair error:', err);
+                if (window.showToast) window.showToast(err.message);
                 if (btn) {
                     btn.disabled = false;
                     btn.classList.remove('loading');
@@ -514,6 +577,11 @@ export async function nextStep() {
         }
     }
 
+    if (_plugSettingsMode) {
+        showPlugStep(6);
+        return;
+    }
+
     animateStep(currentStep, currentStep + 1);
     currentStep++;
     
@@ -525,6 +593,10 @@ export async function nextStep() {
 }
 
 export function prevStep() {
+    if (_plugSettingsMode) {
+        closePlugSettings();
+        return;
+    }
     if (currentStep <= 1) return;
 
     if (currentStep === 6) {
@@ -897,6 +969,10 @@ export function selectDetectionMethod(method) {
 }
 
 export function backToMethodSelection() {
+    if (_plugSettingsMode) {
+        closePlugSettings();
+        return;
+    }
     if (_isSettingsCalibMode) {
         closeTvCalibrationSettings();
         return;
@@ -913,6 +989,13 @@ export function skipDetectionToStep7() {
 
 // ── BLE Discovery & Selection ───────────────────────────────────────────────
 
+// Bluetooth names come from any nearby device: never insert them as HTML
+function escapeHtml(text) {
+    const el = document.createElement('div');
+    el.textContent = text;
+    return el.innerHTML;
+}
+
 export async function refreshBlePlugs() {
     const list = document.getElementById('onboard-ble-list');
     if (!list) return;
@@ -928,6 +1011,11 @@ export async function refreshBlePlugs() {
         const d = await r.json();
         const devices = d.devices || [];
 
+        if (d.error && devices.length === 0) {
+            list.innerHTML = `<div class="wifi-skeleton">${escapeHtml(d.error)}</div>`;
+            return;
+        }
+
         if (devices.length === 0) {
             list.innerHTML = '<div class="wifi-skeleton">No Smart Plugs found. Ensure plug is powered ON.</div>';
             return;
@@ -936,8 +1024,8 @@ export async function refreshBlePlugs() {
         list.innerHTML = devices.map(dev => `
             <div class="net-item ${dev.is_paired ? 'selected' : ''}" onclick="selectPlug(this, '${dev.mac}')">
                 <div class="net-signal">
-                    <span class="material-symbols-rounded">power</span>
-                    <span class="net-name">${dev.name}</span>
+                    <span class="material-symbols-rounded">${dev.is_plug ? 'power' : 'bluetooth'}</span>
+                    <span class="net-name">${escapeHtml(dev.name)}</span>
                     <span style="font-size:12px; opacity:0.6; font-family:monospace;">${dev.mac}</span>
                     ${dev.is_paired ? '<span class="onboard-wifi-badge">Paired</span>' : ''}
                 </div>
@@ -1222,8 +1310,11 @@ export function skipFromModal() {
 
 // ── Step 6: Power Calibration (BLE Flow) ────────────────────────────────────
 
+// The Wi-Fi TV page (5D) uses the same ids, so plug calibration looks only inside its own page
+const plugEl = (id) => document.querySelector(`#calib-ble-container [id="${id}"]`);
+
 function markCalibItemActive(elemId) {
-    const el = document.getElementById(elemId);
+    const el = plugEl(elemId);
     if (!el) return;
     
     el.className = 'calib-pill running';
@@ -1231,7 +1322,7 @@ function markCalibItemActive(elemId) {
     const spinner = el.querySelector('.chk-spinner');
     if (spinner) spinner.style.display = 'none';
 
-    const statusIcon = document.getElementById(`${elemId}-status`);
+    const statusIcon = plugEl(`${elemId}-status`);
     if (statusIcon) {
         statusIcon.style.display = 'block';
         statusIcon.innerText = 'radio_button_unchecked';
@@ -1255,7 +1346,7 @@ export function startCalibrationMonitor() {
         const nextBtn = document.getElementById('btn-next-6');
         if (nextBtn) nextBtn.disabled = true;
 
-        const prog = document.getElementById('calib-progress-container');
+        const prog = plugEl('calib-progress-container');
         if (prog) prog.style.display = 'none';
 
         const actionBtn = document.getElementById('btn-calib-action');
@@ -1277,6 +1368,17 @@ export function startCalibrationMonitor() {
     liveWattPollInterval = setInterval(pollLiveWatt, 1000);
 }
 
+// Why live-watt is not connected -> what the installer should do
+export const PLUG_REASONS = {
+    connecting:   ["Connecting to Smart Plug...", "This can take up to 2 minutes."],
+    updating:     ["Smart Plug is updating.", "Please wait and keep it powered ON."],
+    no_key:       ["This plug's key is not on this meter yet.", "The meter needs its key update. Keep it online, or contact support."],
+    auth_failed:  ["Smart Plug key not accepted.", "The key on this meter does not match this plug. Contact support."],
+    service_down: ["Smart Plug service is not running.", "Go back and pair the plug again."],
+    not_paired:   ["No Smart Plug paired.", "Go back and select your Smart Plug."],
+    not_found:    ["Smart Plug not found.", "Please ensure the wall outlet switch is ON."]
+};
+
 export function stopCalibrationMonitor() {
     isCalibRunning = false;
 
@@ -1285,14 +1387,14 @@ export function stopCalibrationMonitor() {
         liveWattPollInterval = null;
     }
 
-    const prog = document.getElementById('calib-progress-container');
+    const prog = plugEl('calib-progress-container');
     if (prog) prog.style.display = 'none';
 
     fetch('/api/onboarding/ble/stop-monitor', { method: 'POST' }).catch(() => {});
 }
 
 function resetCalibItem(elemId, iconName, title, sub) {
-    const el = document.getElementById(elemId);
+    const el = plugEl(elemId);
     if (!el) return;
     el.className = 'calib-pill pending';
     const spinner = el.querySelector('.chk-spinner');
@@ -1302,27 +1404,27 @@ function resetCalibItem(elemId, iconName, title, sub) {
         icon.style.display = 'block';
         icon.innerText = iconName;
     }
-    const statusIcon = document.getElementById(`${elemId}-status`);
+    const statusIcon = plugEl(`${elemId}-status`);
     if (statusIcon) {
         statusIcon.style.display = 'block';
         statusIcon.innerText = 'radio_button_unchecked';
     }
-    const subEl = document.getElementById(`${elemId}-sub`);
+    const subEl = plugEl(`${elemId}-sub`);
     if (subEl) subEl.innerText = sub;
 }
 
 function markCalibItemRunning(elemId) {
-    const el = document.getElementById(elemId);
+    const el = plugEl(elemId);
     if (!el) return;
     el.className = 'calib-pill running';
     const spinner = el.querySelector('.chk-spinner');
     if (spinner) spinner.style.display = 'block';
-    const statusIcon = document.getElementById(`${elemId}-status`);
+    const statusIcon = plugEl(`${elemId}-status`);
     if (statusIcon) statusIcon.style.display = 'none';
 }
 
 function markCalibItemDone(elemId, iconName, measuredWatt) {
-    const el = document.getElementById(elemId);
+    const el = plugEl(elemId);
     if (!el) return;
     el.className = 'calib-pill done';
     const spinner = el.querySelector('.chk-spinner');
@@ -1332,12 +1434,12 @@ function markCalibItemDone(elemId, iconName, measuredWatt) {
         icon.style.display = 'block';
         icon.innerText = iconName;
     }
-    const statusIcon = document.getElementById(`${elemId}-status`);
+    const statusIcon = plugEl(`${elemId}-status`);
     if (statusIcon) {
         statusIcon.style.display = 'block';
         statusIcon.innerText = 'check_circle';
     }
-    const subEl = document.getElementById(`${elemId}-sub`);
+    const subEl = plugEl(`${elemId}-sub`);
     if (subEl) subEl.innerText = `Captured: ${measuredWatt.toFixed(1)} W`;
 }
 
@@ -1380,10 +1482,11 @@ async function pollLiveWatt() {
         if (isCalibRunning || calibStage === 'ABORTED' || calibStage === 'DONE') return;
 
         if (!d.connected) {
-            updatePrompt("Smart Plug not communicating.", "Please ensure the wall outlet switch is ON.");
+            const [msg, hint] = PLUG_REASONS[d.reason] || PLUG_REASONS.not_found;
+            updatePrompt(msg, hint);
             if (actionBtn) {
                 actionBtn.style.display = 'flex';
-                setButtonState(actionBtn, false, "Plug Disconnected");
+                setButtonState(actionBtn, false, (d.reason === 'connecting' || d.reason === 'updating') ? "Please wait..." : "Plug Disconnected");
             }
             return;
         }
@@ -1405,9 +1508,9 @@ async function pollLiveWatt() {
 export async function triggerCalibrationStep() {
     const actionBtn = document.getElementById('btn-calib-action');
     const promptBox = document.getElementById('calib-prompt-box');
-    const progContainer = document.getElementById('calib-progress-container');
-    const progBar = document.getElementById('calib-progress-bar');
-    const progLabel = document.getElementById('calib-progress-label');
+    const progContainer = plugEl('calib-progress-container');
+    const progBar = plugEl('calib-progress-bar');
+    const progLabel = plugEl('calib-progress-label');
 
     if (calibStage === 'ABORTED') {
         if (promptBox) promptBox.classList.remove('aborted');
@@ -1522,9 +1625,32 @@ export async function triggerCalibrationStep() {
             return;
         }
 
-        calibStage = 'DONE';
         if (actionBtn) actionBtn.style.display = 'none';
 
+        try {
+            const r = await fetch('/api/onboarding/ble/calibrate', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ on_baseline: onBaselineWatt, off_baseline: offBaselineWatt })
+            });
+            const d = await r.json();
+            if (!r.ok || !d.success) throw new Error(d.error || 'Save failed');
+        } catch (err) {
+            console.error("Failed to commit calibration thresholds:", err);
+            // Not saved: let the installer capture the OFF load again
+            calibStage = 'OFF_READY';
+            offBaselineWatt = null;
+            resetCalibItem('chk-calib-off', 'tv_off', 'TV Standby (OFF) Load', 'Awaiting capture (30s test)');
+            markCalibItemActive('chk-calib-off');
+            updatePrompt("Calibration Not Saved", `${err.message}. Please capture the TV OFF load again.`);
+            if (actionBtn) {
+                actionBtn.style.display = 'flex';
+                setButtonState(actionBtn, true, "Capture TV OFF Baseline (30s)");
+            }
+            return;
+        }
+
+        calibStage = 'DONE';
         if (liveWattPollInterval) {
             clearInterval(liveWattPollInterval);
             liveWattPollInterval = null;
@@ -1534,16 +1660,6 @@ export async function triggerCalibrationStep() {
             "✔ Calibration Complete",
             `Active: ${onBaselineWatt.toFixed(1)} W  |  Standby: ${offBaselineWatt.toFixed(1)} W`
         );
-
-        try {
-            await fetch('/api/onboarding/ble/calibrate', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ on_baseline: onBaselineWatt, off_baseline: offBaselineWatt })
-            });
-        } catch (err) {
-            console.error("Failed to commit calibration thresholds:", err);
-        }
 
         const nextBtn = document.getElementById('btn-next-6');
         if (nextBtn) {
@@ -1749,4 +1865,6 @@ window.completeCalibrationAndProceed = completeCalibrationAndProceed;
 
 // Expose System Info TV Calibration handlers
 window.openTvCalibrationFromSettings = openTvCalibrationFromSettings;
+window.openPlugFromSettings = openPlugFromSettings;
+window.PLUG_REASONS = PLUG_REASONS;
 window.closeTvCalibrationSettings = closeTvCalibrationSettings;

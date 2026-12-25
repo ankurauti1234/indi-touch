@@ -8,6 +8,7 @@ import socket
 from flask import Blueprint, jsonify, request
 
 from .config import SYSTEM_FILES, METER_ID
+from .onboarding import plug_tv_state
 
 system_bp = Blueprint("system", __name__)
 
@@ -118,12 +119,17 @@ def system_status():
         except Exception:
             pass
 
-    # Only enforce TV-OFF overlay if a BLE smartplug or calibrated Wi-Fi TV exists
-    ble_plug_configured = os.path.exists("/var/lib/ble_smartplug.json") or ble_tv_on
-    if not ble_plug_configured and not wifi_tv_calibrated:
-        tv_on = True
-    else:
-        tv_on = ble_tv_on or wifi_tv_on
+    # 4. TV state: only sources that really know it have a vote. The TV is ON if any
+    # of them says ON, and also when none can tell: a wrong OFF removes all viewers.
+    votes = []
+    if wifi_tv_calibrated:
+        votes.append(wifi_tv_on)
+    if ble_tv_on or os.path.exists("/var/lib/ble_smartplug.json"):   # older plug monitor
+        votes.append(ble_tv_on)
+    plug_on = plug_tv_state()
+    if plug_on is not None:
+        votes.append(plug_on)
+    tv_on = any(votes) if votes else True
 
     # Bluetooth availability
     ble_available = os.path.exists(SYSTEM_FILES.get("bluetooth_available", "/run/bluetooth_available"))

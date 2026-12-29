@@ -113,9 +113,10 @@ def system_status():
 
     # 3. Single-source TV state (strict mutual exclusivity)
     plug_on = plug_tv_state()
+    ble_calibrated = os.path.exists("/var/lib/apm/tv_calibration.json")
     ble_active = (
         plug_on is not None
-        or os.path.exists("/var/lib/smartplug/pinned_mac.txt")
+        or ble_calibrated
         or os.path.exists("/var/lib/ble_smartplug.json")
     )
 

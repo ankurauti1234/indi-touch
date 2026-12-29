@@ -585,21 +585,25 @@ async function saveMemberName(index, newName) {
 function plugSettingsHtml(p, tvSource = 'none') {
     const btn = (label, action, id = '') => `<button type="button" class="btn-back" ${id ? `id="${id}"` : ''} style="flex:1; min-height:44px; font-family:inherit" onclick="${action}">${label}</button>`;
     let badge = 'Not Paired', color = 'inherit', detail = 'No Smart Plug on this meter';
-    if (tvSource === 'wifi') {
+    if (p.paired && !p.calibrated) {
+        badge = 'Paired (Not Calibrated)';
+        color = '#fbbf24';
+        if (p.connected) {
+            detail = `${p.serial || p.mac} • ${Number(p.watt).toFixed(0)} W • v${p.fw_ver} • Needs calibration`;
+        } else {
+            detail = ((window.PLUG_REASONS || {})[p.reason] || ['Smart Plug not found.'])[0] + ' • Needs calibration';
+        }
+    } else if (tvSource === 'wifi') {
         badge = 'Inactive';
         color = 'inherit';
         detail = 'Inactive (Switch to Smart Plug)';
-    } else if (tvSource === 'ble' && p.paired && p.connected) {
+    } else if (tvSource === 'ble' && p.calibrated && p.connected) {
         badge = 'Active';
         color = '#4ade80';
         const tv = p.tv_on === true ? ' • TV ON' : (p.tv_on === false ? ' • TV OFF' : '');
-        detail = `${p.serial || p.mac} • ${Number(p.watt).toFixed(0)} W • v${p.fw_ver}${tv}${p.calibrated ? '' : ' • Needs calibration'}`;
-    } else if (tvSource === 'ble' && p.paired) {
+        detail = `${p.serial || p.mac} • ${Number(p.watt).toFixed(0)} W • v${p.fw_ver}${tv}`;
+    } else if (tvSource === 'ble' && p.calibrated) {
         badge = 'Active (Offline)';
-        color = '#f87171';
-        detail = ((window.PLUG_REASONS || {})[p.reason] || ['Smart Plug not found.'])[0];
-    } else if (tvSource === 'ble') {
-        badge = 'Active';
         color = '#f87171';
         detail = ((window.PLUG_REASONS || {})[p.reason] || ['Smart Plug not found.'])[0];
     }

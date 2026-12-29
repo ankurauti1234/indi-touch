@@ -433,7 +433,6 @@ def ble_pair():
     # Already connected to this plug: nothing to restart
     if (get_paired_mac() == mac and st.get("connected") and _norm_mac(st.get("mac")) == mac
             and abs(now - float(st.get("updated_at") or 0)) < STATUS_FRESH_S):
-        deactivate_wifi_tv()
         return jsonify({"success": True, "paired_mac": mac})
 
     old_mac = get_paired_mac()
@@ -451,7 +450,6 @@ def ble_pair():
     if not started:
         return jsonify({"success": False, "error": "Could not start the Smart Plug service"}), 500
 
-    deactivate_wifi_tv()
     print(f"[BLE-PAIR] Paired {mac}")
     if old_mac != mac:
         _plug_event("plug_paired", mac=mac, replaced_mac=old_mac or None)

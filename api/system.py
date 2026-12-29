@@ -89,15 +89,7 @@ def system_status():
     except Exception:
         wifi_ok = os.path.exists(SYSTEM_FILES.get("wifi_up", "/run/wifi_network_up"))
 
-    # 1. BLE Smartplug presence flags
-    # Checks legacy flag, tv_status_monitor daemon flag, and SYSTEM_FILES mapping
-    ble_tv_on = (
-        os.path.exists("/run/tv-status-on")
-        or os.path.exists("/run/tv_status")
-        or os.path.exists(SYSTEM_FILES.get("tv_status", "/run/tv-status-on"))
-    )
-
-    # 2. Check if any Wi-Fi TV is actually calibrated in meter.db
+    # 1. Check if any Wi-Fi TV is actually calibrated in meter.db
     wifi_tv_calibrated = False
     try:
         with sqlite3.connect("/var/lib/meter.db", timeout=2) as conn:
@@ -107,7 +99,7 @@ def system_status():
     except Exception:
         wifi_tv_calibrated = False
 
-    # 3. Wi-Fi TV state check from /var/lib/tv_monitor_state.json
+    # 2. Wi-Fi TV state check from /var/lib/tv_monitor_state.json
     wifi_tv_on = False
     state_file = "/var/lib/tv_monitor_state.json"
     if os.path.exists(state_file):
@@ -119,17 +111,23 @@ def system_status():
         except Exception:
             pass
 
-    # 4. TV state: only sources that really know it have a vote. The TV is ON if any
-    # of them says ON, and also when none can tell: a wrong OFF removes all viewers.
-    votes = []
-    if wifi_tv_calibrated:
-        votes.append(wifi_tv_on)
-    if ble_tv_on or os.path.exists("/var/lib/ble_smartplug.json"):   # older plug monitor
-        votes.append(ble_tv_on)
+    # 3. Single-source TV state (strict mutual exclusivity)
     plug_on = plug_tv_state()
-    if plug_on is not None:
-        votes.append(plug_on)
-    tv_on = any(votes) if votes else True
+    ble_active = (
+        plug_on is not None
+        or os.path.exists("/var/lib/smartplug/pinned_mac.txt")
+        or os.path.exists("/var/lib/ble_smartplug.json")
+    )
+
+    if ble_active:
+        tv_on = plug_on if plug_on is not None else True
+        tv_source = "ble"
+    elif wifi_tv_calibrated:
+        tv_on = wifi_tv_on
+        tv_source = "wifi"
+    else:
+        tv_on = True
+        tv_source = "none"
 
     # Bluetooth availability
     ble_available = os.path.exists(SYSTEM_FILES.get("bluetooth_available", "/run/bluetooth_available"))
@@ -163,6 +161,7 @@ def system_status():
         "hdmi_vcc": os.path.exists(SYSTEM_FILES.get("hdmi_input", "/run/input_source_hdmi")),
         "video_detection": os.path.exists(SYSTEM_FILES.get("video_detection", "/run/video_object_detection")),
         "tv_on": tv_on,
+        "tv_source": tv_source,
         "ble_available": ble_available,
         "installation_done": install_done,
         "ip_address": get_ip_address(),

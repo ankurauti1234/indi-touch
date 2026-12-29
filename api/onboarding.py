@@ -85,25 +85,80 @@ def plug_tv_state():
     A TV-OFF removes all declared viewers, so OFF is only trusted from a calibrated
     plug with a live connection. A plug that is missing, new, updating or not
     calibrated never counts as TV OFF. A short Bluetooth drop keeps the last OFF."""
+    now = time.time()
     st = _read_json(PLUG_STATUS_FILE)
     paired = get_paired_mac()
     tv_on = st.get("tv_on")
     if paired and st.get("power_lost") is True and _norm_mac(st.get("pinned_mac")) == paired:
         try:
-            return False if abs(time.time() - float(st.get("updated_at") or 0)) < TV_OFF_HOLD_S else None
+            return False if abs(now - float(st.get("updated_at") or 0)) < TV_OFF_HOLD_S else None
         except (TypeError, ValueError):
             return None
+    if _plug_updating(st, now):
+        return None
     if not paired or not st.get("tv_calibrated") or not isinstance(tv_on, bool):
         return None
     if _norm_mac(st.get("pinned_mac")) != paired:
         return None
     try:
-        age = abs(time.time() - float(st.get("tv_seen_at") or 0))
+        age = abs(now - float(st.get("tv_seen_at") or 0))
     except (TypeError, ValueError):
         return None
     if st.get("connected") and age < STATUS_FRESH_S:
         return tv_on
     return False if (tv_on is False and age < TV_OFF_HOLD_S) else None
+
+
+def deactivate_wifi_tv():
+    """Clear calibrated Wi-Fi TV entries and reset monitor state for mutual exclusivity."""
+    try:
+        with sqlite3.connect("/var/lib/meter.db", timeout=2) as conn:
+            conn.execute("DELETE FROM tv_devices")
+            conn.commit()
+    except Exception as e:
+        print(f"[MUTEX] deactivate_wifi_tv db error: {e}")
+
+    try:
+        _write_atomic("/var/lib/tv_monitor_state.json", "{}")
+    except Exception as e:
+        print(f"[MUTEX] deactivate_wifi_tv state error: {e}")
+
+
+def deactivate_ble_plug():
+    """Clear BLE Smart Plug config/calibration and stop service for mutual exclusivity."""
+    try:
+        if os.path.exists(PINNED_MAC_FILE):
+            os.remove(PINNED_MAC_FILE)
+    except Exception as e:
+        print(f"[MUTEX] deactivate_ble_plug pinned_mac error: {e}")
+
+    try:
+        cfg = _read_json(METER_CONFIG_FILE)
+        changed = False
+        for k in ("ble_mac", "paired_mac_address"):
+            if k in cfg:
+                cfg.pop(k, None)
+                changed = True
+        if changed:
+            _write_atomic(METER_CONFIG_FILE, json.dumps(cfg, indent=4))
+    except Exception as e:
+        print(f"[MUTEX] deactivate_ble_plug meter_config error: {e}")
+
+    try:
+        if os.path.exists(TV_CALIBRATION_FILE):
+            os.remove(TV_CALIBRATION_FILE)
+    except Exception as e:
+        print(f"[MUTEX] deactivate_ble_plug calibration error: {e}")
+
+    try:
+        subprocess.run(
+            ["sudo", "systemctl", "disable", "--now", PLUG_SERVICE],
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+    except Exception as e:
+        print(f"[MUTEX] deactivate_ble_plug service error: {e}")
 
 
 def _restart_plug_service():
@@ -378,6 +433,7 @@ def ble_pair():
     # Already connected to this plug: nothing to restart
     if (get_paired_mac() == mac and st.get("connected") and _norm_mac(st.get("mac")) == mac
             and abs(now - float(st.get("updated_at") or 0)) < STATUS_FRESH_S):
+        deactivate_wifi_tv()
         return jsonify({"success": True, "paired_mac": mac})
 
     old_mac = get_paired_mac()
@@ -395,6 +451,7 @@ def ble_pair():
     if not started:
         return jsonify({"success": False, "error": "Could not start the Smart Plug service"}), 500
 
+    deactivate_wifi_tv()
     print(f"[BLE-PAIR] Paired {mac}")
     if old_mac != mac:
         _plug_event("plug_paired", mac=mac, replaced_mac=old_mac or None)
@@ -540,6 +597,7 @@ def ble_calibrate():
         except Exception as e:
             print(f"[CALIBRATE] SQLite insert error: {e}")
 
+    deactivate_wifi_tv()
     _plug_event("plug_calibrated", mac=plug_mac, on_w=on_baseline, off_w=off_baseline,
                 on_above_w=cal["on_threshold_low"], off_below_w=cal["off_threshold_high"])
     return jsonify({"success": True, "calibration": cal})

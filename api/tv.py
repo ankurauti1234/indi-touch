@@ -21,6 +21,7 @@ from datetime import datetime, timezone
 import requests
 from flask import Blueprint, jsonify, request
 from .db import get_conn
+from .onboarding import deactivate_ble_plug
 
 tv_bp = Blueprint("tv", __name__)
 
@@ -728,7 +729,10 @@ def calibrate_finalize():
             except Exception:
                 pass
 
-        # 4. Asynchronous restart: fires off systemctl without blocking the Flask response
+        # 4. Enforce mutual exclusivity: deactivate any BLE Smart Plug
+        deactivate_ble_plug()
+
+        # 5. Asynchronous restart: fires off systemctl without blocking the Flask response
         subprocess.Popen(["systemctl", "restart", "tv-monitor.service"])
 
         return jsonify({"success": True, "message": "Single-TV binding locked"})

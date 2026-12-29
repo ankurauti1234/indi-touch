@@ -397,11 +397,15 @@ export function closeTvCalibrationSettings() {
     if (typeof calibPollTimer !== 'undefined') clearInterval(calibPollTimer);
     if (typeof calibTimeoutTimer !== 'undefined') clearTimeout(calibTimeoutTimer);
 
-    // 2. Reset step sub-views visibility for clean state
+    // 2. Reset all step 5 sub-views visibility for clean state
+    const selectView = document.getElementById('step-5-select-view');
+    const bleView = document.getElementById('step-5-ble-view');
     const wifiView = document.getElementById('step-5-wifi-view');
     const calibView = document.getElementById('step-5d-calib-view');
-    if (wifiView)  { wifiView.style.display = 'none';  wifiView.classList.remove('active'); }
-    if (calibView) { calibView.style.display = 'none'; calibView.classList.remove('active'); }
+    if (selectView) { selectView.style.display = 'none'; selectView.classList.remove('active'); }
+    if (bleView)    { bleView.style.display = 'none';    bleView.classList.remove('active'); }
+    if (wifiView)   { wifiView.style.display = 'none';   wifiView.classList.remove('active'); }
+    if (calibView)  { calibView.style.display = 'none';  calibView.classList.remove('active'); }
 
     // 3. Hide onboarding overlay completely
     const layer = document.getElementById('onboarding-layer');

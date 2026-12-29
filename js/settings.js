@@ -582,19 +582,30 @@ async function saveMemberName(index, newName) {
 }
 
 // ── SYSTEM INFO (real device data) ───────────────────────────────────────────
-function plugSettingsHtml(p) {
+function plugSettingsHtml(p, tvSource = 'none') {
     const btn = (label, action, id = '') => `<button type="button" class="btn-back" ${id ? `id="${id}"` : ''} style="flex:1; min-height:44px; font-family:inherit" onclick="${action}">${label}</button>`;
     let badge = 'Not Paired', color = 'inherit', detail = 'No Smart Plug on this meter';
-    if (p.paired && p.connected) {
-        badge = 'Connected';
+    if (tvSource === 'wifi') {
+        badge = 'Inactive';
+        color = 'inherit';
+        detail = 'Inactive (Switch to Smart Plug)';
+    } else if (tvSource === 'ble' && p.paired && p.connected) {
+        badge = 'Active';
         color = '#4ade80';
         const tv = p.tv_on === true ? ' • TV ON' : (p.tv_on === false ? ' • TV OFF' : '');
         detail = `${p.serial || p.mac} • ${Number(p.watt).toFixed(0)} W • v${p.fw_ver}${tv}${p.calibrated ? '' : ' • Needs calibration'}`;
-    } else if (p.paired) {
-        badge = 'Not Connected';
+    } else if (tvSource === 'ble' && p.paired) {
+        badge = 'Active (Offline)';
+        color = '#f87171';
+        detail = ((window.PLUG_REASONS || {})[p.reason] || ['Smart Plug not found.'])[0];
+    } else if (tvSource === 'ble') {
+        badge = 'Active';
         color = '#f87171';
         detail = ((window.PLUG_REASONS || {})[p.reason] || ['Smart Plug not found.'])[0];
     }
+    const pairAction = tvSource === 'wifi'
+        ? "switchToSmartPlugFromSettings(this, 5)"
+        : "openPlugFromSettings(5)";
     return `
         <div class="info-row" style="padding:12px 14px; display:flex; align-items:center; justify-content:space-between">
             <div style="display:flex; align-items:center; gap:12px">
@@ -607,10 +618,50 @@ function plugSettingsHtml(p) {
             <span id="sys-plug-badge" style="font-size:13px; font-weight:600; color:${color}">${badge}</span>
         </div>
         <div style="display:flex; gap:10px; padding:4px 14px 14px">
-            ${btn(p.paired ? 'Replace' : 'Pair Smart Plug', 'openPlugFromSettings(5)')}
+            ${btn(p.paired ? 'Replace' : 'Pair Smart Plug', pairAction)}
             ${p.paired ? btn('Calibrate', 'openPlugFromSettings(6)') + btn('Remove', 'removeSmartPlug(this)', 'btn-plug-remove') : ''}
         </div>`;
 }
+
+// First tap warns about decalibrating the active method; second tap within 5 s proceeds
+window.switchToWifiTvFromSettings = function(rowEl) {
+    if (rowEl && rowEl.dataset.armed !== '1') {
+        rowEl.dataset.armed = '1';
+        const statusEl = rowEl.querySelector('.hw-grid-status');
+        const prevText = statusEl ? statusEl.innerText : '';
+        if (statusEl) statusEl.innerText = 'Tap again to switch';
+        if (window.showToast) window.showToast('Switching to Wi-Fi TV will decalibrate the Smart Plug. Tap again to continue.');
+        setTimeout(() => {
+            if (rowEl.isConnected) {
+                rowEl.dataset.armed = '';
+                if (statusEl) statusEl.innerText = prevText;
+            }
+        }, 5000);
+        return;
+    }
+    if (typeof window.openTvCalibrationFromSettings === 'function') {
+        window.openTvCalibrationFromSettings();
+    }
+};
+
+window.switchToSmartPlugFromSettings = function(btn, step) {
+    if (btn && btn.dataset.armed !== '1') {
+        btn.dataset.armed = '1';
+        const prevText = btn.innerText;
+        btn.innerText = 'Tap again to switch';
+        if (window.showToast) window.showToast('Switching to Smart Plug will decalibrate Wi-Fi TV. Tap again to continue.');
+        setTimeout(() => {
+            if (btn.isConnected && !btn.disabled) {
+                btn.dataset.armed = '';
+                btn.innerText = prevText;
+            }
+        }, 5000);
+        return;
+    }
+    if (typeof window.openPlugFromSettings === 'function') {
+        window.openPlugFromSettings(step);
+    }
+};
 
 // First tap asks, second tap within 5 seconds removes
 window.removeSmartPlug = async function(btn) {
@@ -645,39 +696,51 @@ export async function loadSystemInfo() {
         const el = document.getElementById('sys-info-content');
         if (!el) return;
 
+        const tvSource = d.tv_source || 'none';
+
         // Fetch calibrated TV device details from /api/tv/list and live state from /api/tv/status
         let tvStatusText = 'Not Configured';
         let tvDetail = 'Tap to scan and calibrate TV';
         let tvBadgeClass = 'hw-warn';
-        try {
-            const [listRes, statusRes] = await Promise.all([
-                fetch('/api/tv/list'),
-                fetch('/api/tv/status').catch(() => null)
-            ]);
-            const listData = await listRes.json();
-            const statusData = statusRes ? await statusRes.json() : {};
+        if (tvSource === 'ble') {
+            tvStatusText = 'Inactive';
+            tvDetail = 'Inactive (Switch to Wi-Fi TV)';
+            tvBadgeClass = 'hw-warn';
+        } else {
+            try {
+                const [listRes, statusRes] = await Promise.all([
+                    fetch('/api/tv/list'),
+                    fetch('/api/tv/status').catch(() => null)
+                ]);
+                const listData = await listRes.json();
+                const statusData = statusRes ? await statusRes.json() : {};
 
-            const devices = Array.isArray(listData) ? listData : (listData.devices || listData.tvs || []);
-            const activeTv =
-                devices.find(dev => dev.label && String(dev.label).trim() !== '') ||
-                devices.find(dev => dev.monitorable) ||
-                devices[0];
+                const devices = Array.isArray(listData) ? listData : (listData.devices || listData.tvs || []);
+                const activeTv =
+                    devices.find(dev => dev.label && String(dev.label).trim() !== '') ||
+                    devices.find(dev => dev.monitorable) ||
+                    devices[0];
 
-            if (activeTv && (activeTv.ip || activeTv.mac || activeTv.label)) {
-                const tvLabel = activeTv.label || activeTv.model || 'TV1';
-                const tvType = activeTv.tv_type ? ` • ${activeTv.tv_type.toUpperCase()}` : '';
-                const liveState = (statusData.states && statusData.states[tvLabel]) ? ` • ${statusData.states[tvLabel]}` : '';
-                tvStatusText = 'Calibrated';
-                tvDetail = `${tvLabel}${tvType} (${activeTv.ip || 'No IP'})${liveState}`;
-                tvBadgeClass = 'hw-ok';
-            }
-        } catch (_) {}
+                if (tvSource === 'wifi' && activeTv && (activeTv.ip || activeTv.mac || activeTv.label)) {
+                    const tvLabel = activeTv.label || activeTv.model || 'TV1';
+                    const tvType = activeTv.tv_type ? ` • ${activeTv.tv_type.toUpperCase()}` : '';
+                    const liveState = (statusData.states && statusData.states[tvLabel]) ? ` • ${statusData.states[tvLabel]}` : '';
+                    tvStatusText = 'Active';
+                    tvDetail = `${tvLabel}${tvType} (${activeTv.ip || 'No IP'})${liveState}`;
+                    tvBadgeClass = 'hw-ok';
+                }
+            } catch (_) {}
+        }
 
         let plug = { paired: false };
         try {
             const pr = await fetch('/api/onboarding/ble/status');
             if (pr.ok) plug = await pr.json();
         } catch (_) {}
+
+        const wifiClickAction = tvSource === 'ble'
+            ? 'window.switchToWifiTvFromSettings(this)'
+            : 'window.openTvCalibrationFromSettings()';
 
         el.innerHTML = `
             <div class="info-group">
@@ -744,7 +807,7 @@ export async function loadSystemInfo() {
             <!-- TV Calibration Section -->
             <div style="margin:20px 0 10px 4px; font-size:12px; text-transform:uppercase; color:var(--primary); letter-spacing:1px; opacity:0.8">TV Power Calibration</div>
             <div class="info-group">
-                <div class="info-row" onclick="window.openTvCalibrationFromSettings()" style="cursor:pointer; padding: 12px 14px; display:flex; align-items:center; justify-content:space-between">
+                <div class="info-row" onclick="${wifiClickAction}" style="cursor:pointer; padding: 12px 14px; display:flex; align-items:center; justify-content:space-between">
                     <div style="display:flex; align-items:center; gap:12px">
                         <span class="material-symbols-rounded" style="font-size:22px; color:var(--primary)">tv</span>
                         <div>
@@ -757,7 +820,7 @@ export async function loadSystemInfo() {
                         <span class="material-symbols-rounded chevron" style="opacity:0.5">chevron_right</span>
                     </div>
                 </div>
-                ${plugSettingsHtml(plug)}
+                ${plugSettingsHtml(plug, tvSource)}
             </div>
         `;
     } catch(e) {

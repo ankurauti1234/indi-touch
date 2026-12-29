@@ -366,9 +366,9 @@ export function openTvCalibrationFromSettings() {
     const wifiView = document.getElementById('step-5-wifi-view');
     const calibView = document.getElementById('step-5d-calib-view');
 
-    if (selectView) selectView.style.display = 'none';
-    if (bleView) bleView.style.display = 'none';
-    if (calibView) calibView.style.display = 'none';
+    if (selectView) { selectView.style.display = 'none'; selectView.classList.remove('active'); }
+    if (bleView)    { bleView.style.display = 'none';    bleView.classList.remove('active'); }
+    if (calibView)  { calibView.style.display = 'none';  calibView.classList.remove('active'); }
     if (wifiView) {
         wifiView.style.display = 'flex';
         wifiView.classList.add('active');
@@ -400,8 +400,8 @@ export function closeTvCalibrationSettings() {
     // 2. Reset step sub-views visibility for clean state
     const wifiView = document.getElementById('step-5-wifi-view');
     const calibView = document.getElementById('step-5d-calib-view');
-    if (wifiView) wifiView.style.display = 'none';
-    if (calibView) calibView.style.display = 'none';
+    if (wifiView)  { wifiView.style.display = 'none';  wifiView.classList.remove('active'); }
+    if (calibView) { calibView.style.display = 'none'; calibView.classList.remove('active'); }
 
     // 3. Hide onboarding overlay completely
     const layer = document.getElementById('onboarding-layer');

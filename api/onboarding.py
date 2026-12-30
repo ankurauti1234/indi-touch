@@ -74,9 +74,13 @@ def get_paired_mac():
 
 
 def _plug_updating(st, now):
+    try:
+        updated_at = float(st.get("updated_at") or 0)
+    except (TypeError, ValueError):
+        return False
     return bool(st.get("connected")
                 and str(st.get("ota_status", "")).startswith("updating")
-                and abs(now - float(st.get("updated_at") or 0)) < OTA_MAX_S)
+                and abs(now - updated_at) < OTA_MAX_S)
 
 
 def plug_tv_state():
@@ -431,8 +435,12 @@ def ble_pair():
                         "error": "Smart Plug is updating. Try again in a few minutes."}), 409
 
     # Already connected to this plug: nothing to restart
+    try:
+        updated_at = float(st.get("updated_at") or 0)
+    except (TypeError, ValueError):
+        updated_at = 0.0
     if (get_paired_mac() == mac and st.get("connected") and _norm_mac(st.get("mac")) == mac
-            and abs(now - float(st.get("updated_at") or 0)) < STATUS_FRESH_S):
+            and abs(now - updated_at) < STATUS_FRESH_S):
         return jsonify({"success": True, "paired_mac": mac})
 
     old_mac = get_paired_mac()
@@ -441,6 +449,11 @@ def ble_pair():
     cfg["paired_mac_address"] = mac    # read by the service's manual "ota" command
     cfg["paired_at"] = int(now)
     try:
+        if old_mac and _norm_mac(old_mac) != _norm_mac(mac):
+            try:
+                os.remove(TV_CALIBRATION_FILE)
+            except FileNotFoundError:
+                pass
         _write_atomic(PINNED_MAC_FILE, mac + "\n")
         _write_atomic(METER_CONFIG_FILE, json.dumps(cfg, indent=4))
         started = _restart_plug_service()

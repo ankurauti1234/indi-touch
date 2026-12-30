@@ -8,7 +8,7 @@ import socket
 from flask import Blueprint, jsonify, request
 
 from .config import SYSTEM_FILES, METER_ID
-from .onboarding import plug_tv_state
+from .onboarding import plug_tv_state, get_paired_mac
 
 system_bp = Blueprint("system", __name__)
 
@@ -113,7 +113,21 @@ def system_status():
 
     # 3. Single-source TV state (strict mutual exclusivity)
     plug_on = plug_tv_state()
-    ble_calibrated = os.path.exists("/var/lib/apm/tv_calibration.json")
+    ble_calibrated = False
+    cal_file = "/var/lib/apm/tv_calibration.json"
+    if os.path.exists(cal_file):
+        try:
+            with open(cal_file, "r", encoding="utf-8") as f:
+                cal_data = _json.load(f)
+            if isinstance(cal_data, dict):
+                cal_mac = str(cal_data.get("plug_mac") or "").upper().strip()
+                paired_mac = get_paired_mac()
+                if cal_mac:
+                    ble_calibrated = bool(paired_mac and cal_mac == paired_mac)
+                else:
+                    ble_calibrated = True
+        except Exception:
+            ble_calibrated = False
     ble_active = (
         plug_on is not None
         or ble_calibrated

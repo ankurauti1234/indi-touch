@@ -91,12 +91,12 @@ export async function loadConfig() {
     }
 }
 
-export async function loadMembers() {
+export async function loadMembers({ render = true } = {}) {
     try {
         const r = await fetch('/api/members');
         const d = await r.json();
         if (d.success) {
-            updateMemberData(d.data.members || d.members);
+            updateMemberData(d.data.members || d.members, render);
             return memberData;
         }
     } catch (e) {
@@ -105,11 +105,11 @@ export async function loadMembers() {
     return memberData;
 }
 
-export function updateMemberData(newList) {
+export function updateMemberData(newList, render = true) {
     if (!newList) return;
     memberData.length = 0;
     memberData.push(...newList);
-    if (window.renderGrid) window.renderGrid();
+    if (render && window.renderGrid) window.renderGrid();
     if (window.renderScreensaverMembers) window.renderScreensaverMembers();
 }
 window.updateMemberData = updateMemberData;

@@ -24,14 +24,14 @@ export async function renderGrid() {
     }
 
     // Refresh data from API if needed
-    const data = memberData.length > 0 ? memberData : await loadMembers();
+    const data = memberData.length > 0 ? memberData : await loadMembers({ render: false });
     const count = data.length;
     const style = config.avatarStyle || 'local';
 
     let rows = 1;
     if (count > 3) rows = 2;
     if (count > 8) rows = 3;
-    const cols = Math.ceil(count / rows);
+    const cols = count > 0 ? Math.ceil(count / rows) : 1;
 
     container.style.setProperty('--cols', cols);
     container.style.setProperty('--rows', rows);

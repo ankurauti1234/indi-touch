@@ -474,10 +474,16 @@ def ble_live_watt():
     """Live wattage of the paired plug, from the service's status file.
     When not connected, "reason" is: not_paired, updating, no_key, auth_failed,
     connecting, service_down or not_found."""
+    def _safe_float(val, default=0.0):
+        try:
+            return float(val or 0)
+        except (TypeError, ValueError):
+            return default
+
     now = time.time()
     st = _read_json(PLUG_STATUS_FILE)
     paired = get_paired_mac()
-    age = abs(now - float(st.get("updated_at") or 0))
+    age = abs(now - _safe_float(st.get("updated_at")))
     out = {"connected": False, "watt": 0.0, "state": "DISCONNECTED", "mac": paired}
 
     if not paired:
@@ -485,12 +491,12 @@ def ble_live_watt():
     elif _plug_updating(st, now):
         out["reason"] = "updating"
     elif st.get("connected") and _norm_mac(st.get("mac")) == paired and age < STATUS_FRESH_S:
-        w = float(st.get("watts") or 0.0)
+        w = _safe_float(st.get("watts"))
         out.update(connected=True, watt=w, state="ON" if w >= 10.0 else "OFF")
     elif (st.get("link_error") in ("auth_failed", "no_key") and _norm_mac(st.get("link_error_mac")) == paired
             and age < CONNECT_GRACE_S):
         out["reason"] = st["link_error"]
-    elif abs(now - float(_read_json(METER_CONFIG_FILE).get("paired_at") or 0)) < CONNECT_GRACE_S:
+    elif abs(now - _safe_float(_read_json(METER_CONFIG_FILE).get("paired_at"))) < CONNECT_GRACE_S:
         out["reason"] = "connecting"
     elif age >= CONNECT_GRACE_S:
         out["reason"] = "service_down"

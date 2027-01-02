@@ -122,10 +122,7 @@ def system_status():
             if isinstance(cal_data, dict):
                 cal_mac = str(cal_data.get("plug_mac") or "").upper().strip()
                 paired_mac = get_paired_mac()
-                if cal_mac:
-                    ble_calibrated = bool(paired_mac and cal_mac == paired_mac)
-                else:
-                    ble_calibrated = True
+                ble_calibrated = bool(cal_mac and paired_mac and cal_mac == paired_mac)
         except Exception:
             ble_calibrated = False
     ble_active = (
